@@ -109,8 +109,6 @@
     }
     .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     body[data-theme="old"] .tab-btn.active { color: #09090b; }
-    .tab-btn.admin-tab { border-color: rgba(245, 158, 11, 0.4); color: var(--gold); }
-    .tab-btn.admin-tab.active { background: var(--gold); color: #0b0f17; border-color: var(--gold); }
 
     button, select, input, textarea {
       background: var(--card); color: var(--text); border: 1px solid var(--border);
@@ -164,11 +162,10 @@
     .value-price { font-size: 1.25rem; font-weight: 800; color: var(--accent); }
     .prev-price { font-size: 0.78rem; color: var(--muted); }
 
-    .gw-form, .admin-box, .maint-card, .trade-panel {
+    .gw-form, .admin-box, .trade-panel {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 16px; margin-bottom: 16px; display: grid; gap: 10px;
     }
-    .maint-card { max-width: 520px; margin: 40px auto; border-color: rgba(245, 158, 11, 0.45); }
     .gw-row, .trade-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
     .trade-cols { grid-template-columns: 1fr 1fr; }
     @media (max-width: 680px) { .gw-row, .trade-cols { grid-template-columns: 1fr; } }
@@ -189,10 +186,6 @@
     }
     body:not([data-theme="classic"]) .winners-box { color: #86efac; }
     .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 10px; }
-    .stat-card {
-      background: rgba(127,127,127,0.05); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px;
-    }
     .stat-num { font-size: 1.45rem; font-weight: 800; color: var(--gold); margin-top: 4px; }
     .code-str { font-family: monospace; font-size: 1.05rem; font-weight: 700; color: var(--gold); }
     .ok-msg { color: #16a34a; font-size: 0.85rem; font-weight: 600; }
@@ -229,26 +222,12 @@
   </style>
 </head>
 <body data-theme="new">
-  <!-- ЭКРАН ТЕХПЕРЕРЫВА ДЛЯ ОБЫЧНЫХ УЧАСТНИКОВ -->
-  <div id="maintenanceScreen" class="container hidden">
-    <div class="maint-card">
-      <div class="brand-tag">ТЕХПЕРЕРЫВ • РЮИ</div>
-      <h2>Сайт временно на техперерыве</h2>
-      <p class="subtitle">Обновляем данные и проверяем систему. Для остальных участников доступ временно закрыт.</p>
-      <input id="maintEmailInput" type="email" value="sfertop234@gmail.com" placeholder="Email администратора..." />
-      <input id="maintPassInput" type="password" placeholder="Пароль администратора..." />
-      <button id="maintEmailLoginBtn" type="button" class="action-btn">Войти для проверки</button>
-      <div id="maintAuthStatus" class="subtitle" style="color:#ef4444;"></div>
-    </div>
-  </div>
-
-  <!-- ОСНОВНОЙ ИНТЕРФЕЙС САЙТА -->
   <div id="mainApp" class="container">
     <header>
       <div>
         <div class="brand-tag">EXCLUSIVE • v1.1.0</div>
         <h1>SOCCERS TOWER DEFENS exclusive</h1>
-        <p class="subtitle">Цены юнитов • Трейды • Роздачи • Коды • Настройки</p>
+        <p class="subtitle">Цены юнитов • Трейты • Трейды • Роздачи • Коды</p>
       </div>
       <div class="header-pills">
         <div id="headerProfileBtn" class="profile-chip" title="Открыть настройки профиля">
@@ -266,7 +245,7 @@
 
     <div id="announceBar" class="announce-bar">
       <span class="announce-tag">НОВОСТЬ ОТ РЮИ</span>
-      <span id="announceText">Добро пожаловать в обновление v1.1.0! Настройте дизайн и профиль в кнопке «Настройки» и проверяйте трейды.</span>
+      <span id="announceText">Обновлены валюты юнитов и трейты из канала #валюта-юнитов! Проверяйте цены и калькулятор трейдов.</span>
     </div>
 
     <div class="tabs">
@@ -276,22 +255,25 @@
       <button class="tab-btn" data-tab="codes">Коды (<span id="codesCount">3</span>)</button>
       <button class="tab-btn" data-tab="creators"># Создатели</button>
       <button class="tab-btn" data-tab="updates">📋 v1.1.0</button>
-      <button class="tab-btn" data-tab="support">🆘 Поддержка (<span id="supPublicBadge">0</span>)</button>
-      <button class="tab-btn admin-tab" data-tab="admin">🔐 Админка</button>
+      <button class="tab-btn" data-tab="support">🆘 Поддержка</button>
     </div>
 
     <!-- ВКЛАДКА ЦЕН -->
     <section id="tab-prices">
       <div class="controls">
-        <input id="searchInput" type="search" placeholder="Поиск юнита по названию..." />
+        <input id="searchInput" type="search" placeholder="Поиск юнита или трейта..." />
         <select id="classFilter">
-          <option value="ALL">Все классы</option>
+          <option value="ALL">Все классы / трейты</option>
           <option value="ASCENDED">ASCENDED</option>
           <option value="SPECIAL GRADE">SPECIAL GRADE</option>
           <option value="ANNIVERSARY">ANNIVERSARY</option>
           <option value="MYTHIC">MYTHIC</option>
           <option value="LEGENDARY">LEGENDARY</option>
           <option value="EPIC">EPIC</option>
+          <option value="TRAITED">TRAITED</option>
+          <option value="FORTUNE">FORTUNE</option>
+          <option value="PAYDAY">PAYDAY</option>
+          <option value="THO / TA / HR / C2">THO / TA / HR / C2</option>
         </select>
         <select id="trendFilter">
           <option value="ALL">Все изменения</option>
@@ -314,7 +296,7 @@
     <section id="tab-trades" class="hidden">
       <div class="trade-panel">
         <div style="font-weight:700;">Калькулятор обменов (Трейдов)</div>
-        <div class="subtitle">Добавь юнитов с обеих сторон, чтобы сравнить стоимость обмена.</div>
+        <div class="subtitle">Добавь юнитов или трейты с обеих сторон, чтобы сравнить стоимость обмена.</div>
         <div class="stat-grid">
           <div class="stat-card">
             <div class="item-class">Отдаю</div>
@@ -405,8 +387,8 @@
             <div class="item-class">АКТУАЛЬНАЯ ВЕРСИЯ</div>
             <div class="item-name">Обновление v1.1.0</div>
             <div class="subtitle" style="margin-top:8px;">
-              • Вход в админку по email и паролю через Firebase Authentication.<br/>
-              • Кнопка «⚙️ Настройки» с темами (Новый, Старый, Классический) и настройкой аккаунта.<br/>
+              • Добавлены новые валюты и трейты (traited, fortune, payday, c2, tho, TA, hr, mega mush).<br/>
+              • Кнопка «⚙️ Настройки» с темами (Новый, Старый, Классический) и настройкой профиля.<br/>
               • Калькулятор трейдов и списки «Есть / Ищу».
             </div>
           </div>
@@ -429,103 +411,6 @@
         <button type="submit" class="action-btn">Отправить сообщение</button>
         <div id="supSentNote" class="ok-msg hidden">Сообщение отправлено создателю!</div>
       </form>
-    </section>
-
-    <!-- АДМИН-ПАНЕЛЬ -->
-    <section id="tab-admin" class="hidden">
-      <div id="adminLoginBox" class="admin-box">
-        <div style="font-weight:700; color:var(--gold);">Вход в панель создателя (Email и пароль)</div>
-        <div class="subtitle">Введите почту <strong>sfertop234@gmail.com</strong> и ваш пароль администратора из Firebase.</div>
-        <input id="adminEmailInput" type="email" value="sfertop234@gmail.com" placeholder="Email администратора..." />
-        <input id="adminPassInput" type="password" placeholder="Пароль администратора..." />
-        <button id="adminEmailLoginBtn" type="button" class="action-btn">Войти в админку</button>
-        <div id="adminAuthError" class="subtitle" style="color:#ef4444;"></div>
-      </div>
-
-      <div id="adminPanelBox" class="hidden">
-        <div class="admin-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div>
-              <strong style="color:var(--gold);">Панель управления Рюи (v1.1.0)</strong>
-              <div id="adminSignedEmail" class="subtitle" style="font-size:0.78rem;"></div>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button id="toggleMaintBtn" type="button" class="warn-btn">Включить техперерыв</button>
-              <button id="adminLogoutBtn" type="button" class="secondary-btn">Выйти</button>
-            </div>
-          </div>
-          <div class="subtitle">Режим техперерыва для остальных: <strong id="maintStatusLabel" style="color:var(--text);">ВЫКЛЮЧЕН</strong></div>
-          <div class="stat-grid">
-            <div class="stat-card">
-              <div class="item-class">Сейчас на сайте</div>
-              <div class="stat-num" id="adminOnlineCount">1</div>
-            </div>
-            <div class="stat-card">
-              <div class="item-class">Активных розыгрышей</div>
-              <div class="stat-num" id="adminActiveGw">0</div>
-            </div>
-            <div class="stat-card">
-              <div class="item-class">Обращений в поддержку</div>
-              <div class="stat-num" id="adminTicketsCount">0</div>
-            </div>
-          </div>
-          <div>
-            <div class="item-class" style="margin-bottom:4px;">Кто сейчас на сайте:</div>
-            <div id="adminOnlineList" class="subtitle">—</div>
-          </div>
-        </div>
-
-        <div class="admin-box">
-          <div style="font-weight:700; color:var(--accent);">📢 Объявление на главной странице</div>
-          <input id="adminAnnounceInput" type="text" placeholder="Текст объявления для всех игроков..." />
-          <button id="saveAnnounceBtn" type="button" class="action-btn">Обновить объявление</button>
-          <div id="announceSavedNote" class="ok-msg hidden">Объявление сохранено!</div>
-        </div>
-
-        <div class="admin-box">
-          <div style="font-weight:700; color:var(--accent);">💲 Обновить цену юнита (сохраняется в базе)</div>
-          <select id="editPriceUnitSelect"></select>
-          <input id="editPriceValueInput" type="text" placeholder="Новая цена (например: 125 или 32K)" />
-          <button id="savePriceBtn" type="button" class="action-btn">Сохранить цену</button>
-          <div id="priceSavedNote" class="ok-msg hidden">Цена обновлена у всех!</div>
-        </div>
-
-        <div class="admin-box">
-          <div style="font-weight:700; color:var(--gold);">🎟️ Добавить код в раздел «Коды»</div>
-          <div class="gw-row">
-            <input id="newCodeStr" type="text" placeholder="Код (например: NewUpdate110)" />
-            <input id="newCodeReward" type="text" placeholder="Награда (например: 5,000 Gems)" />
-            <button id="addCodeBtn" type="button" class="action-btn">Добавить код</button>
-          </div>
-          <div id="adminCodesList" class="trade-list"></div>
-        </div>
-
-        <div class="admin-box" style="border-color: rgba(245, 158, 11, 0.4);">
-          <div style="font-weight:700; color:var(--gold);">🎯 Накрутить шансы на розыгрыш (скрыто от всех)</div>
-          <div class="subtitle">Выбери активный розыгрыш и участника, которому нужно повысить шанс победы.</div>
-          <select id="rigGwSelect">
-            <option value="">— Выбери активный розыгрыш —</option>
-          </select>
-          <select id="rigUserSelect">
-            <option value="">— Сначала выбери розыгрыш —</option>
-          </select>
-          <select id="rigMultiplier">
-            <option value="5">Повышенный шанс (x5)</option>
-            <option value="20">Высокий шанс (x20)</option>
-            <option value="100">Максимальный шанс (x100)</option>
-            <option value="999999" selected>Гарантированная победа (100%)</option>
-            <option value="1">Сбросить на обычный шанс (x1)</option>
-          </select>
-          <button id="applyRigBtn" type="button" class="warn-btn">Применить накрутку</button>
-          <div id="rigStatusNote" class="ok-msg hidden">Настройки шансов сохранены скрытно!</div>
-        </div>
-
-        <div style="font-weight:700; margin-bottom:10px;">📩 Сообщения из поддержки (баги и вопросы):</div>
-        <div id="adminTicketsGrid" class="grid" style="margin-bottom:20px;"></div>
-
-        <div style="font-weight:700; margin-bottom:10px;">🎁 Все розыгрыши (удаление любого розыгрыша):</div>
-        <div id="adminGwGrid" class="grid"></div>
-      </div>
     </section>
   </div>
 
@@ -582,30 +467,43 @@
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-
+  <script>
     const FIREBASE_DB_URL = "https://soccers-td-db-default-rtdb.europe-west1.firebasedatabase.app";
-    const ADMIN_EMAIL = "sfertop234@gmail.com";
-
-    // Подставь свои значения из настроек Web App в Firebase Console
-    const FIREBASE_CONFIG = {
-      apiKey: "ВСТАВЬ_API_KEY",
-      authDomain: "soccers-td-db.firebaseapp.com",
-      databaseURL: FIREBASE_DB_URL,
-      projectId: "soccers-td-db",
-      storageBucket: "soccers-td-db.appspot.com",
-      messagingSenderId: "ВСТАВЬ_SENDER_ID",
-      appId: "ВСТАВЬ_APP_ID"
-    };
-
-    const app = initializeApp(FIREBASE_CONFIG);
-    const auth = getAuth(app);
-
-    let currentFirebaseUser = null;
 
     const DEFAULT_UNITS = [
+      { name: "fortune frost", className: "FORTUNE", rawValue: "630", prevRaw: "680" },
+      { name: "payday frost", className: "PAYDAY", rawValue: "700", prevRaw: "790" },
+      { name: "kogane", className: "MYTHIC", rawValue: "685", prevRaw: "745" },
+      { name: "traited kogane", className: "TRAITED", rawValue: "700", prevRaw: "760" },
+      { name: "fortune kogane", className: "FORTUNE", rawValue: "750", prevRaw: "810" },
+      { name: "payday kogane", className: "PAYDAY", rawValue: "830", prevRaw: "900" },
+      { name: "pinata", className: "MYTHIC", rawValue: "290", prevRaw: "320" },
+      { name: "traited pinata", className: "TRAITED", rawValue: "305", prevRaw: "335" },
+      { name: "fortune pinata", className: "FORTUNE", rawValue: "400", prevRaw: "430" },
+      { name: "megumi", className: "SPECIAL GRADE", rawValue: "Stable", prevRaw: "Stable" },
+      { name: "naoya", className: "SPECIAL GRADE", rawValue: "145", prevRaw: "115" },
+      { name: "traited naoya", className: "TRAITED", rawValue: "190", prevRaw: "160" },
+      { name: "tho naoya", className: "THO / TA / HR / C2", rawValue: "485", prevRaw: "485" },
+      { name: "TA naoya", className: "THO / TA / HR / C2", rawValue: "550", prevRaw: "550" },
+      { name: "anni yuta", className: "ANNIVERSARY", rawValue: "50", prevRaw: "60" },
+      { name: "traited anni yuta", className: "TRAITED", rawValue: "65", prevRaw: "75" },
+      { name: "harv", className: "MYTHIC", rawValue: "2,400", prevRaw: "2,225" },
+      { name: "traited harv", className: "TRAITED", rawValue: "2,460", prevRaw: "2,285" },
+      { name: "hr harv", className: "THO / TA / HR / C2", rawValue: "2,600", prevRaw: "2,430" },
+      { name: "tho harv", className: "THO / TA / HR / C2", rawValue: "2,860", prevRaw: "2,640" },
+      { name: "tho evojo", className: "THO / TA / HR / C2", rawValue: "900", prevRaw: "940" },
+      { name: "mega mush evojo", className: "THO / TA / HR / C2", rawValue: "680", prevRaw: "715" },
+      { name: "TA evojo", className: "THO / TA / HR / C2", rawValue: "1,125", prevRaw: "1,160" },
+      { name: "candy machine", className: "MYTHIC", rawValue: "480", prevRaw: "530" },
+      { name: "traited candy", className: "TRAITED", rawValue: "495", prevRaw: "545" },
+      { name: "fortune candy", className: "FORTUNE", rawValue: "625", prevRaw: "650" },
+      { name: "c2 candy", className: "THO / TA / HR / C2", rawValue: "670", prevRaw: "720" },
+      { name: "payday candy", className: "PAYDAY", rawValue: "640", prevRaw: "685" },
+      { name: "tol", className: "MYTHIC", rawValue: "1,445", prevRaw: "1,545" },
+      { name: "traited tol", className: "TRAITED", rawValue: "1,460", prevRaw: "1,560" },
+      { name: "fortune tol", className: "FORTUNE", rawValue: "1,555", prevRaw: "1,670" },
+      { name: "frost blossom", className: "MYTHIC", rawValue: "545", prevRaw: "585" },
+      { name: "traited frost", className: "TRAITED", rawValue: "560", prevRaw: "600" },
       { name: "Bad The Anniversary Trait", className: "ASCENDED", rawValue: "320", prevRaw: "300" },
       { name: "The King Killer", className: "ASCENDED", rawValue: "161K", prevRaw: "155K" },
       { name: "Bad heavenly restriction", className: "ASCENDED", rawValue: "70", prevRaw: "70" },
@@ -638,13 +536,7 @@
       { name: "Strongest sorcerer disco", className: "ANNIVERSARY", rawValue: "55", prevRaw: "55" },
       { name: "Party cannon", className: "ANNIVERSARY", rawValue: "35", prevRaw: "40" },
       { name: "Red scarf sorcerer summer", className: "MYTHIC", rawValue: "30.5K", prevRaw: "29K" },
-      { name: "Harvester curse", className: "MYTHIC", rawValue: "2,225", prevRaw: "2,100" },
-      { name: "Tree of Life", className: "MYTHIC", rawValue: "1,640", prevRaw: "1,700" },
       { name: "Frames sorcerer", className: "MYTHIC", rawValue: "950", prevRaw: "900" },
-      { name: "Kogane", className: "MYTHIC", rawValue: "940", prevRaw: "940" },
-      { name: "Candy Machine", className: "MYTHIC", rawValue: "865", prevRaw: "830" },
-      { name: "Frost blossom", className: "MYTHIC", rawValue: "765", prevRaw: "790" },
-      { name: "Pinata", className: "MYTHIC", rawValue: "500", prevRaw: "500" },
       { name: "Shadow sorcerer", className: "MYTHIC", rawValue: "275", prevRaw: "260" },
       { name: "Wealth sorcerer", className: "MYTHIC", rawValue: "275", prevRaw: "275" },
       { name: "Blood curse", className: "MYTHIC", rawValue: "240", prevRaw: "255" },
@@ -724,14 +616,6 @@
       return localStorage.getItem(NICK_KEY) || ("Гость#" + getUserId().slice(-4).toUpperCase());
     }
 
-    function isAdmin() {
-      return Boolean(
-        currentFirebaseUser &&
-        currentFirebaseUser.email &&
-        currentFirebaseUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()
-      );
-    }
-
     function renderAvatarEl(el, name, avatarUrl) {
       if (!el) return;
       const cleanUrl = (avatarUrl || "").trim();
@@ -753,10 +637,10 @@
       const nick = localStorage.getItem(NICK_KEY) || "";
       const bio = localStorage.getItem(BIO_KEY) || "";
       const avatar = localStorage.getItem(AVATAR_KEY) || "";
-      const displayName = nick || (isAdmin() ? "Рюи" : "Гость");
+      const displayName = nick || "Гость";
 
       document.getElementById("currentNickLabel").textContent = displayName;
-      document.getElementById("headerBioLabel").textContent = bio || (isAdmin() ? ADMIN_EMAIL : "Без био");
+      document.getElementById("headerBioLabel").textContent = bio || "Без био";
       renderAvatarEl(document.getElementById("headerAvatar"), displayName, avatar);
 
       if (nick) {
@@ -806,7 +690,7 @@
 
     let units = [...DEFAULT_UNITS];
     let codes = [...DEFAULT_CODES];
-    let announcement = "Добро пожаловать в обновление v1.1.0! Настройте дизайн и профиль в кнопке «Настройки» и проверяйте трейды.";
+    let announcement = "Обновлены валюты юнитов и трейты из канала #валюта-юнитов! Проверяйте цены и калькулятор трейдов.";
     let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
     let haveList = JSON.parse(localStorage.getItem(HAVE_KEY) || "[]");
     let wantList = JSON.parse(localStorage.getItem(WANT_KEY) || "[]");
@@ -815,40 +699,20 @@
     let getItems = [];
     let giveaways = {};
     let onlineUsers = {};
-    let supportTickets = {};
-    let maintenanceEnabled = false;
     const dbStatusEl = document.getElementById("dbStatusText");
 
     async function dbRequest(path, method = "GET", body = null) {
       const base = FIREBASE_DB_URL.replace(/\/+$/, "");
-      let url = `${base}/${path}.json`;
-      if (currentFirebaseUser) {
-        const token = await currentFirebaseUser.getIdToken();
-        url += `?auth=${encodeURIComponent(token)}`;
-      }
       const opts = { method, headers: { "Content-Type": "application/json" } };
       if (body !== null) opts.body = JSON.stringify(body);
-      const res = await fetch(url, opts);
+      const res = await fetch(`${base}/${path}.json`, opts);
       if (!res.ok) throw new Error("DB Error");
       return res.json();
     }
 
-    function applyMaintenanceGate() {
-      const blocked = maintenanceEnabled && !isAdmin();
-      document.getElementById("maintenanceScreen").classList.toggle("hidden", !blocked);
-      document.getElementById("mainApp").classList.toggle("hidden", blocked);
-
-      const btn = document.getElementById("toggleMaintBtn");
-      const label = document.getElementById("maintStatusLabel");
-      if (btn) btn.textContent = maintenanceEnabled ? "Выключить техперерыв" : "Включить техперерыв";
-      if (label) {
-        label.textContent = maintenanceEnabled ? "АКТИВЕН (остальные не видят сайт)" : "ВЫКЛЮЧЕН";
-        label.style.color = maintenanceEnabled ? "#eab308" : "#16a34a";
-      }
-    }
-
     function parseNum(str) {
       const clean = String(str || "0").replace(/,/g, "").trim().toUpperCase();
+      if (clean === "STABLE") return 0;
       if (clean.endsWith("K")) return parseFloat(clean) * 1000;
       if (clean.endsWith("M")) return parseFloat(clean) * 1000000;
       return parseFloat(clean) || 0;
@@ -864,11 +728,6 @@
           if (prev && units[prev]) el.value = prev;
         }
       });
-
-      const editSelect = document.getElementById("editPriceUnitSelect");
-      const prevIdx = editSelect.value || "0";
-      editSelect.innerHTML = opts;
-      if (units[prevIdx]) editSelect.value = prevIdx;
     }
 
     window.toggleFavorite = function(name) {
@@ -895,7 +754,7 @@
         return { ...u, cur, trend, isFav };
       }).filter(u => {
         if (onlyFavs && !u.isFav) return false;
-        if (q && !u.name.toLowerCase().includes(q)) return false;
+        if (q && !u.name.toLowerCase().includes(q) && !u.className.toLowerCase().includes(q)) return false;
         if (cls !== "ALL" && u.className !== cls) return false;
         if (trd !== "ALL" && u.trend !== trd) return false;
         return true;
@@ -1048,7 +907,7 @@
       try {
         const uid = getUserId();
         await dbRequest(`online/${uid}`, "PUT", {
-          nick: isAdmin() ? "Рюи (Создатель)" : getUserNick(),
+          nick: getUserNick(),
           lastSeen: Date.now()
         });
       } catch {}
@@ -1056,39 +915,17 @@
 
     async function syncFromCloud() {
       try {
-        const [gwData, onlineData, maintData, ticketsData, savedUnits, savedCodes, savedAnnounce] = await Promise.all([
+        const [gwData, onlineData, savedAnnounce] = await Promise.all([
           dbRequest("giveaways"),
           dbRequest("online"),
-          dbRequest("settings/maintenance"),
-          dbRequest("support_tickets"),
-          dbRequest("settings/units"),
-          dbRequest("settings/codes"),
           dbRequest("settings/announcement")
         ]);
         giveaways = gwData || {};
-        supportTickets = ticketsData || {};
-        maintenanceEnabled = Boolean(maintData);
 
         if (typeof savedAnnounce === "string" && savedAnnounce.trim()) {
           announcement = savedAnnounce.trim();
           document.getElementById("announceText").textContent = announcement;
-          const annInput = document.getElementById("adminAnnounceInput");
-          if (annInput && document.activeElement !== annInput) annInput.value = announcement;
         }
-
-        if (Array.isArray(savedUnits) && savedUnits.length > 0) {
-          units = savedUnits;
-          populateUnitSelectors();
-          renderPrices();
-          renderTrades();
-        }
-
-        if (Array.isArray(savedCodes) && savedCodes.length > 0) {
-          codes = savedCodes;
-          renderCodes();
-        }
-
-        applyMaintenanceGate();
 
         const now = Date.now();
         const activeOnline = {};
@@ -1112,11 +949,10 @@
         const time = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         dbStatusEl.textContent = `Онлайн (${time})`;
       } catch {
-        dbStatusEl.textContent = "Ошибка сети";
+        dbStatusEl.textContent = "Локальный режим";
       }
 
       renderGiveaways();
-      renderAdminPanel();
     }
 
     window.copyWinners = function(id, btn) {
@@ -1131,7 +967,6 @@
 
     function renderGiveaways() {
       const myId = getUserId();
-      const adminMode = isAdmin();
       const entries = Object.entries(giveaways || {})
         .filter(([, gw]) => gw && gw.text)
         .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
@@ -1164,8 +999,8 @@
           actionBlock = `<button type="button" class="${joined ? "secondary-btn" : "action-btn"}" onclick="toggleJoin('${id}')">${joined ? "Выйти из участия" : "Участвовать"}</button>`;
         }
 
-        const deleteBtn = (isCreator || adminMode)
-          ? `<button type="button" class="danger-btn" onclick="deleteGiveaway('${id}')">${adminMode && !isCreator ? "Удалить (Админ)" : "Удалить"}</button>`
+        const deleteBtn = isCreator
+          ? `<button type="button" class="danger-btn" onclick="deleteGiveaway('${id}')">Удалить</button>`
           : "";
 
         return `
@@ -1187,195 +1022,89 @@
       }).join("");
     }
 
-    function updateRigUsersDropdown() {
-      const gwSelect = document.getElementById("rigGwSelect");
-      const userSelect = document.getElementById("rigUserSelect");
-      const selectedGwId = gwSelect.value;
-      const gw = giveaways[selectedGwId];
+    window.toggleJoin = async function(id) {
+      const myId = getUserId();
+      const gw = giveaways[id];
+      if (!gw || gw.finished || gw.creatorId === myId) return;
 
-      if (!gw || !gw.participants || Object.keys(gw.participants).length === 0) {
-        userSelect.innerHTML = `<option value="">— В этом розыгрыше пока нет участников —</option>`;
-        return;
-      }
-
-      const weights = gw.weights || {};
-      userSelect.innerHTML = Object.entries(gw.participants).map(([uid, nick]) => {
-        const w = weights[uid] || 1;
-        const mark = w > 1 ? ` [накручено x${w}]` : "";
-        return `<option value="${uid}">${nick}${mark}</option>`;
-      }).join("");
-    }
-
-    function renderAdminCodesList() {
-      document.getElementById("adminCodesList").innerHTML = codes.map((c, i) => `
-        <div class="trade-chip">
-          <span><strong>${c.code}</strong> — ${c.reward} (${c.status})</span>
-          <div style="display:flex; gap:6px; width:auto;">
-            <button type="button" class="secondary-btn" style="padding:4px 8px;" onclick="toggleCodeStatus(${i})">${c.status === "Активен" ? "Истёк" : "Активировать"}</button>
-            <button type="button" class="danger-btn" style="padding:4px 8px;" onclick="deleteCodeItem(${i})">×</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    window.toggleCodeStatus = async function(idx) {
-      if (!isAdmin() || !codes[idx]) return;
-      codes[idx].status = codes[idx].status === "Активен" ? "Истёк" : "Активен";
-      await dbRequest("settings/codes", "PUT", codes);
-      renderCodes();
-      renderAdminCodesList();
-    };
-
-    window.deleteCodeItem = async function(idx) {
-      if (!isAdmin()) return;
-      codes.splice(idx, 1);
-      await dbRequest("settings/codes", "PUT", codes);
-      renderCodes();
-      renderAdminCodesList();
-    };
-
-    function renderAdminPanel() {
-      const logged = isAdmin();
-      document.getElementById("adminLoginBox").classList.toggle("hidden", logged);
-      document.getElementById("adminPanelBox").classList.toggle("hidden", !logged);
-
-      const errEl = document.getElementById("adminAuthError");
-      if (!logged && currentFirebaseUser && currentFirebaseUser.email) {
-        errEl.textContent = `Аккаунт ${currentFirebaseUser.email} не является администратором (${ADMIN_EMAIL}).`;
-      } else if (!logged) {
-        errEl.textContent = "";
-      }
-
-      if (!logged) return;
-
-      document.getElementById("adminSignedEmail").textContent = `Вошёл как: ${currentFirebaseUser.email}`;
-      applyMaintenanceGate();
-      renderAdminCodesList();
-
-      const onlineList = Object.values(onlineUsers);
-      document.getElementById("adminOnlineCount").textContent = String(Math.max(1, onlineList.length));
-      document.getElementById("adminOnlineList").textContent = onlineList.length
-        ? onlineList.map(u => u.nick || "Гость").join(", ")
-        : "Рюи (Создатель)";
-
-      const entries = Object.entries(giveaways || {})
-        .filter(([, gw]) => gw && gw.text)
-        .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
-
-      const activeEntries = entries.filter(([, gw]) => !gw.finished);
-      document.getElementById("adminActiveGw").textContent = String(activeEntries.length);
-
-      const rigGwSelect = document.getElementById("rigGwSelect");
-      const prevGwVal = rigGwSelect.value;
-      rigGwSelect.innerHTML = `<option value="">— Выбери активный розыгрыш —</option>` +
-        activeEntries.map(([id, gw]) => `<option value="${id}">${gw.text.slice(0, 40)} (от ${gw.author})</option>`).join("");
-      if (prevGwVal && giveaways[prevGwVal] && !giveaways[prevGwVal].finished) {
-        rigGwSelect.value = prevGwVal;
-      }
-      updateRigUsersDropdown();
-
-      const ticketEntries = Object.entries(supportTickets || {})
-        .filter(([, t]) => t && t.message)
-        .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
-      document.getElementById("adminTicketsCount").textContent = String(ticketEntries.length);
-      document.getElementById("supPublicBadge").textContent = String(ticketEntries.length);
-
-      const ticketsGrid = document.getElementById("adminTicketsGrid");
-      if (!ticketEntries.length) {
-        ticketsGrid.innerHTML = `<div class="item-card"><div class="subtitle">Сообщений в поддержку пока нет.</div></div>`;
+      const participants = gw.participants || {};
+      if (participants[myId]) {
+        await dbRequest(`giveaways/${id}/participants/${myId}`, "DELETE");
       } else {
-        ticketsGrid.innerHTML = ticketEntries.map(([tid, t]) => {
-          const dt = t.createdAt ? new Date(t.createdAt).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
-          return `
-            <article class="item-card">
-              <div>
-                <div class="item-class">${t.type || "Обращение"} • ${dt}</div>
-                <div class="item-name" style="margin-top:2px;">От: ${t.nick}</div>
-                <div class="subtitle" style="margin-top:6px; white-space:pre-line; color:var(--text);">${t.message}</div>
-              </div>
-              <div>
-                <button type="button" class="secondary-btn" onclick="deleteTicket('${tid}')">Закрыть / Удалить</button>
-              </div>
-            </article>
-          `;
-        }).join("");
-      }
-
-      const adminGrid = document.getElementById("adminGwGrid");
-      if (!entries.length) {
-        adminGrid.innerHTML = `<div class="item-card"><div class="subtitle">Розыгрышей в базе нет.</div></div>`;
-        return;
-      }
-
-      adminGrid.innerHTML = entries.map(([id, gw]) => {
-        const pNames = Object.values(gw.participants || {});
-        return `
-          <article class="item-card">
-            <div>
-              <div class="item-class">Автор: ${gw.author} • ${gw.finished ? "Завершён" : formatLeft(gw.endsAt - Date.now())}</div>
-              <div class="item-name" style="margin-top:4px;">${gw.text}</div>
-            </div>
-            <div class="subtitle">Участники (${pNames.length}): ${pNames.length ? pNames.join(", ") : "пока никого"}</div>
-            <div>
-              <button type="button" class="danger-btn" onclick="deleteGiveaway('${id}')">Удалить розыгрыш</button>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    async function triggerEmailAdminLogin(emailInput, passInput, statusTargetEl) {
-      const email = (emailInput?.value || "").trim();
-      const pass = (passInput?.value || "").trim();
-      if (!email || !pass) {
-        if (statusTargetEl) statusTargetEl.textContent = "Введите email и пароль!";
-        return;
-      }
-      if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-        if (statusTargetEl) statusTargetEl.textContent = `Вход разрешён только для почты ${ADMIN_EMAIL}.`;
-        return;
-      }
-      try {
-        if (statusTargetEl) statusTargetEl.textContent = "";
-        await signInWithEmailAndPassword(auth, email, pass);
-        if (passInput) passInput.value = "";
-      } catch (err) {
-        if (statusTargetEl) {
-          statusTargetEl.textContent = "Ошибка входа: проверьте пароль и включён ли Email/Password в Firebase Auth.";
+        let nick = localStorage.getItem(NICK_KEY);
+        if (!nick) {
+          nick = prompt("Введи свой ник в Discord для участия:") || getUserNick();
+          localStorage.setItem(NICK_KEY, nick.trim());
+          syncProfileUI();
         }
+        await dbRequest(`giveaways/${id}/participants/${myId}`, "PUT", nick.trim());
       }
-    }
+      await syncFromCloud();
+    };
 
-    document.getElementById("adminEmailLoginBtn").addEventListener("click", () => {
-      triggerEmailAdminLogin(
-        document.getElementById("adminEmailInput"),
-        document.getElementById("adminPassInput"),
-        document.getElementById("adminAuthError")
-      );
-    });
+    window.deleteGiveaway = async function(id) {
+      const myId = getUserId();
+      const gw = giveaways[id];
+      if (!gw || gw.creatorId !== myId) return;
+      await dbRequest(`giveaways/${id}`, "DELETE");
+      await syncFromCloud();
+    };
 
-    document.getElementById("maintEmailLoginBtn").addEventListener("click", () => {
-      triggerEmailAdminLogin(
-        document.getElementById("maintEmailInput"),
-        document.getElementById("maintPassInput"),
-        document.getElementById("maintAuthStatus")
-      );
-    });
+    document.getElementById("gwForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const author = document.getElementById("gwAuthor").value.trim();
+      const text = document.getElementById("gwText").value.trim();
+      const minutes = Math.max(1, parseInt(document.getElementById("gwMinutes").value, 10) || 5);
+      const winnersCount = Math.max(1, parseInt(document.getElementById("gwWinners").value, 10) || 1);
+      if (!author || !text) return;
 
-    document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
-      await signOut(auth);
-    });
-
-    onAuthStateChanged(auth, (user) => {
-      currentFirebaseUser = user || null;
+      localStorage.setItem(NICK_KEY, author);
       syncProfileUI();
-      applyMaintenanceGate();
-      sendHeartbeat();
-      renderGiveaways();
-      renderAdminPanel();
+
+      const id = "gw_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      const payload = {
+        creatorId: getUserId(),
+        author,
+        text,
+        winnersCount,
+        createdAt: Date.now(),
+        endsAt: Date.now() + minutes * 60000,
+        participants: {},
+        weights: {},
+        winners: [],
+        finished: false
+      };
+
+      await dbRequest(`giveaways/${id}`, "PUT", payload);
+      document.getElementById("gwText").value = "";
+      await syncFromCloud();
     });
 
-    // СОБЫТИЯ НАСТРОЕК И АККАУНТА
+    document.getElementById("supportForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nick = document.getElementById("supNick").value.trim();
+      const type = document.getElementById("supType").value;
+      const message = document.getElementById("supMessage").value.trim();
+      if (!nick || !message) return;
+
+      localStorage.setItem(NICK_KEY, nick);
+      syncProfileUI();
+      const tid = "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5);
+      try {
+        await dbRequest(`support_tickets/${tid}`, "PUT", {
+          nick,
+          type,
+          message,
+          createdAt: Date.now()
+        });
+      } catch {}
+
+      document.getElementById("supMessage").value = "";
+      const note = document.getElementById("supSentNote");
+      note.classList.remove("hidden");
+      setTimeout(() => note.classList.add("hidden"), 3000);
+    });
+
     const settingsModal = document.getElementById("settingsModal");
     document.getElementById("openSettingsBtn").addEventListener("click", openSettingsModal);
     document.getElementById("headerProfileBtn").addEventListener("click", openSettingsModal);
@@ -1443,163 +1172,6 @@
       syncProfileUI();
       sendHeartbeat();
       closeSettingsModal();
-    });
-
-    document.getElementById("saveAnnounceBtn").addEventListener("click", async () => {
-      if (!isAdmin()) return;
-      const text = document.getElementById("adminAnnounceInput").value.trim();
-      if (!text) return;
-      announcement = text;
-      document.getElementById("announceText").textContent = announcement;
-      await dbRequest("settings/announcement", "PUT", announcement);
-      const note = document.getElementById("announceSavedNote");
-      note.classList.remove("hidden");
-      setTimeout(() => note.classList.add("hidden"), 2500);
-    });
-
-    document.getElementById("addCodeBtn").addEventListener("click", async () => {
-      if (!isAdmin()) return;
-      const code = document.getElementById("newCodeStr").value.trim();
-      const reward = document.getElementById("newCodeReward").value.trim();
-      if (!code || !reward) return alert("Введи код и награду!");
-      codes.unshift({ code, reward, status: "Активен" });
-      await dbRequest("settings/codes", "PUT", codes);
-      document.getElementById("newCodeStr").value = "";
-      document.getElementById("newCodeReward").value = "";
-      renderCodes();
-      renderAdminCodesList();
-    });
-
-    document.getElementById("savePriceBtn").addEventListener("click", async () => {
-      if (!isAdmin()) return;
-      const idx = parseInt(document.getElementById("editPriceUnitSelect").value, 10);
-      const newVal = document.getElementById("editPriceValueInput").value.trim();
-      if (!units[idx] || !newVal) return alert("Выбери юнита и введи новую цену!");
-
-      units[idx].prevRaw = units[idx].rawValue;
-      units[idx].rawValue = newVal;
-      await dbRequest("settings/units", "PUT", units);
-
-      document.getElementById("editPriceValueInput").value = "";
-      const note = document.getElementById("priceSavedNote");
-      note.classList.remove("hidden");
-      setTimeout(() => note.classList.add("hidden"), 2500);
-      populateUnitSelectors();
-      renderPrices();
-      renderTrades();
-    });
-
-    document.getElementById("rigGwSelect").addEventListener("change", updateRigUsersDropdown);
-
-    document.getElementById("applyRigBtn").addEventListener("click", async () => {
-      if (!isAdmin()) return;
-      const gwId = document.getElementById("rigGwSelect").value;
-      const uid = document.getElementById("rigUserSelect").value;
-      const mult = Number(document.getElementById("rigMultiplier").value) || 1;
-      if (!gwId || !uid) return alert("Выбери розыгрыш и участника!");
-
-      await dbRequest(`giveaways/${gwId}/weights/${uid}`, "PUT", mult);
-      const note = document.getElementById("rigStatusNote");
-      note.classList.remove("hidden");
-      setTimeout(() => note.classList.add("hidden"), 2500);
-      await syncFromCloud();
-    });
-
-    window.deleteTicket = async function(tid) {
-      if (!isAdmin()) return;
-      await dbRequest(`support_tickets/${tid}`, "DELETE");
-      await syncFromCloud();
-    };
-
-    window.toggleJoin = async function(id) {
-      const myId = getUserId();
-      const gw = giveaways[id];
-      if (!gw || gw.finished || gw.creatorId === myId) return;
-
-      const participants = gw.participants || {};
-      if (participants[myId]) {
-        await dbRequest(`giveaways/${id}/participants/${myId}`, "DELETE");
-      } else {
-        let nick = localStorage.getItem(NICK_KEY);
-        if (!nick) {
-          nick = prompt("Введи свой ник в Discord для участия:") || getUserNick();
-          localStorage.setItem(NICK_KEY, nick.trim());
-          syncProfileUI();
-        }
-        await dbRequest(`giveaways/${id}/participants/${myId}`, "PUT", nick.trim());
-      }
-      await syncFromCloud();
-    };
-
-    window.deleteGiveaway = async function(id) {
-      const myId = getUserId();
-      const gw = giveaways[id];
-      if (!gw) return;
-      if (gw.creatorId !== myId && !isAdmin()) return;
-      await dbRequest(`giveaways/${id}`, "DELETE");
-      await syncFromCloud();
-    };
-
-    document.getElementById("gwForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const author = document.getElementById("gwAuthor").value.trim();
-      const text = document.getElementById("gwText").value.trim();
-      const minutes = Math.max(1, parseInt(document.getElementById("gwMinutes").value, 10) || 5);
-      const winnersCount = Math.max(1, parseInt(document.getElementById("gwWinners").value, 10) || 1);
-      if (!author || !text) return;
-
-      localStorage.setItem(NICK_KEY, author);
-      syncProfileUI();
-
-      const id = "gw_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-      const payload = {
-        creatorId: getUserId(),
-        author,
-        text,
-        winnersCount,
-        createdAt: Date.now(),
-        endsAt: Date.now() + minutes * 60000,
-        participants: {},
-        weights: {},
-        winners: [],
-        finished: false
-      };
-
-      await dbRequest(`giveaways/${id}`, "PUT", payload);
-      document.getElementById("gwText").value = "";
-      await syncFromCloud();
-    });
-
-    document.getElementById("supportForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const nick = document.getElementById("supNick").value.trim();
-      const type = document.getElementById("supType").value;
-      const message = document.getElementById("supMessage").value.trim();
-      if (!nick || !message) return;
-
-      localStorage.setItem(NICK_KEY, nick);
-      syncProfileUI();
-      const tid = "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5);
-      await dbRequest(`support_tickets/${tid}`, "PUT", {
-        nick,
-        type,
-        message,
-        createdAt: Date.now()
-      });
-
-      document.getElementById("supMessage").value = "";
-      const note = document.getElementById("supSentNote");
-      note.classList.remove("hidden");
-      setTimeout(() => note.classList.add("hidden"), 3000);
-      await syncFromCloud();
-    });
-
-    document.getElementById("toggleMaintBtn").addEventListener("click", async () => {
-      if (!isAdmin()) return;
-      maintenanceEnabled = !maintenanceEnabled;
-      await dbRequest("settings/maintenance", "PUT", maintenanceEnabled);
-      applyMaintenanceGate();
-      renderAdminPanel();
     });
 
     document.getElementById("favFilterBtn").addEventListener("click", (e) => {
@@ -1696,7 +1268,7 @@
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const tab = btn.dataset.tab;
-        ["prices", "trades", "giveaways", "codes", "creators", "updates", "support", "admin"].forEach(t => {
+        ["prices", "trades", "giveaways", "codes", "creators", "updates", "support"].forEach(t => {
           document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
         });
       });
