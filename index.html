@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOCCERS TOWER DEFENS EXCLUSIVE v1.1.1 — Цены, Трейды, Роздачи, Чат и Заявки</title>
+  <title>SOCCERS TOWER DEFENS EXCLUSIVE v1.1.2</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -52,7 +52,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 16px 12px 56px; transition: background 0.2s, color 0.2s; }
-    .container { max-width: 1140px; margin: 0 auto; }
+    .container { max-width: 1160px; margin: 0 auto; }
 
     header {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
@@ -104,7 +104,7 @@
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .tab-btn {
       background: var(--card); color: var(--muted); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 14px; font-weight: 700; cursor: pointer; font-size: 0.88rem;
+      border-radius: 12px; padding: 10px 13px; font-weight: 700; cursor: pointer; font-size: 0.86rem;
       width: auto;
     }
     .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
@@ -136,7 +136,7 @@
     @media (max-width: 900px) { .controls { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 560px) { .controls { grid-template-columns: 1fr; } }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px; }
 
     .item-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
@@ -162,7 +162,7 @@
     .value-price { font-size: 1.25rem; font-weight: 800; color: var(--accent); }
     .prev-price { font-size: 0.78rem; color: var(--muted); }
 
-    .gw-form, .admin-box, .trade-panel, .chat-panel {
+    .gw-form, .admin-box, .trade-panel, .chat-panel, .wheel-panel {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 16px; margin-bottom: 16px; display: grid; gap: 10px;
     }
@@ -192,15 +192,39 @@
     body:not([data-theme="classic"]) .ok-msg { color: #4ade80; }
     .hidden { display: none !important; }
 
-    /* ЧАТ */
+    /* КОЛЕСО ФОРТУНЫ */
+    .wheel-stage {
+      display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 12px 0;
+      position: relative;
+    }
+    .wheel-pointer {
+      width: 0; height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 26px solid var(--gold);
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45));
+      margin-bottom: -8px; z-index: 2;
+    }
+    .wheel-canvas {
+      width: 290px; height: 290px; max-width: 82vw; max-height: 82vw;
+      border-radius: 50%; border: 5px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+
+    /* ЧАТ В СТИЛЕ DISCORD */
     .chat-feed {
-      display: grid; gap: 10px; max-height: 460px; overflow-y: auto;
+      display: grid; gap: 6px; max-height: 470px; overflow-y: auto;
       padding: 12px; border-radius: 12px;
-      background: rgba(127, 127, 127, 0.04); border: 1px solid var(--border);
+      background: rgba(127, 127, 127, 0.05); border: 1px solid var(--border);
     }
     .chat-msg {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; display: grid; gap: 8px;
+      border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px;
+      cursor: pointer; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s;
+    }
+    .chat-msg:hover { background: rgba(127, 127, 127, 0.08); }
+    .chat-msg.selected {
+      background: rgba(59, 130, 246, 0.14);
+      border-color: var(--accent);
     }
     .chat-msg-top {
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
@@ -209,12 +233,34 @@
       display: flex; align-items: center; gap: 10px; background: transparent; border: none;
       padding: 0; width: auto; cursor: pointer; text-align: left;
     }
-    .chat-time { font-size: 0.75rem; color: var(--muted); }
+    .chat-time { font-size: 0.74rem; color: var(--muted); }
+    .chat-msg-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .chat-unit-card {
       background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.35);
       border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between;
       align-items: center; gap: 8px; font-size: 0.85rem;
     }
+
+    /* ВИДЕО */
+    .video-box {
+      width: 100%; border-radius: 10px; overflow: hidden;
+      background: #000; border: 1px solid var(--border);
+    }
+    .video-box video, .video-box iframe {
+      width: 100%; aspect-ratio: 16 / 9; display: block; border: 0;
+    }
+
+    /* РЕЙДЫ / УРОВНИ / КУЛИНГ ГЕЙМ */
+    .mode-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mode-pill {
+      padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(127,127,127,0.06); color: var(--text); font-weight: 700;
+      font-size: 0.84rem; cursor: pointer; width: auto;
+    }
+    .mode-pill.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+    body[data-theme="old"] .mode-pill.active { color: #09090b; }
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
@@ -249,9 +295,9 @@
   <div id="mainApp" class="container">
     <header>
       <div>
-        <div class="brand-tag">EXCLUSIVE • v1.1.1</div>
+        <div class="brand-tag">EXCLUSIVE • v1.1.2</div>
         <h1>SOCCERS TOWER DEFENS exclusive</h1>
-        <p class="subtitle">Цены юнитов • Трейты • Трейды • Роздачи • Чат • Заявки</p>
+        <p class="subtitle">Цены • Трейды • Роздачи • Колесо • Чат • Видео • Рейды</p>
       </div>
       <div class="header-pills">
         <div id="headerProfileBtn" class="profile-chip" title="Открыть настройки профиля">
@@ -268,18 +314,21 @@
     </header>
 
     <div id="announceBar" class="announce-bar">
-      <span class="announce-tag">ОБНОВЛЕНИЕ v1.1.1</span>
-      <span id="announceText">Вышла версия v1.1.1: рабочий калькулятор трейдов, чат с выбором юнитов, объявление победителей роздачи и просмотр заявок поддержки!</span>
+      <span class="announce-tag">ОБНОВЛЕНИЕ v1.1.2</span>
+      <span id="announceText">Вышла версия v1.1.2: колесо фортуны, чат в стиле Discord (выдели своё сообщение для редактирования/удаления), вкладка Видео и помощь с рейдами / уровнями / кулинг гейм!</span>
     </div>
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="prices">Цены (<span id="unitsCount">0</span>)</button>
       <button class="tab-btn" data-tab="trades">⚖️ Трейды</button>
       <button class="tab-btn" data-tab="giveaways">Роздачи (<span id="gwCount">0</span>)</button>
+      <button class="tab-btn" data-tab="wheel">🎡 Колесо</button>
       <button class="tab-btn" data-tab="chat">💬 Чат (<span id="chatCountBadge">0</span>)</button>
+      <button class="tab-btn" data-tab="videos">🎬 Видео (<span id="videosCountBadge">0</span>)</button>
+      <button class="tab-btn" data-tab="help">⚔️ Помощь / Рейды (<span id="helpCountBadge">0</span>)</button>
       <button class="tab-btn" data-tab="codes">Коды (<span id="codesCount">3</span>)</button>
       <button class="tab-btn" data-tab="creators"># Создатели</button>
-      <button class="tab-btn" data-tab="updates">📋 v1.1.1</button>
+      <button class="tab-btn" data-tab="updates">📋 v1.1.2</button>
       <button class="tab-btn" data-tab="support">🆘 Поддержка</button>
       <button class="tab-btn" data-tab="tickets">📩 Заявки (<span id="ticketsBadge">0</span>)</button>
     </div>
@@ -321,7 +370,7 @@
     <!-- ВКЛАДКА ТРЕЙДОВ -->
     <section id="tab-trades" class="hidden">
       <div class="trade-panel">
-        <div style="font-weight:700;">Калькулятор обменов (Трейдов) — v1.1.1</div>
+        <div style="font-weight:700;">Калькулятор обменов (Трейдов) — v1.1.2</div>
         <div class="subtitle">Добавь юнитов или трейты с обеих сторон, чтобы сравнить стоимость обмена и разницу.</div>
         <div class="stat-grid">
           <div class="stat-card">
@@ -400,30 +449,140 @@
       <div id="gwGrid" class="grid"></div>
     </section>
 
-    <!-- ВКЛАДКА ЧАТА -->
+    <!-- ВКЛАДКА КОЛЕСА ФОРТУНЫ -->
+    <section id="tab-wheel" class="hidden">
+      <div class="wheel-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <div style="font-weight:700;">🎡 Колесо фортуны</div>
+            <div class="subtitle">Крути колесо на юнитов и награды, либо задай свои варианты через запятую.</div>
+          </div>
+          <button id="resetWheelBtn" type="button" class="secondary-btn">Стандартные юниты</button>
+        </div>
+
+        <input id="wheelItemsInput" type="text" placeholder="Варианты через запятую (например: harv, naoya, kogane, 2,000 Gems)" />
+
+        <div class="wheel-stage">
+          <div class="wheel-pointer"></div>
+          <canvas id="wheelCanvas" class="wheel-canvas" width="320" height="320"></canvas>
+          <button id="spinWheelBtn" type="button" class="action-btn" style="padding:11px 22px; font-size:1rem;">🎲 Крутить колесо</button>
+          <div id="wheelResultBox" class="winners-box hidden" style="width:100%; max-width:520px; text-align:center;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА ЧАТА (В СТИЛЕ DISCORD) -->
     <section id="tab-chat" class="hidden">
       <div class="chat-panel">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <div>
-            <div style="font-weight:700;">💬 Общий чат игроков и трейдов</div>
-            <div class="subtitle">Нажми на ник или аватар любого сообщения, чтобы посмотреть профиль игрока.</div>
+            <div style="font-weight:700;">💬 Общий чат (как в Discord)</div>
+            <div class="subtitle">Ваш ник и аватар берутся из «⚙️ Настройки». Нажмите на своё сообщение, чтобы выделить и отредактировать или удалить.</div>
           </div>
-          <button type="button" class="secondary-btn" onclick="openSettingsModal()">✏️ Мой профиль и аватар</button>
+          <button type="button" class="secondary-btn" onclick="openSettingsModal()">⚙️ Настройки профиля</button>
         </div>
 
         <div id="chatFeed" class="chat-feed"></div>
 
         <form id="chatForm" style="display:grid; gap:10px; margin-top:4px;">
-          <div class="gw-row">
-            <input id="chatNickInput" type="text" maxlength="32" placeholder="Ваш ник (обязательно для чата)..." required />
+          <div class="gw-row" style="grid-template-columns: 2fr 1fr;">
             <select id="chatUnitSelect">
-              <option value="">— Без прикреплённого юнита —</option>
+              <option value="">— Прикрепить юнита к сообщению (необязательно) —</option>
             </select>
-            <button type="submit" class="action-btn" style="width:100%;">Отправить</button>
+            <button type="submit" class="action-btn" style="width:100%;">Отправить в чат</button>
           </div>
-          <textarea id="chatTextInput" rows="2" maxlength="300" placeholder="Напишите сообщение в чат..." required></textarea>
+          <textarea id="chatTextInput" rows="2" maxlength="400" placeholder="Написать сообщение..." required></textarea>
         </form>
       </div>
+    </section>
+
+    <!-- ВКЛАДКА ВИДЕО -->
+    <section id="tab-videos" class="hidden">
+      <form id="videoForm" class="gw-form">
+        <div style="font-weight:700;">🎬 Выложить видео</div>
+        <div class="subtitle">Вставьте ссылку на видео (MP4 / YouTube / Rutube / VK) или выберите видеофайл с устройства.</div>
+        <input id="videoTitleInput" type="text" maxlength="100" placeholder="Название видео..." required />
+        <input id="videoUrlInput" type="text" placeholder="Ссылка на видео (https://...) — или выбери файл ниже" />
+        <input id="videoFileInput" type="file" accept="video/*" style="padding:6px;" />
+        <textarea id="videoDescInput" rows="2" maxlength="250" placeholder="Описание видео (необязательно)..."></textarea>
+        <button type="submit" class="action-btn">Опубликовать видео</button>
+      </form>
+      <div id="videosGrid" class="grid"></div>
+    </section>
+
+    <!-- ВКЛАДКА ПОМОЩИ: РЕЙДЫ / УРОВНИ / КУЛИНГ ГЕЙМ -->
+    <section id="tab-help" class="hidden">
+      <form id="helpForm" class="gw-form">
+        <div style="font-weight:700;">⚔️ Помощь: «Помогите пройти»</div>
+        <div class="subtitle">Выбери режим — Рейд, Уровни (1–15 + обычный/хард мод) или Кулинг гейм (персонаж) — и отправь запрос.</div>
+
+        <div class="mode-pills" id="helpModePills">
+          <button type="button" class="mode-pill active" data-mode="RAID">Рейд</button>
+          <button type="button" class="mode-pill" data-mode="LEVELS">Уровни (1–15)</button>
+          <button type="button" class="mode-pill" data-mode="CULLING">Кулинг гейм</button>
+        </div>
+
+        <!-- ВАРИАНТ 1: РЕЙД -->
+        <div id="helpRaidBox" style="display:grid; gap:8px;">
+          <label class="subtitle">Выберите рейд:</label>
+          <select id="helpRaidSelect">
+            <option value="РЕЙД СУКУНИ">РЕЙД СУКУНИ</option>
+            <option value="РЕЙД МЕГУНИ">РЕЙД МЕГУНИ</option>
+            <option value="РЕЙД ГОДЖО">РЕЙД ГОДЖО</option>
+            <option value="РЕЙД КЕНЗЯКУ">РЕЙД КЕНЗЯКУ</option>
+            <option value="РЕЙД ТОДЖИ">РЕЙД ТОДЖИ</option>
+            <option value="РЕЙД ПИНЯТИ">РЕЙД ПИНЯТИ</option>
+            <option value="РЕЙД КАЗИНО">РЕЙД КАЗИНО</option>
+          </select>
+        </div>
+
+        <!-- ВАРИАНТ 2: УРОВНИ 1-15 + ХАРД МОД ИЛИ ОБЫЧНЫЙ -->
+        <div id="helpLevelsBox" class="hidden" style="display:grid; gap:8px;">
+          <div class="trade-cols">
+            <div>
+              <label class="subtitle" style="display:block; margin-bottom:4px;">Уровень (1–15):</label>
+              <select id="helpLevelNum">
+                <option value="1">Уровень 1</option>
+                <option value="2">Уровень 2</option>
+                <option value="3">Уровень 3</option>
+                <option value="4">Уровень 4</option>
+                <option value="5">Уровень 5</option>
+                <option value="6">Уровень 6</option>
+                <option value="7">Уровень 7</option>
+                <option value="8">Уровень 8</option>
+                <option value="9">Уровень 9</option>
+                <option value="10">Уровень 10</option>
+                <option value="11">Уровень 11</option>
+                <option value="12">Уровень 12</option>
+                <option value="13">Уровень 13</option>
+                <option value="14">Уровень 14</option>
+                <option value="15">Уровень 15</option>
+              </select>
+            </div>
+            <div>
+              <label class="subtitle" style="display:block; margin-bottom:4px;">Сложность:</label>
+              <select id="helpDiffSelect">
+                <option value="Обычный">Обычный</option>
+                <option value="Хард мод">Хард мод</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- ВАРИАНТ 3: КУЛИНГ ГЕЙМ (ХИГУРУМА / НАОЯ / КАШИМО) -->
+        <div id="helpCullingBox" class="hidden" style="display:grid; gap:8px;">
+          <label class="subtitle">Кулинг гейм — какого персонажа нужно получить:</label>
+          <select id="helpCharSelect">
+            <option value="Хигурума">Хигурума</option>
+            <option value="Наоя">Наоя</option>
+            <option value="Кашимо">Кашимо</option>
+          </select>
+        </div>
+
+        <input id="helpNoteInput" type="text" maxlength="160" placeholder="Ваш ник в Discord или комментарий (необязательно)..." />
+        <button type="submit" class="action-btn">Отправить запрос на помощь</button>
+      </form>
+      <div id="helpGrid" class="grid"></div>
     </section>
 
     <!-- ВКЛАДКА КОДОВ -->
@@ -442,12 +601,12 @@
         <article class="item-card">
           <div>
             <div class="item-class">АКТУАЛЬНАЯ ВЕРСИЯ</div>
-            <div class="item-name">Обновление v1.1.1</div>
+            <div class="item-name">Обновление v1.1.2</div>
             <div class="subtitle" style="margin-top:8px;">
-              • Обновлён калькулятор трейдов: точный подсчёт и разница стоимости.<br/>
-              • В розыгрышах выводится объявление о том, кто получил юнита / победил.<br/>
-              • Добавлен чат с аватаром, ником, просмотром профиля, временем отправки и выбором юнита.<br/>
-              • Добавлена вкладка «📩 Заявки» для просмотра сообщений из поддержки.
+              • Анимация колеса фортуны с призами/юнитами.<br/>
+              • Чат в стиле Discord: выделение своего сообщения для редактирования или удаления, ник и аватар из настроек.<br/>
+              • Вкладка «Видео»: публикация и удаление видео участников.<br/>
+              • Вкладка «Помощь / Рейды»: рейды (Сукуни, Мегуни, Годжо, Кензяку, Тоджи, Пиняти, Казино), уровни 1–15 (обычный / хард мод) и кулинг гейм (Хигурума, Наоя, Кашимо).
             </div>
           </div>
         </article>
@@ -457,7 +616,7 @@
     <!-- ВКЛАДКА ПОДДЕРЖКИ -->
     <section id="tab-support" class="hidden">
       <form id="supportForm" class="gw-form">
-        <div style="font-weight:700;">Написать в поддержку (сообщение появится во вкладке «Заявки»)</div>
+        <div style="font-weight:700;">Написать в поддержку</div>
         <div class="subtitle">Нашли баг, неверную цену юнита или есть предложение? Напишите сюда.</div>
         <input id="supNick" type="text" placeholder="Ваш ник в Discord..." required />
         <select id="supType">
@@ -475,13 +634,13 @@
     <section id="tab-tickets" class="hidden">
       <div class="admin-box">
         <div style="font-weight:700;">📩 Обращения из поддержки</div>
-        <div class="subtitle">Здесь отображаются все сообщения, отправленные через вкладку «Поддержка».</div>
+        <div class="subtitle">Здесь отображаются сообщения, отправленные через вкладку «Поддержка».</div>
       </div>
       <div id="ticketsGrid" class="grid"></div>
     </section>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО НАСТРОЕК (ДИЗАЙН + АККАУНТ) -->
+  <!-- МОДАЛЬНОЕ ОКНО НАСТРОЕК -->
   <div id="settingsModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -534,7 +693,7 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО ПРОСМОТРА ПРОФИЛЯ ИЗ ЧАТА -->
+  <!-- МОДАЛЬНОЕ ОКНО ПРОСМОТРА ПРОФИЛЯ -->
   <div id="userProfileModal" class="modal-backdrop hidden">
     <div class="modal-card" style="max-width:420px;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -554,6 +713,21 @@
       </div>
       <div style="display:flex; justify-content:flex-end;">
         <button id="okUserProfileBtn" type="button" class="action-btn">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО РЕДАКТИРОВАНИЯ СООБЩЕНИЯ В ЧАТЕ -->
+  <div id="editMsgModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:440px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-size:1.08rem;">✏️ Редактировать сообщение</h2>
+        <button id="closeEditMsgBtn" type="button" class="secondary-btn" style="padding:6px 10px;">✕</button>
+      </div>
+      <textarea id="editMsgTextarea" rows="3" maxlength="400"></textarea>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button id="cancelEditMsgBtn" type="button" class="secondary-btn">Отмена</button>
+        <button id="saveEditMsgBtn" type="button" class="action-btn">Сохранить</button>
       </div>
     </div>
   </div>
@@ -681,7 +855,7 @@
       {
         name: "Рюи",
         role: "СОЗДАТЕЛЬ САЙТА",
-        desc: "Основатель проекта SOCCERS TOWER DEFENS exclusive v1.1.1, роздач, кодов и Discord-сообщества."
+        desc: "Основатель проекта SOCCERS TOWER DEFENS exclusive v1.1.2, роздач, кодов и Discord-сообщества."
       }
     ];
 
@@ -745,8 +919,6 @@
       if (nick) {
         document.getElementById("gwAuthor").value = nick;
         document.getElementById("supNick").value = nick;
-        const chatNick = document.getElementById("chatNickInput");
-        if (chatNick && !chatNick.value.trim()) chatNick.value = nick;
       }
     }
 
@@ -791,7 +963,7 @@
 
     let units = [...DEFAULT_UNITS];
     let codes = [...DEFAULT_CODES];
-    let announcement = "Вышла версия v1.1.1: рабочий калькулятор трейдов, чат с выбором юнитов, объявление победителей роздачи и просмотр заявок поддержки!";
+    let announcement = "Вышла версия v1.1.2: колесо фортуны, чат в стиле Discord (выдели своё сообщение для редактирования/удаления), вкладка Видео и помощь с рейдами / уровнями / кулинг гейм!";
     let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
     let haveList = JSON.parse(localStorage.getItem(HAVE_KEY) || "[]");
     let wantList = JSON.parse(localStorage.getItem(WANT_KEY) || "[]");
@@ -803,6 +975,11 @@
     let supportTickets = {};
     let chatMessages = {};
     let userProfiles = {};
+    let videosList = {};
+    let helpRequests = {};
+    let selectedChatMsgId = null;
+    let editingChatMsgId = null;
+    let currentHelpMode = "RAID";
     const dbStatusEl = document.getElementById("dbStatusText");
 
     async function dbRequest(path, method = "GET", body = null) {
@@ -836,7 +1013,7 @@
       const chatUnitSelect = document.getElementById("chatUnitSelect");
       if (chatUnitSelect) {
         const prevChat = chatUnitSelect.value;
-        chatUnitSelect.innerHTML = `<option value="">— Без прикреплённого юнита —</option>` + opts;
+        chatUnitSelect.innerHTML = `<option value="">— Прикрепить юнита к сообщению (необязательно) —</option>` + opts;
         if (prevChat && units[prevChat]) chatUnitSelect.value = prevChat;
       }
     }
@@ -992,6 +1169,129 @@
       renderTrades();
     };
 
+    /* КОЛЕСО ФОРТУНЫ */
+    const wheelCanvas = document.getElementById("wheelCanvas");
+    const wheelCtx = wheelCanvas.getContext("2d");
+    const wheelColors = ["#3b82f6", "#f59e0b", "#16a34a", "#8b5cf6", "#ef4444", "#06b6d4", "#ec4899", "#84cc16"];
+    let wheelAngle = 0;
+    let wheelSpinning = false;
+
+    function getWheelItems() {
+      const raw = document.getElementById("wheelItemsInput").value.trim();
+      const parts = raw ? raw.split(",").map(s => s.trim()).filter(Boolean) : [];
+      if (parts.length >= 2) return parts;
+      return units.slice(0, 8).map(u => `${u.name} (${u.rawValue})`);
+    }
+
+    function drawWheel() {
+      const items = getWheelItems();
+      const n = items.length;
+      const cx = wheelCanvas.width / 2;
+      const cy = wheelCanvas.height / 2;
+      const r = Math.min(cx, cy) - 6;
+
+      wheelCtx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
+      const step = (Math.PI * 2) / n;
+
+      for (let i = 0; i < n; i++) {
+        const start = wheelAngle + i * step;
+        const end = start + step;
+        wheelCtx.beginPath();
+        wheelCtx.moveTo(cx, cy);
+        wheelCtx.arc(cx, cy, r, start, end);
+        wheelCtx.closePath();
+        wheelCtx.fillStyle = wheelColors[i % wheelColors.length];
+        wheelCtx.fill();
+        wheelCtx.strokeStyle = "rgba(0,0,0,0.28)";
+        wheelCtx.lineWidth = 2;
+        wheelCtx.stroke();
+
+        wheelCtx.save();
+        wheelCtx.translate(cx, cy);
+        wheelCtx.rotate(start + step / 2);
+        wheelCtx.textAlign = "right";
+        wheelCtx.fillStyle = "#ffffff";
+        wheelCtx.font = "bold 12px system-ui, sans-serif";
+        const label = items[i].length > 16 ? items[i].slice(0, 15) + "…" : items[i];
+        wheelCtx.fillText(label, r - 12, 4);
+        wheelCtx.restore();
+      }
+
+      wheelCtx.beginPath();
+      wheelCtx.arc(cx, cy, 18, 0, Math.PI * 2);
+      wheelCtx.fillStyle = "#0f172a";
+      wheelCtx.fill();
+      wheelCtx.strokeStyle = "#ffffff";
+      wheelCtx.lineWidth = 2;
+      wheelCtx.stroke();
+    }
+
+    function playTickSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = 680;
+        gain.gain.value = 0.04;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.03);
+      } catch {}
+    }
+
+    document.getElementById("resetWheelBtn").addEventListener("click", () => {
+      document.getElementById("wheelItemsInput").value = "";
+      drawWheel();
+    });
+
+    document.getElementById("wheelItemsInput").addEventListener("input", drawWheel);
+
+    document.getElementById("spinWheelBtn").addEventListener("click", () => {
+      if (wheelSpinning) return;
+      const items = getWheelItems();
+      wheelSpinning = true;
+      document.getElementById("wheelResultBox").classList.add("hidden");
+
+      const extraTurns = (5 + Math.random() * 4) * Math.PI * 2;
+      const startAngle = wheelAngle;
+      const targetAngle = startAngle + extraTurns;
+      const duration = 3600;
+      const startTime = performance.now();
+      let lastTickIndex = -1;
+      const step = (Math.PI * 2) / items.length;
+
+      function frame(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        wheelAngle = startAngle + (targetAngle - startAngle) * eased;
+        drawWheel();
+
+        const currentIdx = Math.floor(((wheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / step);
+        if (currentIdx !== lastTickIndex) {
+          lastTickIndex = currentIdx;
+          playTickSound();
+        }
+
+        if (t < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          wheelSpinning = false;
+          // Указатель сверху = -PI/2 (или 1.5*PI)
+          const pointerAngle = (Math.PI * 1.5 - wheelAngle) % (Math.PI * 2);
+          const normalized = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
+          const winIdx = Math.floor(normalized / step) % items.length;
+          const prize = items[winIdx];
+          const resBox = document.getElementById("wheelResultBox");
+          resBox.classList.remove("hidden");
+          resBox.innerHTML = `🎡 Выпало: <strong>${escapeHtml(prize)}</strong>!`;
+        }
+      }
+      requestAnimationFrame(frame);
+    });
+
+    /* РОЗЫГРЫШИ */
     function pickWinnersWeighted(participantsObj, weightsObj, count) {
       const pool = Object.entries(participantsObj || {}).map(([uid, nick]) => ({
         uid,
@@ -1050,18 +1350,22 @@
 
     async function syncFromCloud() {
       try {
-        const [gwData, onlineData, savedAnnounce, ticketsData, chatData, profilesData] = await Promise.all([
+        const [gwData, onlineData, savedAnnounce, ticketsData, chatData, profilesData, vidsData, helpData] = await Promise.all([
           dbRequest("giveaways"),
           dbRequest("online"),
           dbRequest("settings/announcement"),
           dbRequest("support_tickets"),
           dbRequest("chat_messages"),
-          dbRequest("profiles")
+          dbRequest("profiles"),
+          dbRequest("videos"),
+          dbRequest("help_requests")
         ]);
         giveaways = gwData || {};
         supportTickets = ticketsData || {};
         chatMessages = chatData || {};
         userProfiles = profilesData || {};
+        videosList = vidsData || {};
+        helpRequests = helpData || {};
 
         if (typeof savedAnnounce === "string" && savedAnnounce.trim()) {
           announcement = savedAnnounce.trim();
@@ -1096,6 +1400,8 @@
       renderGiveaways();
       renderTickets();
       renderChat();
+      renderVideos();
+      renderHelp();
     }
 
     window.copyWinners = function(id, btn) {
@@ -1175,6 +1481,7 @@
       }).join("");
     }
 
+    /* ЧАТ В СТИЛЕ DISCORD */
     function formatChatTime(ts) {
       if (!ts) return "";
       const d = new Date(ts);
@@ -1182,6 +1489,17 @@
       const timePart = d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
       return `${datePart} ${timePart}`;
     }
+
+    window.selectChatMessage = function(e, msgId, isMine) {
+      if (e.target.closest("button")) return;
+      if (!isMine) {
+        selectedChatMsgId = null;
+        renderChat();
+        return;
+      }
+      selectedChatMsgId = (selectedChatMsgId === msgId) ? null : msgId;
+      renderChat();
+    };
 
     window.openUserProfile = function(uid, fallbackNick, fallbackAvatar, fallbackBio, ts) {
       const prof = userProfiles[uid] || {};
@@ -1196,15 +1514,46 @@
       document.getElementById("userProfileModal").classList.remove("hidden");
     };
 
+    window.startEditChatMessage = function(msgId) {
+      const msg = chatMessages[msgId];
+      if (!msg || msg.senderId !== getUserId()) return;
+      editingChatMsgId = msgId;
+      document.getElementById("editMsgTextarea").value = msg.text || "";
+      document.getElementById("editMsgModal").classList.remove("hidden");
+    };
+
     window.deleteChatMessage = async function(msgId) {
       const msg = chatMessages[msgId];
       if (!msg || msg.senderId !== getUserId()) return;
       delete chatMessages[msgId];
+      if (selectedChatMsgId === msgId) selectedChatMsgId = null;
       renderChat();
       try {
         await dbRequest(`chat_messages/${msgId}`, "DELETE");
       } catch {}
     };
+
+    document.getElementById("saveEditMsgBtn").addEventListener("click", async () => {
+      if (!editingChatMsgId || !chatMessages[editingChatMsgId]) return;
+      const nextText = document.getElementById("editMsgTextarea").value.trim();
+      if (!nextText) return;
+      chatMessages[editingChatMsgId].text = nextText;
+      chatMessages[editingChatMsgId].edited = true;
+      const idToSave = editingChatMsgId;
+      editingChatMsgId = null;
+      document.getElementById("editMsgModal").classList.add("hidden");
+      renderChat();
+      try {
+        await dbRequest(`chat_messages/${idToSave}`, "PATCH", { text: nextText, edited: true });
+      } catch {}
+    });
+
+    function closeEditMsgModal() {
+      editingChatMsgId = null;
+      document.getElementById("editMsgModal").classList.add("hidden");
+    }
+    document.getElementById("closeEditMsgBtn").addEventListener("click", closeEditMsgModal);
+    document.getElementById("cancelEditMsgBtn").addEventListener("click", closeEditMsgModal);
 
     function renderChat() {
       const entries = Object.entries(chatMessages || {})
@@ -1216,12 +1565,14 @@
       if (!feed) return;
 
       if (!entries.length) {
-        feed.innerHTML = `<div class="subtitle">Сообщений пока нет. Напишите первым, можно выбрать юнита для показа!</div>`;
+        feed.innerHTML = `<div class="subtitle">Сообщений пока нет. Напишите первым — ваш ник и аватар берутся из настроек.</div>`;
         return;
       }
 
       const myId = getUserId();
       feed.innerHTML = entries.map(([id, m]) => {
+        const isMine = m.senderId === myId;
+        const isSelected = isMine && selectedChatMsgId === id;
         const prof = userProfiles[m.senderId] || {};
         const nick = prof.nick || m.nick;
         const avatar = prof.avatar || m.avatar || "";
@@ -1234,34 +1585,40 @@
         const unitBox = m.unit ? `
           <div class="chat-unit-card">
             <div>
-              <div class="item-class" style="margin-bottom:1px;">ЮНИТ В СООБЩЕНИИ • ${escapeHtml(m.unit.className || "")}</div>
+              <div class="item-class" style="margin-bottom:1px;">ЮНИТ • ${escapeHtml(m.unit.className || "")}</div>
               <strong>${escapeHtml(m.unit.name)}</strong>
             </div>
             <div class="value-price" style="font-size:1rem;">${escapeHtml(m.unit.rawValue)}</div>
           </div>
         ` : "";
 
-        const delBtn = m.senderId === myId
-          ? `<button type="button" class="danger-btn" style="padding:4px 8px; font-size:0.75rem;" onclick="deleteChatMessage('${id}')">Удалить</button>`
-          : "";
+        const mineControls = isSelected ? `
+          <div class="chat-msg-actions">
+            <button type="button" class="secondary-btn" style="padding:4px 9px; font-size:0.76rem;" onclick="startEditChatMessage('${id}')">✏️ Редактировать</button>
+            <button type="button" class="danger-btn" style="padding:4px 9px; font-size:0.76rem;" onclick="deleteChatMessage('${id}')">🗑️ Удалить</button>
+          </div>
+        ` : "";
+
+        const editedLabel = m.edited ? `<span class="chat-time">(изм.)</span>` : "";
 
         return `
-          <div class="chat-msg">
+          <div class="chat-msg ${isSelected ? "selected" : ""}" onclick="selectChatMessage(event, '${id}', ${isMine})">
             <div class="chat-msg-top">
               <button type="button" class="chat-author-btn" onclick="openUserProfile('${escapeHtml(m.senderId || "")}', '${escapeHtml(nick).replace(/'/g, "\\'")}', '${escapeHtml(avatar).replace(/'/g, "\\'")}', '${escapeHtml(bio).replace(/'/g, "\\'")}', ${Number(m.createdAt) || 0})">
-                <span class="avatar-circle" style="width:32px; height:32px; font-size:0.82rem;">${avatarHtml}</span>
+                <span class="avatar-circle" style="width:34px; height:34px; font-size:0.84rem;">${avatarHtml}</span>
                 <span>
-                  <strong style="font-size:0.9rem;">${escapeHtml(nick)}</strong>
-                  <span class="subtitle" style="display:block; font-size:0.72rem;">Нажми, чтобы открыть профиль</span>
+                  <strong style="font-size:0.92rem;">${escapeHtml(nick)}</strong>
+                  <span class="subtitle" style="display:block; font-size:0.71rem;">${isMine ? "Нажми на сообщение для действий" : "Нажми на профиль"}</span>
                 </span>
               </button>
-              <div style="display:flex; gap:8px; align-items:center;">
+              <div style="display:flex; gap:6px; align-items:center;">
+                ${editedLabel}
                 <span class="chat-time">${formatChatTime(m.createdAt)}</span>
-                ${delBtn}
               </div>
             </div>
-            <div style="white-space:pre-line; font-size:0.92rem; line-height:1.4;">${escapeHtml(m.text)}</div>
+            <div style="white-space:pre-line; font-size:0.93rem; line-height:1.4; padding-left:44px;">${escapeHtml(m.text)}</div>
             ${unitBox}
+            ${mineControls}
           </div>
         `;
       }).join("");
@@ -1269,21 +1626,12 @@
 
     document.getElementById("chatForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const nickInput = document.getElementById("chatNickInput");
       const textInput = document.getElementById("chatTextInput");
       const unitSelect = document.getElementById("chatUnitSelect");
-
-      const nick = nickInput.value.trim();
       const text = textInput.value.trim();
-      if (!nick) {
-        alert("Введите ник, чтобы писать в чат!");
-        nickInput.focus();
-        return;
-      }
       if (!text) return;
 
-      localStorage.setItem(NICK_KEY, nick);
-      syncProfileUI();
+      const nick = getUserNick();
       await publishCurrentProfile();
 
       const uIdx = parseInt(unitSelect.value, 10);
@@ -1314,6 +1662,187 @@
       } catch {}
     });
 
+    /* ВИДЕО */
+    function parseEmbedUrl(url) {
+      const clean = (url || "").trim();
+      const ytMatch = clean.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
+      return null;
+    }
+
+    window.deleteVideo = async function(vidId) {
+      delete videosList[vidId];
+      renderVideos();
+      try {
+        await dbRequest(`videos/${vidId}`, "DELETE");
+      } catch {}
+    };
+
+    function renderVideos() {
+      const entries = Object.entries(videosList || {})
+        .filter(([, v]) => v && v.title && v.src)
+        .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+
+      document.getElementById("videosCountBadge").textContent = String(entries.length);
+      const grid = document.getElementById("videosGrid");
+      if (!grid) return;
+
+      if (!entries.length) {
+        grid.innerHTML = `<div class="item-card"><div class="subtitle">Видео пока нет. Выложите первое видео выше!</div></div>`;
+        return;
+      }
+
+      grid.innerHTML = entries.map(([id, v]) => {
+        const embed = parseEmbedUrl(v.src);
+        const playerHtml = embed
+          ? `<iframe src="${escapeHtml(embed)}" allowfullscreen loading="lazy"></iframe>`
+          : `<video src="${escapeHtml(v.src)}" controls preload="metadata"></video>`;
+
+        return `
+          <article class="item-card">
+            <div style="display:grid; gap:8px;">
+              <div class="item-class">Автор: ${escapeHtml(v.author || "Гость")} • ${escapeHtml(formatChatTime(v.createdAt))}</div>
+              <div class="item-name">${escapeHtml(v.title)}</div>
+              <div class="video-box">${playerHtml}</div>
+              ${v.desc ? `<div class="subtitle">${escapeHtml(v.desc)}</div>` : ""}
+            </div>
+            <div>
+              <button type="button" class="danger-btn" onclick="deleteVideo('${id}')">Удалить видео</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("videoFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.size > 2500000) {
+        alert("Файл больше 2.5 МБ может не сохраниться в базе. Лучше вставить ссылку на видео.");
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("videoUrlInput").value = String(reader.result || "");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("videoForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = document.getElementById("videoTitleInput").value.trim();
+      const src = document.getElementById("videoUrlInput").value.trim();
+      const desc = document.getElementById("videoDescInput").value.trim();
+      if (!title || !src) {
+        alert("Введите название и ссылку или выберите видеофайл!");
+        return;
+      }
+
+      const vidId = "v_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5);
+      const item = {
+        author: getUserNick(),
+        title,
+        src,
+        desc,
+        createdAt: Date.now()
+      };
+      videosList[vidId] = item;
+      document.getElementById("videoTitleInput").value = "";
+      document.getElementById("videoUrlInput").value = "";
+      document.getElementById("videoDescInput").value = "";
+      document.getElementById("videoFileInput").value = "";
+      renderVideos();
+
+      try {
+        await dbRequest(`videos/${vidId}`, "PUT", item);
+      } catch {}
+    });
+
+    /* ПОМОЩЬ: РЕЙДЫ / УРОВНИ / КУЛИНГ ГЕЙМ */
+    document.querySelectorAll("#helpModePills .mode-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentHelpMode = btn.dataset.mode;
+        document.querySelectorAll("#helpModePills .mode-pill").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("helpRaidBox").classList.toggle("hidden", currentHelpMode !== "RAID");
+        document.getElementById("helpLevelsBox").classList.toggle("hidden", currentHelpMode !== "LEVELS");
+        document.getElementById("helpCullingBox").classList.toggle("hidden", currentHelpMode !== "CULLING");
+      });
+    });
+
+    window.deleteHelpRequest = async function(reqId) {
+      delete helpRequests[reqId];
+      renderHelp();
+      try {
+        await dbRequest(`help_requests/${reqId}`, "DELETE");
+      } catch {}
+    };
+
+    function renderHelp() {
+      const entries = Object.entries(helpRequests || {})
+        .filter(([, h]) => h && h.summary)
+        .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+
+      document.getElementById("helpCountBadge").textContent = String(entries.length);
+      const grid = document.getElementById("helpGrid");
+      if (!grid) return;
+
+      if (!entries.length) {
+        grid.innerHTML = `<div class="item-card"><div class="subtitle">Запросов на помощь пока нет. Выберите рейд, уровень или кулинг гейм выше!</div></div>`;
+        return;
+      }
+
+      grid.innerHTML = entries.map(([id, h]) => `
+        <article class="item-card">
+          <div>
+            <div class="item-class">${escapeHtml(h.category || "ПОМОЩЬ")} • ${escapeHtml(formatChatTime(h.createdAt))}</div>
+            <div class="item-name" style="margin-top:4px;">${escapeHtml(h.summary)}</div>
+            <div class="subtitle" style="margin-top:6px;">Игрок: <strong>${escapeHtml(h.author || "Гость")}</strong>${h.note ? ` • ${escapeHtml(h.note)}` : ""}</div>
+          </div>
+          <div>
+            <button type="button" class="secondary-btn" onclick="deleteHelpRequest('${id}')">Закрыть запрос</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("helpForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      let category = "РЕЙД";
+      let summary = "";
+
+      if (currentHelpMode === "RAID") {
+        category = "РЕЙД";
+        summary = "Помогите пройти: " + document.getElementById("helpRaidSelect").value;
+      } else if (currentHelpMode === "LEVELS") {
+        category = "УРОВНИ";
+        const lvl = document.getElementById("helpLevelNum").value;
+        const diff = document.getElementById("helpDiffSelect").value;
+        summary = `Помогите пройти: Уровень ${lvl} (${diff})`;
+      } else {
+        category = "КУЛИНГ ГЕЙМ";
+        const charName = document.getElementById("helpCharSelect").value;
+        summary = `Кулинг гейм — нужно получить персонажа: ${charName}`;
+      }
+
+      const note = document.getElementById("helpNoteInput").value.trim();
+      const reqId = "h_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5);
+      const item = {
+        author: getUserNick(),
+        category,
+        summary,
+        note,
+        createdAt: Date.now()
+      };
+
+      helpRequests[reqId] = item;
+      document.getElementById("helpNoteInput").value = "";
+      renderHelp();
+
+      try {
+        await dbRequest(`help_requests/${reqId}`, "PUT", item);
+      } catch {}
+    });
+
+    /* ПОДДЕРЖКА И ЗАЯВКИ */
     function renderTickets() {
       const ticketEntries = Object.entries(supportTickets || {})
         .filter(([, t]) => t && t.message)
@@ -1455,6 +1984,7 @@
       if (e.key === "Escape") {
         if (!settingsModal.classList.contains("hidden")) closeSettingsModal();
         if (!userProfileModal.classList.contains("hidden")) userProfileModal.classList.add("hidden");
+        if (!document.getElementById("editMsgModal").classList.contains("hidden")) closeEditMsgModal();
       }
     });
 
@@ -1509,6 +2039,7 @@
       syncProfileUI();
       await publishCurrentProfile();
       await sendHeartbeat();
+      renderChat();
       closeSettingsModal();
     });
 
@@ -1606,9 +2137,10 @@
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const tab = btn.dataset.tab;
-        ["prices", "trades", "giveaways", "chat", "codes", "creators", "updates", "support", "tickets"].forEach(t => {
+        ["prices", "trades", "giveaways", "wheel", "chat", "videos", "help", "codes", "creators", "updates", "support", "tickets"].forEach(t => {
           document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
         });
+        if (tab === "wheel") drawWheel();
       });
     });
 
@@ -1626,6 +2158,9 @@
     renderCreators();
     renderTickets();
     renderChat();
+    renderVideos();
+    renderHelp();
+    drawWheel();
     publishCurrentProfile();
     sendHeartbeat();
     syncFromCloud();
