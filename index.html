@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOCCERS TOWER DEFENS EXCLUSIVE v1.1.0 — Цены, Трейды, Роздачи и Настройки</title>
+  <title>SOCCERS TOWER DEFENS EXCLUSIVE v1.1.1 — Цены, Трейды, Роздачи, Чат и Заявки</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -162,7 +162,7 @@
     .value-price { font-size: 1.25rem; font-weight: 800; color: var(--accent); }
     .prev-price { font-size: 0.78rem; color: var(--muted); }
 
-    .gw-form, .admin-box, .trade-panel {
+    .gw-form, .admin-box, .trade-panel, .chat-panel {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 16px; margin-bottom: 16px; display: grid; gap: 10px;
     }
@@ -186,11 +186,35 @@
     }
     body:not([data-theme="classic"]) .winners-box { color: #86efac; }
     .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 10px; }
-    .stat-num { font-size: 1.45rem; font-weight: 800; color: var(--gold); margin-top: 4px; }
+    .stat-num { font-size: 1.35rem; font-weight: 800; color: var(--gold); margin-top: 4px; }
     .code-str { font-family: monospace; font-size: 1.05rem; font-weight: 700; color: var(--gold); }
     .ok-msg { color: #16a34a; font-size: 0.85rem; font-weight: 600; }
     body:not([data-theme="classic"]) .ok-msg { color: #4ade80; }
     .hidden { display: none !important; }
+
+    /* ЧАТ */
+    .chat-feed {
+      display: grid; gap: 10px; max-height: 460px; overflow-y: auto;
+      padding: 12px; border-radius: 12px;
+      background: rgba(127, 127, 127, 0.04); border: 1px solid var(--border);
+    }
+    .chat-msg {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; display: grid; gap: 8px;
+    }
+    .chat-msg-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .chat-author-btn {
+      display: flex; align-items: center; gap: 10px; background: transparent; border: none;
+      padding: 0; width: auto; cursor: pointer; text-align: left;
+    }
+    .chat-time { font-size: 0.75rem; color: var(--muted); }
+    .chat-unit-card {
+      background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between;
+      align-items: center; gap: 8px; font-size: 0.85rem;
+    }
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
@@ -225,9 +249,9 @@
   <div id="mainApp" class="container">
     <header>
       <div>
-        <div class="brand-tag">EXCLUSIVE • v1.1.0</div>
+        <div class="brand-tag">EXCLUSIVE • v1.1.1</div>
         <h1>SOCCERS TOWER DEFENS exclusive</h1>
-        <p class="subtitle">Цены юнитов • Трейты • Трейды • Роздачи • Коды</p>
+        <p class="subtitle">Цены юнитов • Трейты • Трейды • Роздачи • Чат • Заявки</p>
       </div>
       <div class="header-pills">
         <div id="headerProfileBtn" class="profile-chip" title="Открыть настройки профиля">
@@ -244,18 +268,20 @@
     </header>
 
     <div id="announceBar" class="announce-bar">
-      <span class="announce-tag">НОВОСТЬ ОТ РЮИ</span>
-      <span id="announceText">Обновлены валюты юнитов и трейты из канала #валюта-юнитов! Проверяйте цены и калькулятор трейдов.</span>
+      <span class="announce-tag">ОБНОВЛЕНИЕ v1.1.1</span>
+      <span id="announceText">Вышла версия v1.1.1: рабочий калькулятор трейдов, чат с выбором юнитов, объявление победителей роздачи и просмотр заявок поддержки!</span>
     </div>
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="prices">Цены (<span id="unitsCount">0</span>)</button>
       <button class="tab-btn" data-tab="trades">⚖️ Трейды</button>
       <button class="tab-btn" data-tab="giveaways">Роздачи (<span id="gwCount">0</span>)</button>
+      <button class="tab-btn" data-tab="chat">💬 Чат (<span id="chatCountBadge">0</span>)</button>
       <button class="tab-btn" data-tab="codes">Коды (<span id="codesCount">3</span>)</button>
       <button class="tab-btn" data-tab="creators"># Создатели</button>
-      <button class="tab-btn" data-tab="updates">📋 v1.1.0</button>
+      <button class="tab-btn" data-tab="updates">📋 v1.1.1</button>
       <button class="tab-btn" data-tab="support">🆘 Поддержка</button>
+      <button class="tab-btn" data-tab="tickets">📩 Заявки (<span id="ticketsBadge">0</span>)</button>
     </div>
 
     <!-- ВКЛАДКА ЦЕН -->
@@ -295,8 +321,8 @@
     <!-- ВКЛАДКА ТРЕЙДОВ -->
     <section id="tab-trades" class="hidden">
       <div class="trade-panel">
-        <div style="font-weight:700;">Калькулятор обменов (Трейдов)</div>
-        <div class="subtitle">Добавь юнитов или трейты с обеих сторон, чтобы сравнить стоимость обмена.</div>
+        <div style="font-weight:700;">Калькулятор обменов (Трейдов) — v1.1.1</div>
+        <div class="subtitle">Добавь юнитов или трейты с обеих сторон, чтобы сравнить стоимость обмена и разницу.</div>
         <div class="stat-grid">
           <div class="stat-card">
             <div class="item-class">Отдаю</div>
@@ -307,14 +333,18 @@
             <div class="stat-num" id="getTotalDisplay" style="color:#16a34a;">0</div>
           </div>
           <div class="stat-card">
+            <div class="item-class">Разница (Получаю − Отдаю)</div>
+            <div class="stat-num" id="tradeDiffDisplay">0</div>
+          </div>
+          <div class="stat-card">
             <div class="item-class">Оценка сделки</div>
-            <div class="stat-num" id="tradeVerdictDisplay" style="font-size:1.05rem;">Добавь юнитов</div>
+            <div class="stat-num" id="tradeVerdictDisplay" style="font-size:1.02rem;">Добавь юнитов</div>
           </div>
         </div>
         <div class="trade-cols">
           <div class="admin-box" style="margin-bottom:0;">
             <div style="font-weight:700;">Я отдаю</div>
-            <div style="display:flex; gap:8px;">
+            <div style="display:flex; gap:8px; align-items:center;">
               <select id="giveUnitSelect"></select>
               <button id="addGiveBtn" type="button" class="action-btn">+</button>
             </div>
@@ -322,7 +352,7 @@
           </div>
           <div class="admin-box" style="margin-bottom:0;">
             <div style="font-weight:700;">Я получаю</div>
-            <div style="display:flex; gap:8px;">
+            <div style="display:flex; gap:8px; align-items:center;">
               <select id="getUnitSelect"></select>
               <button id="addGetBtn" type="button" class="action-btn">+</button>
             </div>
@@ -337,7 +367,7 @@
       <div class="trade-cols">
         <div class="admin-box">
           <div style="font-weight:700; color:#16a34a;">✅ Мой список «Есть»</div>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; gap:8px; align-items:center;">
             <select id="haveUnitSelect"></select>
             <button id="addHaveBtn" type="button" class="action-btn">Добавить</button>
           </div>
@@ -345,7 +375,7 @@
         </div>
         <div class="admin-box">
           <div style="font-weight:700; color:var(--gold);">🔎 Мой список «Ищу»</div>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; gap:8px; align-items:center;">
             <select id="wantUnitSelect"></select>
             <button id="addWantBtn" type="button" class="warn-btn">Добавить</button>
           </div>
@@ -356,10 +386,11 @@
 
     <!-- ВКЛАДКА РОЗДАЧ -->
     <section id="tab-giveaways" class="hidden">
+      <div id="latestWinnerBanner" class="winners-box hidden" style="margin-bottom:14px;"></div>
       <form id="gwForm" class="gw-form">
         <div style="font-weight:700;">Создать общую роздачу (видят все участники)</div>
         <input id="gwAuthor" type="text" placeholder="Твой ник в Discord (например: Рюи / sfertop234)" required />
-        <textarea id="gwText" rows="2" placeholder="Текст роздачи и приз (например: Раздаю юнита!)" required></textarea>
+        <textarea id="gwText" rows="2" placeholder="Какого юнита или приз разыгрываешь?" required></textarea>
         <div class="gw-row">
           <input id="gwMinutes" type="number" min="1" max="1440" value="5" placeholder="Время (мин)" required />
           <input id="gwWinners" type="number" min="1" max="50" value="1" placeholder="Победителей" required />
@@ -367,6 +398,32 @@
         </div>
       </form>
       <div id="gwGrid" class="grid"></div>
+    </section>
+
+    <!-- ВКЛАДКА ЧАТА -->
+    <section id="tab-chat" class="hidden">
+      <div class="chat-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <div style="font-weight:700;">💬 Общий чат игроков и трейдов</div>
+            <div class="subtitle">Нажми на ник или аватар любого сообщения, чтобы посмотреть профиль игрока.</div>
+          </div>
+          <button type="button" class="secondary-btn" onclick="openSettingsModal()">✏️ Мой профиль и аватар</button>
+        </div>
+
+        <div id="chatFeed" class="chat-feed"></div>
+
+        <form id="chatForm" style="display:grid; gap:10px; margin-top:4px;">
+          <div class="gw-row">
+            <input id="chatNickInput" type="text" maxlength="32" placeholder="Ваш ник (обязательно для чата)..." required />
+            <select id="chatUnitSelect">
+              <option value="">— Без прикреплённого юнита —</option>
+            </select>
+            <button type="submit" class="action-btn" style="width:100%;">Отправить</button>
+          </div>
+          <textarea id="chatTextInput" rows="2" maxlength="300" placeholder="Напишите сообщение в чат..." required></textarea>
+        </form>
+      </div>
     </section>
 
     <!-- ВКЛАДКА КОДОВ -->
@@ -385,11 +442,12 @@
         <article class="item-card">
           <div>
             <div class="item-class">АКТУАЛЬНАЯ ВЕРСИЯ</div>
-            <div class="item-name">Обновление v1.1.0</div>
+            <div class="item-name">Обновление v1.1.1</div>
             <div class="subtitle" style="margin-top:8px;">
-              • Добавлены новые валюты и трейты (traited, fortune, payday, c2, tho, TA, hr, mega mush).<br/>
-              • Кнопка «⚙️ Настройки» с темами (Новый, Старый, Классический) и настройкой профиля.<br/>
-              • Калькулятор трейдов и списки «Есть / Ищу».
+              • Обновлён калькулятор трейдов: точный подсчёт и разница стоимости.<br/>
+              • В розыгрышах выводится объявление о том, кто получил юнита / победил.<br/>
+              • Добавлен чат с аватаром, ником, просмотром профиля, временем отправки и выбором юнита.<br/>
+              • Добавлена вкладка «📩 Заявки» для просмотра сообщений из поддержки.
             </div>
           </div>
         </article>
@@ -399,7 +457,7 @@
     <!-- ВКЛАДКА ПОДДЕРЖКИ -->
     <section id="tab-support" class="hidden">
       <form id="supportForm" class="gw-form">
-        <div style="font-weight:700;">Написать в поддержку (сообщение увидит создатель сайта Рюи)</div>
+        <div style="font-weight:700;">Написать в поддержку (сообщение появится во вкладке «Заявки»)</div>
         <div class="subtitle">Нашли баг, неверную цену юнита или есть предложение? Напишите сюда.</div>
         <input id="supNick" type="text" placeholder="Ваш ник в Discord..." required />
         <select id="supType">
@@ -409,8 +467,17 @@
         </select>
         <textarea id="supMessage" rows="3" placeholder="Опишите проблему подробно..." required></textarea>
         <button type="submit" class="action-btn">Отправить сообщение</button>
-        <div id="supSentNote" class="ok-msg hidden">Сообщение отправлено создателю!</div>
+        <div id="supSentNote" class="ok-msg hidden">Сообщение отправлено! Можете посмотреть его во вкладке «Заявки».</div>
       </form>
+    </section>
+
+    <!-- ВКЛАДКА ПРОСМОТРА ЗАЯВОК ПОДДЕРЖКИ -->
+    <section id="tab-tickets" class="hidden">
+      <div class="admin-box">
+        <div style="font-weight:700;">📩 Обращения из поддержки</div>
+        <div class="subtitle">Здесь отображаются все сообщения, отправленные через вкладку «Поддержка».</div>
+      </div>
+      <div id="ticketsGrid" class="grid"></div>
     </section>
   </div>
 
@@ -464,6 +531,30 @@
         <button id="saveSettingsBtn" type="button" class="action-btn">Сохранить и закрыть</button>
       </div>
       <div id="settingsSavedNote" class="ok-msg hidden">Настройки сохранены!</div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ПРОСМОТРА ПРОФИЛЯ ИЗ ЧАТА -->
+  <div id="userProfileModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:420px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-size:1.1rem;">👤 Профиль участника</h2>
+        <button id="closeUserProfileBtn" type="button" class="secondary-btn" style="padding:6px 10px;">✕</button>
+      </div>
+      <div class="profile-preview">
+        <div id="viewProfileAvatar" class="avatar-circle" style="width:54px; height:54px;">Г</div>
+        <div>
+          <div id="viewProfileNick" style="font-weight:800; font-size:1.05rem;">Гость</div>
+          <div id="viewProfileUpdated" class="subtitle" style="font-size:0.76rem;">—</div>
+        </div>
+      </div>
+      <div>
+        <div class="item-class" style="margin-bottom:4px;">БИО</div>
+        <div id="viewProfileBio" class="subtitle" style="color:var(--text); white-space:pre-line;">Без био</div>
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button id="okUserProfileBtn" type="button" class="action-btn">Закрыть</button>
+      </div>
     </div>
   </div>
 
@@ -590,7 +681,7 @@
       {
         name: "Рюи",
         role: "СОЗДАТЕЛЬ САЙТА",
-        desc: "Основатель проекта SOCCERS TOWER DEFENS exclusive, роздач, кодов и Discord-сообщества."
+        desc: "Основатель проекта SOCCERS TOWER DEFENS exclusive v1.1.1, роздач, кодов и Discord-сообщества."
       }
     ];
 
@@ -603,6 +694,14 @@
     const HAVE_KEY = "std_exclusive_have_v1";
     const WANT_KEY = "std_exclusive_want_v1";
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function getUserId() {
       let id = localStorage.getItem(USER_KEY);
       if (!id) {
@@ -613,7 +712,7 @@
     }
 
     function getUserNick() {
-      return localStorage.getItem(NICK_KEY) || ("Гость#" + getUserId().slice(-4).toUpperCase());
+      return (localStorage.getItem(NICK_KEY) || "").trim() || ("Гость#" + getUserId().slice(-4).toUpperCase());
     }
 
     function renderAvatarEl(el, name, avatarUrl) {
@@ -634,9 +733,9 @@
     }
 
     function syncProfileUI() {
-      const nick = localStorage.getItem(NICK_KEY) || "";
-      const bio = localStorage.getItem(BIO_KEY) || "";
-      const avatar = localStorage.getItem(AVATAR_KEY) || "";
+      const nick = (localStorage.getItem(NICK_KEY) || "").trim();
+      const bio = (localStorage.getItem(BIO_KEY) || "").trim();
+      const avatar = (localStorage.getItem(AVATAR_KEY) || "").trim();
       const displayName = nick || "Гость";
 
       document.getElementById("currentNickLabel").textContent = displayName;
@@ -646,6 +745,8 @@
       if (nick) {
         document.getElementById("gwAuthor").value = nick;
         document.getElementById("supNick").value = nick;
+        const chatNick = document.getElementById("chatNickInput");
+        if (chatNick && !chatNick.value.trim()) chatNick.value = nick;
       }
     }
 
@@ -690,7 +791,7 @@
 
     let units = [...DEFAULT_UNITS];
     let codes = [...DEFAULT_CODES];
-    let announcement = "Обновлены валюты юнитов и трейты из канала #валюта-юнитов! Проверяйте цены и калькулятор трейдов.";
+    let announcement = "Вышла версия v1.1.1: рабочий калькулятор трейдов, чат с выбором юнитов, объявление победителей роздачи и просмотр заявок поддержки!";
     let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
     let haveList = JSON.parse(localStorage.getItem(HAVE_KEY) || "[]");
     let wantList = JSON.parse(localStorage.getItem(WANT_KEY) || "[]");
@@ -699,6 +800,9 @@
     let getItems = [];
     let giveaways = {};
     let onlineUsers = {};
+    let supportTickets = {};
+    let chatMessages = {};
+    let userProfiles = {};
     const dbStatusEl = document.getElementById("dbStatusText");
 
     async function dbRequest(path, method = "GET", body = null) {
@@ -711,15 +815,15 @@
     }
 
     function parseNum(str) {
-      const clean = String(str || "0").replace(/,/g, "").trim().toUpperCase();
-      if (clean === "STABLE") return 0;
-      if (clean.endsWith("K")) return parseFloat(clean) * 1000;
-      if (clean.endsWith("M")) return parseFloat(clean) * 1000000;
+      const clean = String(str || "0").replace(/,/g, "").replace(/\s+/g, "").trim().toUpperCase();
+      if (!clean || clean === "STABLE") return 0;
+      if (clean.endsWith("K")) return parseFloat(clean.slice(0, -1)) * 1000 || 0;
+      if (clean.endsWith("M")) return parseFloat(clean.slice(0, -1)) * 1000000 || 0;
       return parseFloat(clean) || 0;
     }
 
     function populateUnitSelectors() {
-      const opts = units.map((u, idx) => `<option value="${idx}">${u.name} (${u.rawValue})</option>`).join("");
+      const opts = units.map((u, idx) => `<option value="${idx}">${escapeHtml(u.name)} (${escapeHtml(u.rawValue)})</option>`).join("");
       ["giveUnitSelect", "getUnitSelect", "haveUnitSelect", "wantUnitSelect"].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
@@ -728,6 +832,13 @@
           if (prev && units[prev]) el.value = prev;
         }
       });
+
+      const chatUnitSelect = document.getElementById("chatUnitSelect");
+      if (chatUnitSelect) {
+        const prevChat = chatUnitSelect.value;
+        chatUnitSelect.innerHTML = `<option value="">— Без прикреплённого юнита —</option>` + opts;
+        if (prevChat && units[prevChat]) chatUnitSelect.value = prevChat;
+      }
     }
 
     window.toggleFavorite = function(name) {
@@ -773,8 +884,8 @@
           <article class="item-card">
             <div class="item-top">
               <div>
-                <div class="item-class">${u.className}</div>
-                <div class="item-name">${u.name}</div>
+                <div class="item-class">${escapeHtml(u.className)}</div>
+                <div class="item-name">${escapeHtml(u.name)}</div>
               </div>
               <div style="display:flex; gap:6px; align-items:center;">
                 <button type="button" class="fav-btn ${u.isFav ? "active" : ""}" onclick="toggleFavorite('${safeName}')">${u.isFav ? "★" : "☆"}</button>
@@ -782,8 +893,8 @@
               </div>
             </div>
             <div class="item-bottom">
-              <div class="value-price">${u.rawValue}</div>
-              <div class="prev-price">Было: ${u.prevRaw}</div>
+              <div class="value-price">${escapeHtml(u.rawValue)}</div>
+              <div class="prev-price">Было: ${escapeHtml(u.prevRaw)}</div>
             </div>
           </article>
         `;
@@ -793,14 +904,14 @@
     function renderHaveWantLists() {
       document.getElementById("haveList").innerHTML = haveList.map((u, i) => `
         <div class="trade-chip">
-          <span>${u.name} (${u.rawValue})</span>
+          <span>${escapeHtml(u.name)} (${escapeHtml(u.rawValue)})</span>
           <button type="button" class="danger-btn" style="padding:4px 8px;" onclick="removeHaveWant('have', ${i})">×</button>
         </div>
       `).join("") || `<div class="subtitle">Пока пусто</div>`;
 
       document.getElementById("wantList").innerHTML = wantList.map((u, i) => `
         <div class="trade-chip">
-          <span>${u.name} (${u.rawValue})</span>
+          <span>${escapeHtml(u.name)} (${escapeHtml(u.rawValue)})</span>
           <button type="button" class="danger-btn" style="padding:4px 8px;" onclick="removeHaveWant('want', ${i})">×</button>
         </div>
       `).join("") || `<div class="subtitle">Пока пусто</div>`;
@@ -818,27 +929,39 @@
     };
 
     function formatShortNum(num) {
-      if (!num) return "0";
-      if (num >= 1000000) return (num / 1000000).toFixed(2).replace(/\.?0+$/, "") + "M (" + num.toLocaleString("ru-RU") + ")";
-      if (num >= 1000) return (num / 1000).toFixed(2).replace(/\.?0+$/, "") + "K (" + num.toLocaleString("ru-RU") + ")";
-      return num.toLocaleString("ru-RU");
+      const abs = Math.abs(num);
+      const sign = num < 0 ? "-" : "";
+      if (!abs) return "0";
+      if (abs >= 1000000) return sign + (abs / 1000000).toFixed(2).replace(/\.?0+$/, "") + "M (" + Math.round(abs).toLocaleString("ru-RU") + ")";
+      if (abs >= 1000) return sign + (abs / 1000).toFixed(2).replace(/\.?0+$/, "") + "K (" + Math.round(abs).toLocaleString("ru-RU") + ")";
+      return sign + abs.toLocaleString("ru-RU");
     }
 
     function renderTrades() {
       const giveSum = giveItems.reduce((s, item) => s + parseNum(item.rawValue), 0);
       const getSum = getItems.reduce((s, item) => s + parseNum(item.rawValue), 0);
+      const diff = getSum - giveSum;
 
       document.getElementById("giveTotalDisplay").textContent = formatShortNum(giveSum);
       document.getElementById("getTotalDisplay").textContent = formatShortNum(getSum);
 
+      const diffEl = document.getElementById("tradeDiffDisplay");
+      if (giveItems.length === 0 && getItems.length === 0) {
+        diffEl.textContent = "0";
+        diffEl.style.color = "var(--gold)";
+      } else {
+        diffEl.textContent = (diff > 0 ? "+" : "") + formatShortNum(diff);
+        diffEl.style.color = diff > 0 ? "#16a34a" : diff < 0 ? "#dc2626" : "var(--gold)";
+      }
+
       const verdictEl = document.getElementById("tradeVerdictDisplay");
-      if (giveSum === 0 && getSum === 0) {
+      if (giveItems.length === 0 && getItems.length === 0) {
         verdictEl.textContent = "Добавь юнитов";
         verdictEl.style.color = "var(--muted)";
-      } else if (getSum > giveSum * 1.05) {
+      } else if (getSum > giveSum * 1.05 || (giveSum === 0 && getSum > 0)) {
         verdictEl.textContent = "Выгодный трейд (W)";
         verdictEl.style.color = "#16a34a";
-      } else if (getSum < giveSum * 0.95) {
+      } else if (getSum < giveSum * 0.95 || (getSum === 0 && giveSum > 0)) {
         verdictEl.textContent = "В минус (L)";
         verdictEl.style.color = "#dc2626";
       } else {
@@ -848,14 +971,14 @@
 
       document.getElementById("giveList").innerHTML = giveItems.map((u, i) => `
         <div class="trade-chip">
-          <span>${u.name} (${u.rawValue})</span>
+          <span>${escapeHtml(u.name)} (${escapeHtml(u.rawValue)})</span>
           <button type="button" class="danger-btn" style="padding:4px 8px;" onclick="removeTradeItem('give', ${i})">×</button>
         </div>
       `).join("") || `<div class="subtitle">Пусто</div>`;
 
       document.getElementById("getList").innerHTML = getItems.map((u, i) => `
         <div class="trade-chip">
-          <span>${u.name} (${u.rawValue})</span>
+          <span>${escapeHtml(u.name)} (${escapeHtml(u.rawValue)})</span>
           <button type="button" class="danger-btn" style="padding:4px 8px;" onclick="removeTradeItem('get', ${i})">×</button>
         </div>
       `).join("") || `<div class="subtitle">Пусто</div>`;
@@ -903,6 +1026,18 @@
       return `${m}м ${String(s).padStart(2, "0")}с`;
     }
 
+    async function publishCurrentProfile() {
+      const uid = getUserId();
+      const nick = getUserNick();
+      const bio = (localStorage.getItem(BIO_KEY) || "").trim();
+      const avatar = (localStorage.getItem(AVATAR_KEY) || "").trim();
+      const safeAvatar = avatar.length < 250000 ? avatar : "";
+      userProfiles[uid] = { nick, bio, avatar: safeAvatar, updatedAt: Date.now() };
+      try {
+        await dbRequest(`profiles/${uid}`, "PUT", userProfiles[uid]);
+      } catch {}
+    }
+
     async function sendHeartbeat() {
       try {
         const uid = getUserId();
@@ -915,12 +1050,18 @@
 
     async function syncFromCloud() {
       try {
-        const [gwData, onlineData, savedAnnounce] = await Promise.all([
+        const [gwData, onlineData, savedAnnounce, ticketsData, chatData, profilesData] = await Promise.all([
           dbRequest("giveaways"),
           dbRequest("online"),
-          dbRequest("settings/announcement")
+          dbRequest("settings/announcement"),
+          dbRequest("support_tickets"),
+          dbRequest("chat_messages"),
+          dbRequest("profiles")
         ]);
         giveaways = gwData || {};
+        supportTickets = ticketsData || {};
+        chatMessages = chatData || {};
+        userProfiles = profilesData || {};
 
         if (typeof savedAnnounce === "string" && savedAnnounce.trim()) {
           announcement = savedAnnounce.trim();
@@ -953,12 +1094,14 @@
       }
 
       renderGiveaways();
+      renderTickets();
+      renderChat();
     }
 
     window.copyWinners = function(id, btn) {
       const gw = giveaways[id];
       if (!gw || !Array.isArray(gw.winners) || !gw.winners.length) return;
-      const text = `Победители розыгрыша («${gw.text}»): ${gw.winners.join(", ")}`;
+      const text = `В розыгрыше «${gw.text}» победил(и) и получает приз: ${gw.winners.join(", ")}`;
       navigator.clipboard?.writeText(text).catch(() => {});
       const prev = btn.textContent;
       btn.textContent = "Скопировано!";
@@ -973,6 +1116,16 @@
 
       document.getElementById("gwCount").textContent = String(entries.length);
       const grid = document.getElementById("gwGrid");
+      const bannerEl = document.getElementById("latestWinnerBanner");
+
+      const finishedWithWinners = entries.find(([, gw]) => gw.finished && Array.isArray(gw.winners) && gw.winners.length > 0);
+      if (finishedWithWinners) {
+        const [, fgw] = finishedWithWinners;
+        bannerEl.classList.remove("hidden");
+        bannerEl.innerHTML = `🎉 <strong>Внимание!</strong> В розыгрыше «${escapeHtml(fgw.text)}» приз получает: <strong>${escapeHtml(fgw.winners.join(", "))}</strong>!`;
+      } else {
+        bannerEl.classList.add("hidden");
+      }
 
       if (!entries.length) {
         grid.innerHTML = `<div class="item-card"><div class="subtitle">Пока нет активных роздач. Создай первую выше!</div></div>`;
@@ -990,9 +1143,9 @@
         if (gw.finished) {
           const wList = Array.isArray(gw.winners) && gw.winners.length ? gw.winners.join(", ") : "никто не участвовал";
           const copyBtn = Array.isArray(gw.winners) && gw.winners.length
-            ? `<button type="button" class="secondary-btn" onclick="copyWinners('${id}', this)">Скопировать победителей</button>`
+            ? `<button type="button" class="secondary-btn" onclick="copyWinners('${id}', this)">Скопировать победителя</button>`
             : "";
-          actionBlock = `<div class="winners-box" style="width:100%;"><strong>Победители:</strong> ${wList}</div>${copyBtn}`;
+          actionBlock = `<div class="winners-box" style="width:100%;">🎁 <strong>Приз получает:</strong> ${escapeHtml(wList)}</div>${copyBtn}`;
         } else if (isCreator) {
           actionBlock = `<div class="creator-note">Вы создатель — участие недоступно</div>`;
         } else {
@@ -1006,8 +1159,8 @@
         return `
           <article class="item-card">
             <div>
-              <div class="item-class">Создал: ${gw.author} • ${leftText}</div>
-              <div class="item-name" style="margin-top:4px; white-space:pre-line;">${gw.text}</div>
+              <div class="item-class">Создал: ${escapeHtml(gw.author)} • ${leftText}</div>
+              <div class="item-name" style="margin-top:4px; white-space:pre-line;">${escapeHtml(gw.text)}</div>
             </div>
             <div class="gw-meta">
               <span>Победителей: <strong>${gw.winnersCount}</strong></span>
@@ -1022,6 +1175,184 @@
       }).join("");
     }
 
+    function formatChatTime(ts) {
+      if (!ts) return "";
+      const d = new Date(ts);
+      const datePart = d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit" });
+      const timePart = d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+      return `${datePart} ${timePart}`;
+    }
+
+    window.openUserProfile = function(uid, fallbackNick, fallbackAvatar, fallbackBio, ts) {
+      const prof = userProfiles[uid] || {};
+      const nick = (prof.nick || fallbackNick || "Гость").trim();
+      const bio = (prof.bio || fallbackBio || "").trim() || "Пользователь не добавил био.";
+      const avatar = (prof.avatar || fallbackAvatar || "").trim();
+
+      document.getElementById("viewProfileNick").textContent = nick;
+      document.getElementById("viewProfileBio").textContent = bio;
+      document.getElementById("viewProfileUpdated").textContent = ts ? `Сообщение: ${formatChatTime(ts)}` : "Профиль участника";
+      renderAvatarEl(document.getElementById("viewProfileAvatar"), nick, avatar);
+      document.getElementById("userProfileModal").classList.remove("hidden");
+    };
+
+    window.deleteChatMessage = async function(msgId) {
+      const msg = chatMessages[msgId];
+      if (!msg || msg.senderId !== getUserId()) return;
+      delete chatMessages[msgId];
+      renderChat();
+      try {
+        await dbRequest(`chat_messages/${msgId}`, "DELETE");
+      } catch {}
+    };
+
+    function renderChat() {
+      const entries = Object.entries(chatMessages || {})
+        .filter(([, m]) => m && m.text && m.nick)
+        .sort((a, b) => (a[1].createdAt || 0) - (b[1].createdAt || 0));
+
+      document.getElementById("chatCountBadge").textContent = String(entries.length);
+      const feed = document.getElementById("chatFeed");
+      if (!feed) return;
+
+      if (!entries.length) {
+        feed.innerHTML = `<div class="subtitle">Сообщений пока нет. Напишите первым, можно выбрать юнита для показа!</div>`;
+        return;
+      }
+
+      const myId = getUserId();
+      feed.innerHTML = entries.map(([id, m]) => {
+        const prof = userProfiles[m.senderId] || {};
+        const nick = prof.nick || m.nick;
+        const avatar = prof.avatar || m.avatar || "";
+        const bio = prof.bio || m.bio || "";
+        const initial = escapeHtml((nick || "Г").slice(0, 1).toUpperCase());
+        const avatarHtml = avatar
+          ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(nick)}" onerror="this.remove();this.parentNode.textContent='${initial}';" />`
+          : initial;
+
+        const unitBox = m.unit ? `
+          <div class="chat-unit-card">
+            <div>
+              <div class="item-class" style="margin-bottom:1px;">ЮНИТ В СООБЩЕНИИ • ${escapeHtml(m.unit.className || "")}</div>
+              <strong>${escapeHtml(m.unit.name)}</strong>
+            </div>
+            <div class="value-price" style="font-size:1rem;">${escapeHtml(m.unit.rawValue)}</div>
+          </div>
+        ` : "";
+
+        const delBtn = m.senderId === myId
+          ? `<button type="button" class="danger-btn" style="padding:4px 8px; font-size:0.75rem;" onclick="deleteChatMessage('${id}')">Удалить</button>`
+          : "";
+
+        return `
+          <div class="chat-msg">
+            <div class="chat-msg-top">
+              <button type="button" class="chat-author-btn" onclick="openUserProfile('${escapeHtml(m.senderId || "")}', '${escapeHtml(nick).replace(/'/g, "\\'")}', '${escapeHtml(avatar).replace(/'/g, "\\'")}', '${escapeHtml(bio).replace(/'/g, "\\'")}', ${Number(m.createdAt) || 0})">
+                <span class="avatar-circle" style="width:32px; height:32px; font-size:0.82rem;">${avatarHtml}</span>
+                <span>
+                  <strong style="font-size:0.9rem;">${escapeHtml(nick)}</strong>
+                  <span class="subtitle" style="display:block; font-size:0.72rem;">Нажми, чтобы открыть профиль</span>
+                </span>
+              </button>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <span class="chat-time">${formatChatTime(m.createdAt)}</span>
+                ${delBtn}
+              </div>
+            </div>
+            <div style="white-space:pre-line; font-size:0.92rem; line-height:1.4;">${escapeHtml(m.text)}</div>
+            ${unitBox}
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("chatForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nickInput = document.getElementById("chatNickInput");
+      const textInput = document.getElementById("chatTextInput");
+      const unitSelect = document.getElementById("chatUnitSelect");
+
+      const nick = nickInput.value.trim();
+      const text = textInput.value.trim();
+      if (!nick) {
+        alert("Введите ник, чтобы писать в чат!");
+        nickInput.focus();
+        return;
+      }
+      if (!text) return;
+
+      localStorage.setItem(NICK_KEY, nick);
+      syncProfileUI();
+      await publishCurrentProfile();
+
+      const uIdx = parseInt(unitSelect.value, 10);
+      const pickedUnit = (!Number.isNaN(uIdx) && units[uIdx])
+        ? { name: units[uIdx].name, className: units[uIdx].className, rawValue: units[uIdx].rawValue }
+        : null;
+
+      const msgId = "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      const payload = {
+        senderId: getUserId(),
+        nick,
+        avatar: (localStorage.getItem(AVATAR_KEY) || "").slice(0, 250000),
+        bio: (localStorage.getItem(BIO_KEY) || "").trim(),
+        text,
+        unit: pickedUnit,
+        createdAt: Date.now()
+      };
+
+      chatMessages[msgId] = payload;
+      textInput.value = "";
+      unitSelect.value = "";
+      renderChat();
+      const feed = document.getElementById("chatFeed");
+      feed.scrollTop = feed.scrollHeight;
+
+      try {
+        await dbRequest(`chat_messages/${msgId}`, "PUT", payload);
+      } catch {}
+    });
+
+    function renderTickets() {
+      const ticketEntries = Object.entries(supportTickets || {})
+        .filter(([, t]) => t && t.message)
+        .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+
+      document.getElementById("ticketsBadge").textContent = String(ticketEntries.length);
+      const grid = document.getElementById("ticketsGrid");
+      if (!grid) return;
+
+      if (!ticketEntries.length) {
+        grid.innerHTML = `<div class="item-card"><div class="subtitle">Сообщений в поддержку пока нет.</div></div>`;
+        return;
+      }
+
+      grid.innerHTML = ticketEntries.map(([tid, t]) => {
+        const dt = t.createdAt ? new Date(t.createdAt).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+        return `
+          <article class="item-card">
+            <div>
+              <div class="item-class">${escapeHtml(t.type || "Обращение")} • ${escapeHtml(dt)}</div>
+              <div class="item-name" style="margin-top:2px;">От: ${escapeHtml(t.nick)}</div>
+              <div class="subtitle" style="margin-top:6px; white-space:pre-line; color:var(--text);">${escapeHtml(t.message)}</div>
+            </div>
+            <div>
+              <button type="button" class="secondary-btn" onclick="deleteTicket('${tid}')">Закрыть / Удалить</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.deleteTicket = async function(tid) {
+      delete supportTickets[tid];
+      renderTickets();
+      try {
+        await dbRequest(`support_tickets/${tid}`, "DELETE");
+      } catch {}
+    };
+
     window.toggleJoin = async function(id) {
       const myId = getUserId();
       const gw = giveaways[id];
@@ -1031,7 +1362,7 @@
       if (participants[myId]) {
         await dbRequest(`giveaways/${id}/participants/${myId}`, "DELETE");
       } else {
-        let nick = localStorage.getItem(NICK_KEY);
+        let nick = (localStorage.getItem(NICK_KEY) || "").trim();
         if (!nick) {
           nick = prompt("Введи свой ник в Discord для участия:") || getUserNick();
           localStorage.setItem(NICK_KEY, nick.trim());
@@ -1090,13 +1421,11 @@
       localStorage.setItem(NICK_KEY, nick);
       syncProfileUI();
       const tid = "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5);
+      const ticketObj = { nick, type, message, createdAt: Date.now() };
+      supportTickets[tid] = ticketObj;
+      renderTickets();
       try {
-        await dbRequest(`support_tickets/${tid}`, "PUT", {
-          nick,
-          type,
-          message,
-          createdAt: Date.now()
-        });
+        await dbRequest(`support_tickets/${tid}`, "PUT", ticketObj);
       } catch {}
 
       document.getElementById("supMessage").value = "";
@@ -1111,13 +1440,21 @@
     document.getElementById("closeSettingsBtn").addEventListener("click", closeSettingsModal);
     document.getElementById("cancelSettingsBtn").addEventListener("click", closeSettingsModal);
 
+    const userProfileModal = document.getElementById("userProfileModal");
+    document.getElementById("closeUserProfileBtn").addEventListener("click", () => userProfileModal.classList.add("hidden"));
+    document.getElementById("okUserProfileBtn").addEventListener("click", () => userProfileModal.classList.add("hidden"));
+    userProfileModal.addEventListener("click", (e) => {
+      if (e.target === userProfileModal) userProfileModal.classList.add("hidden");
+    });
+
     settingsModal.addEventListener("click", (e) => {
       if (e.target === settingsModal) closeSettingsModal();
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !settingsModal.classList.contains("hidden")) {
-        closeSettingsModal();
+      if (e.key === "Escape") {
+        if (!settingsModal.classList.contains("hidden")) closeSettingsModal();
+        if (!userProfileModal.classList.contains("hidden")) userProfileModal.classList.add("hidden");
       }
     });
 
@@ -1150,7 +1487,7 @@
       reader.readAsDataURL(file);
     });
 
-    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+    document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
       const nextName = document.getElementById("accNameInput").value.trim();
       const nextAvatar = document.getElementById("accAvatarInput").value.trim();
       const nextBio = document.getElementById("accBioInput").value.trim();
@@ -1170,7 +1507,8 @@
 
       applyTheme(draftTheme);
       syncProfileUI();
-      sendHeartbeat();
+      await publishCurrentProfile();
+      await sendHeartbeat();
       closeSettingsModal();
     });
 
@@ -1230,12 +1568,12 @@
             <div>
               <div class="item-top">
                 <div class="item-class">КОД ИЗ КАНАЛА</div>
-                <span class="badge ${isAct ? "active-code" : "expired-code"}">${c.status}</span>
+                <span class="badge ${isAct ? "active-code" : "expired-code"}">${escapeHtml(c.status)}</span>
               </div>
-              <div class="code-str" style="margin-top:6px;">${c.code}</div>
-              <div class="subtitle" style="margin-top:6px;">Награда: ${c.reward}</div>
+              <div class="code-str" style="margin-top:6px;">${escapeHtml(c.code)}</div>
+              <div class="subtitle" style="margin-top:6px;">Награда: ${escapeHtml(c.reward)}</div>
             </div>
-            <button type="button" class="secondary-btn" onclick="copyCode('${c.code}', this)">Копировать код</button>
+            <button type="button" class="secondary-btn" onclick="copyCode('${escapeHtml(c.code)}', this)">Копировать код</button>
           </article>
         `;
       }).join("");
@@ -1247,11 +1585,11 @@
           <div class="item-top">
             <div>
               <div class="item-class">КАНАЛ СОЗДАТЕЛЕЙ</div>
-              <div class="item-name">${cr.name}</div>
+              <div class="item-name">${escapeHtml(cr.name)}</div>
             </div>
-            <span class="badge creator">${cr.role}</span>
+            <span class="badge creator">${escapeHtml(cr.role)}</span>
           </div>
-          <div class="subtitle" style="margin-top:6px;">${cr.desc}</div>
+          <div class="subtitle" style="margin-top:6px;">${escapeHtml(cr.desc)}</div>
         </article>
       `).join("");
     }
@@ -1268,7 +1606,7 @@
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const tab = btn.dataset.tab;
-        ["prices", "trades", "giveaways", "codes", "creators", "updates", "support"].forEach(t => {
+        ["prices", "trades", "giveaways", "chat", "codes", "creators", "updates", "support", "tickets"].forEach(t => {
           document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
         });
       });
@@ -1286,6 +1624,9 @@
     renderTrades();
     renderCodes();
     renderCreators();
+    renderTickets();
+    renderChat();
+    publishCurrentProfile();
     sendHeartbeat();
     syncFromCloud();
 
