@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Группа стд(для фанатов) • v1.1.4</title>
+  <title>Группа стд(для фанатов) • v1.1.5</title>
   <style>
     :root {
       --bg: #171421;
@@ -72,7 +72,7 @@
       min-height: 100vh;
     }
 
-    /* ЛЕВАЯ ЧАСТЬ: ПОЛОСА СЕРВЕРОВ + СПИСОК КАНАЛОВ (КАК НА 1 ФОТО) */
+    /* ЛЕВАЯ ЧАСТЬ: ПОЛОСА СЕРВЕРОВ + СПИСОК КАНАЛОВ */
     .dc-drawer {
       display: grid;
       grid-template-columns: 64px 1fr;
@@ -155,7 +155,6 @@
       padding: 1px 7px; border-radius: 999px; color: var(--text);
     }
 
-    /* НИЖНЯЯ ПАНЕЛЬ ПРОФИЛЯ (КАК НА 1 ФОТО ВНИЗУ) */
     .user-dock {
       background: rgba(15, 12, 26, 0.9);
       border-top: 1px solid rgba(255,255,255,0.08);
@@ -174,7 +173,6 @@
     }
     .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* ПРАВАЯ ОБЛАСТЬ КОНТЕНТА КАНАЛА */
     .main-area {
       padding: 14px 16px 60px;
       max-width: 1120px;
@@ -210,7 +208,6 @@
       padding: 1px 6px; border-radius: 999px;
     }
 
-    /* НА МОБИЛЬНОМ: ТОЧНО КАК В DISCORD (СНАЧАЛА СПИСОК КАНАЛОВ, ПОТОМ КАНАЛ СО СТРЕЛКОЙ ← НАЗАД) */
     @media (max-width: 820px) {
       .dc-shell { display: block; }
       .dc-drawer {
@@ -278,6 +275,9 @@
     .badge.creator { color: var(--gold); background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.35); }
     .badge.active-code { color: #22c55e; background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.35); }
     .badge.expired-code { color: #ef4444; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.35); }
+    .badge.party-open { color: #22c55e; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .badge.party-full { color: #f59e0b; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge.party-done { color: #60a5fa; background: rgba(96, 165, 250, 0.16); border: 1px solid rgba(96, 165, 250, 0.35); }
 
     .item-bottom {
       display: flex; justify-content: space-between; align-items: baseline;
@@ -323,7 +323,6 @@
     body[data-theme="classic"] .ok-msg { color: #16a34a; }
     .hidden { display: none !important; }
 
-    /* КОЛЕСО ПОБЕДИТЕЛЕЙ В РОЗДАЧЕ */
     .wheel-stage {
       display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 6px 0;
     }
@@ -340,7 +339,6 @@
       border-radius: 50%; border: 4px solid var(--border);
     }
 
-    /* ЧАТ В СТИЛЕ DISCORD */
     .chat-feed {
       display: grid; gap: 6px; max-height: 490px; overflow-y: auto;
       padding: 12px; border-radius: 12px;
@@ -376,7 +374,6 @@
       background: var(--accent); color: #fff; border: none; font-weight: 800; cursor: pointer;
     }
 
-    /* ВИДЕО */
     .video-box {
       width: 100%; border-radius: 10px; overflow: hidden;
       background: #000; border: 1px solid var(--border);
@@ -385,7 +382,6 @@
       width: 100%; aspect-ratio: 16 / 9; display: block; border: 0;
     }
 
-    /* РЕЙДЫ / УРОВНИ / КУЛИНГ ГЕЙМ */
     .mode-pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .mode-pill {
       padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
@@ -394,6 +390,14 @@
     }
     .mode-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     body[data-theme="old"] .mode-pill.active { color: #09090b; }
+
+    .party-members {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+    }
+    .party-chip {
+      font-size: 0.76rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: var(--text);
+    }
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
@@ -423,7 +427,7 @@
 </head>
 <body data-theme="new">
   <div id="mainApp" class="dc-shell">
-    <!-- ЛЕВЫЙ ЭКРАН СЕРВЕРА И КАНАЛОВ (1 В 1 КАК НА 1-М ФОТО) -->
+    <!-- ЛЕВЫЙ ЭКРАН СЕРВЕРА И КАНАЛОВ -->
     <div class="dc-drawer">
       <aside class="server-rail" aria-label="Серверы">
         <div class="rail-icon" onclick="openTab('chat')" title="Чат">💬<span class="rail-badge">5</span></div>
@@ -481,7 +485,7 @@
       </aside>
     </div>
 
-    <!-- ПРАВАЯ ЧАСТЬ: ОТКРЫТЫЙ КАНАЛ (КАК НА 2-М ФОТО СО СТРЕЛКОЙ ← НАЗАД) -->
+    <!-- ПРАВАЯ ЧАСТЬ: ОТКРЫТЫЙ КАНАЛ -->
     <main class="main-area">
       <div class="channel-topbar">
         <div style="display:flex; align-items:center; gap:10px; min-width:0;">
@@ -597,7 +601,7 @@
         </div>
       </section>
 
-      <!-- КАНАЛ РОЗДАЧ (С КОЛЕСОМ ПРИ ВЫБОРЕ ПОБЕДИТЕЛЕЙ) -->
+      <!-- КАНАЛ РОЗДАЧ -->
       <section id="tab-giveaways" class="hidden">
         <div id="latestWinnerBanner" class="winners-box hidden" style="margin-bottom:14px;"></div>
         <form id="gwForm" class="gw-form">
@@ -613,7 +617,7 @@
         <div id="gwGrid" class="grid"></div>
       </section>
 
-      <!-- КАНАЛ ЧАТА (БЕЗ ЮНИТОВ, ВЫДЕЛЕНИЕ СВОИХ СООБЩЕНИЙ) -->
+      <!-- КАНАЛ ЧАТА -->
       <section id="tab-chat" class="hidden">
         <div class="chat-panel">
           <div>
@@ -644,11 +648,11 @@
         <div id="videosGrid" class="grid"></div>
       </section>
 
-      <!-- КАНАЛ ПОМОЩИ: РЕЙДЫ / УРОВНИ / КУЛИНГ ГЕЙМ -->
+      <!-- КАНАЛ ПОМОЩИ: РЕЙДЫ / УРОВНИ / КУЛИНГ ГЕЙМ (ПУНКТЫ 1, 2, 4) -->
       <section id="tab-help" class="hidden">
         <form id="helpForm" class="gw-form">
           <div style="font-weight:700;">⚔️ Помощь: «Помогите пройти»</div>
-          <div class="subtitle">Выбери режим — Рейд, Уровни (1–15 + обычный/хард мод) или Кулинг гейм — и отправь запрос.</div>
+          <div class="subtitle">Выбери режим, статус пати и отправь запрос.</div>
 
           <div class="mode-pills" id="helpModePills">
             <button type="button" class="mode-pill active" data-mode="RAID">Рейд</button>
@@ -710,9 +714,34 @@
             </select>
           </div>
 
-          <input id="helpNoteInput" type="text" maxlength="160" placeholder="Ваш ник в Discord или комментарий (необязательно)..." />
+          <div class="trade-cols">
+            <div>
+              <label class="subtitle" style="display:block; margin-bottom:4px;">Статус пати:</label>
+              <select id="helpPartyStatusSelect">
+                <option value="Ищу пати">Ищу пати</option>
+                <option value="Собрано">Собрано</option>
+                <option value="Пройдено">Пройдено</option>
+              </select>
+            </div>
+            <div>
+              <label class="subtitle" style="display:block; margin-bottom:4px;">Ник в Discord или заметка:</label>
+              <input id="helpNoteInput" type="text" maxlength="160" placeholder="Например: нужен саппорт / мой ник..." />
+            </div>
+          </div>
+
           <button type="submit" class="action-btn">Отправить запрос на помощь</button>
         </form>
+
+        <!-- ПУНКТ 2: ФИЛЬТРЫ ПО РЕЖИМАМ И СЛОЖНОСТЯМ -->
+        <div class="mode-pills" id="helpFilterPills" style="margin-bottom:14px;">
+          <button type="button" class="mode-pill active" data-filter="ALL">Все</button>
+          <button type="button" class="mode-pill" data-filter="RAID">Рейды</button>
+          <button type="button" class="mode-pill" data-filter="LEVELS">Уровни (1–15)</button>
+          <button type="button" class="mode-pill" data-filter="NORMAL">Обычный</button>
+          <button type="button" class="mode-pill" data-filter="HARD">Хард мод</button>
+          <button type="button" class="mode-pill" data-filter="CULLING">Кулинг гейм</button>
+        </div>
+
         <div id="helpGrid" class="grid"></div>
       </section>
 
@@ -732,11 +761,11 @@
           <article class="item-card">
             <div>
               <div class="item-class">АКТУАЛЬНАЯ ВЕРСИЯ</div>
-              <div class="item-name">Обновление v1.1.4</div>
+              <div class="item-name">Обновление v1.1.5</div>
               <div class="subtitle" style="margin-top:8px;">
-                • Меню каналов работает как в мобильном Discord: список каналов → вход в канал → кнопка ← назад.<br/>
-                • Колесо победителей прямо в раздачах.<br/>
-                • Чат с редактированием/удалением своих сообщений без прикрепления юнитов.
+                • В помощи добавлены статусы пати («Ищу пати», «Собрано», «Пройдено») и кнопка «Присоединюсь».<br/>
+                • Быстрые фильтры по режимам и сложностям (Рейды, Уровни 1–15, Обычный, Хард мод, Кулинг гейм).<br/>
+                • Кнопка «Копировать» для быстрого копирования запроса в Discord.
               </div>
             </div>
           </article>
@@ -1035,7 +1064,7 @@
       {
         name: "Ryu Ishigori",
         role: "СОЗДАТЕЛЬ СЕРВЕРА",
-        desc: "Создатель проекта Группа стд(для фанатов) v1.1.4, раздач с колесом победителей, кодов и сообщества."
+        desc: "Создатель проекта Группа стд(для фанатов) v1.1.5, раздач с колесом победителей, кодов и сообщества."
       }
     ];
 
@@ -1048,7 +1077,7 @@
       help: { title: "# ⚔️ | рейды-и-помощь", sub: "Рейды, уровни 1–15 и кулинг гейм" },
       codes: { title: "# 💎 | коди", sub: "Рабочие промокоды" },
       creators: { title: "# 🎁 | конкурсы", sub: "Создатели и конкурсы" },
-      updates: { title: "# ✨ | новости-по-стд", sub: "Новости обновления v1.1.4" },
+      updates: { title: "# ✨ | новости-по-стд", sub: "Новости обновления v1.1.5" },
       info: { title: "# ❓ | информация", sub: "О сервере и разделах" },
       rules: { title: "# 📜 | правила", sub: "Правила общения и обменов" },
       support: { title: "# 🛒 | магазин-поддержка", sub: "Отправить обращение или баг-репорт" },
@@ -1172,9 +1201,9 @@
     let selectedChatMsgId = null;
     let editingChatMsgId = null;
     let currentHelpMode = "RAID";
+    let currentHelpFilter = "ALL";
     let lastDbText = "Подключение...";
 
-    /* НАВИГАЦИЯ ПО КАНАЛАМ (КАК В DISCORD) */
     window.openTab = function(tab) {
       const targetTab = CHANNEL_META[tab] ? tab : "prices";
       document.querySelectorAll(".chan-btn").forEach(b => {
@@ -1377,7 +1406,7 @@
       renderTrades();
     };
 
-    /* КОЛЕСО ПРИ ВЫБОРЕ ПОБЕДИТЕЛЕЙ РОЗДАЧИ */
+    /* КОЛЕСО ПОБЕДИТЕЛЕЙ РОЗДАЧИ */
     const wwModal = document.getElementById("winnerWheelModal");
     const wwCanvas = document.getElementById("winnerWheelCanvas");
     const wwCtx = wwCanvas.getContext("2d");
@@ -1688,7 +1717,6 @@
       }).join("");
     }
 
-    /* ЧАТ В СТИЛЕ DISCORD (БЕЗ ЮНИТОВ) */
     function formatChatTime(ts) {
       if (!ts) return "";
       const d = new Date(ts);
@@ -1850,7 +1878,6 @@
       } catch {}
     });
 
-    /* ВИДЕО */
     function parseEmbedUrl(url) {
       const clean = (url || "").trim();
       const ytMatch = clean.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
@@ -1937,7 +1964,7 @@
       } catch {}
     });
 
-    /* ПОМОЩЬ: РЕЙДЫ / УРОВНИ / КУЛИНГ ГЕЙМ */
+    /* ПОМОЩЬ: РЕЙДЫ / УРОВНИ / КУЛИНГ ГЕЙМ (ПУНКТЫ 1, 2, 4) */
     document.querySelectorAll("#helpModePills .mode-pill").forEach(btn => {
       btn.addEventListener("click", () => {
         currentHelpMode = btn.dataset.mode;
@@ -1948,6 +1975,64 @@
       });
     });
 
+    document.querySelectorAll("#helpFilterPills .mode-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentHelpFilter = btn.dataset.filter;
+        document.querySelectorAll("#helpFilterPills .mode-pill").forEach(b => b.classList.toggle("active", b === btn));
+        renderHelp();
+      });
+    });
+
+    function getStatusBadgeClass(status) {
+      if (status === "Собрано") return "party-full";
+      if (status === "Пройдено") return "party-done";
+      return "party-open";
+    }
+
+    window.toggleJoinHelp = async function(reqId) {
+      const h = helpRequests[reqId];
+      if (!h) return;
+      const uid = getUserId();
+      const nick = getUserNick();
+      const joined = h.joined || {};
+      if (joined[uid]) {
+        delete joined[uid];
+      } else {
+        joined[uid] = nick;
+      }
+      h.joined = joined;
+      renderHelp();
+      try {
+        await dbRequest(`help_requests/${reqId}/joined`, "PUT", joined);
+      } catch {}
+    };
+
+    window.cycleHelpStatus = async function(reqId) {
+      const h = helpRequests[reqId];
+      if (!h) return;
+      const order = ["Ищу пати", "Собрано", "Пройдено"];
+      const idx = order.indexOf(h.status || "Ищу пати");
+      const nextStatus = order[(idx + 1) % order.length];
+      h.status = nextStatus;
+      renderHelp();
+      try {
+        await dbRequest(`help_requests/${reqId}`, "PATCH", { status: nextStatus });
+      } catch {}
+    };
+
+    window.copyHelpRequest = function(reqId, btn) {
+      const h = helpRequests[reqId];
+      if (!h) return;
+      const members = Object.values(h.joined || {}).filter(Boolean);
+      const partyLine = members.length ? `\nВ пати: ${members.join(", ")}` : "";
+      const noteLine = h.note ? `\nЗаметка: ${h.note}` : "";
+      const text = `⚔️ ${h.summary}\nСтатус: ${h.status || "Ищу пати"} • Автор: ${h.author || "Гость"}${noteLine}${partyLine}`;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      const prev = btn.textContent;
+      btn.textContent = "Скопировано!";
+      setTimeout(() => { btn.textContent = prev; }, 1200);
+    };
+
     window.deleteHelpRequest = async function(reqId) {
       delete helpRequests[reqId];
       renderHelp();
@@ -1956,38 +2041,68 @@
       } catch {}
     };
 
+    function matchesHelpFilter(h) {
+      if (currentHelpFilter === "ALL") return true;
+      if (currentHelpFilter === "RAID") return h.mode === "RAID";
+      if (currentHelpFilter === "LEVELS") return h.mode === "LEVELS";
+      if (currentHelpFilter === "CULLING") return h.mode === "CULLING";
+      if (currentHelpFilter === "NORMAL") return h.mode === "LEVELS" && h.difficulty === "Обычный";
+      if (currentHelpFilter === "HARD") return h.mode === "LEVELS" && h.difficulty === "Хард мод";
+      return true;
+    }
+
     function renderHelp() {
-      const entries = Object.entries(helpRequests || {})
+      const allEntries = Object.entries(helpRequests || {})
         .filter(([, h]) => h && h.summary)
         .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
 
-      document.getElementById("helpCountBadge").textContent = String(entries.length);
+      document.getElementById("helpCountBadge").textContent = String(allEntries.length);
+      const filtered = allEntries.filter(([, h]) => matchesHelpFilter(h));
       const grid = document.getElementById("helpGrid");
       if (!grid) return;
 
-      if (!entries.length) {
-        grid.innerHTML = `<div class="item-card"><div class="subtitle">Запросов на помощь пока нет.</div></div>`;
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="item-card"><div class="subtitle">Подходящих запросов на помощь пока нет.</div></div>`;
         return;
       }
 
-      grid.innerHTML = entries.map(([id, h]) => `
-        <article class="item-card">
-          <div>
-            <div class="item-class">${escapeHtml(h.category || "ПОМОЩЬ")} • ${escapeHtml(formatChatTime(h.createdAt))}</div>
-            <div class="item-name" style="margin-top:4px;">${escapeHtml(h.summary)}</div>
-            <div class="subtitle" style="margin-top:6px;">Игрок: <strong>${escapeHtml(h.author || "Гость")}</strong>${h.note ? ` • ${escapeHtml(h.note)}` : ""}</div>
-          </div>
-          <div>
-            <button type="button" class="secondary-btn" onclick="deleteHelpRequest('${id}')">Закрыть запрос</button>
-          </div>
-        </article>
-      `).join("");
+      const myId = getUserId();
+      grid.innerHTML = filtered.map(([id, h]) => {
+        const status = h.status || "Ищу пати";
+        const joinedMap = h.joined || {};
+        const isJoined = Boolean(joinedMap[myId]);
+        const members = Object.values(joinedMap).filter(Boolean);
+        const membersHtml = members.length
+          ? `<div class="party-members">${members.map(m => `<span class="party-chip">👤 ${escapeHtml(m)}</span>`).join("")}</div>`
+          : `<div class="subtitle" style="font-size:0.78rem; margin-top:4px;">Пока никто не присоединился</div>`;
+
+        return `
+          <article class="item-card">
+            <div>
+              <div class="item-top" style="margin-bottom:4px;">
+                <div class="item-class">${escapeHtml(h.category || "ПОМОЩЬ")} • ${escapeHtml(formatChatTime(h.createdAt))}</div>
+                <span class="badge ${getStatusBadgeClass(status)}">${escapeHtml(status)}</span>
+              </div>
+              <div class="item-name">${escapeHtml(h.summary)}</div>
+              <div class="subtitle" style="margin-top:6px;">Автор: <strong>${escapeHtml(h.author || "Гость")}</strong>${h.note ? ` • ${escapeHtml(h.note)}` : ""}</div>
+              ${membersHtml}
+            </div>
+            <div class="gw-actions">
+              <button type="button" class="${isJoined ? "secondary-btn" : "action-btn"}" onclick="toggleJoinHelp('${id}')">${isJoined ? "Выйти" : "Присоединюсь"}</button>
+              <button type="button" class="warn-btn" onclick="cycleHelpStatus('${id}')">Статус</button>
+              <button type="button" class="secondary-btn" onclick="copyHelpRequest('${id}', this)">Копировать</button>
+              <button type="button" class="danger-btn" onclick="deleteHelpRequest('${id}')">Удалить</button>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
     document.getElementById("helpForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       let category = "РЕЙД";
       let summary = "";
+      let difficulty = "";
 
       if (currentHelpMode === "RAID") {
         category = "РЕЙД";
@@ -1995,17 +2110,28 @@
       } else if (currentHelpMode === "LEVELS") {
         category = "УРОВНИ";
         const lvl = document.getElementById("helpLevelNum").value;
-        const diff = document.getElementById("helpDiffSelect").value;
-        summary = `Помогите пройти: Уровень ${lvl} (${diff})`;
+        difficulty = document.getElementById("helpDiffSelect").value;
+        summary = `Помогите пройти: Уровень ${lvl} (${difficulty})`;
       } else {
         category = "КУЛИНГ ГЕЙМ";
         const charName = document.getElementById("helpCharSelect").value;
         summary = `Кулинг гейм — нужно получить персонажа: ${charName}`;
       }
 
+      const status = document.getElementById("helpPartyStatusSelect").value || "Ищу пати";
       const note = document.getElementById("helpNoteInput").value.trim();
       const reqId = "h_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5);
-      const item = { author: getUserNick(), category, summary, note, createdAt: Date.now() };
+      const item = {
+        author: getUserNick(),
+        mode: currentHelpMode,
+        difficulty,
+        category,
+        summary,
+        status,
+        joined: {},
+        note,
+        createdAt: Date.now()
+      };
 
       helpRequests[reqId] = item;
       document.getElementById("helpNoteInput").value = "";
