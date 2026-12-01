@@ -193,6 +193,56 @@
       font-size: 0.78rem;
     }
 
+    .chat-perks-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+    }
+    .streak-pill {
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid rgba(234, 179, 8, 0.4);
+      color: var(--yellow);
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .turbo-pill {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: var(--ok-text);
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .quick-templates {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tpl-btn {
+      width: auto;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tpl-btn:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
     .empty-chat-box {
       background: var(--panel-2);
       border: 1px solid var(--border);
@@ -216,6 +266,9 @@
       display: grid;
       gap: 6px;
       cursor: pointer;
+    }
+    .msg-item.turbo-msg {
+      border-color: rgba(34, 197, 94, 0.4);
     }
     .msg-item.selected {
       border-color: var(--yellow);
@@ -378,26 +431,6 @@
       align-items: center;
     }
 
-    .wheel-wrap {
-      display: grid;
-      justify-items: center;
-      gap: 10px;
-      padding: 6px 0;
-    }
-    .wheel-pointer {
-      width: 0; height: 0;
-      border-left: 11px solid transparent;
-      border-right: 11px solid transparent;
-      border-top: 20px solid var(--yellow);
-      margin-bottom: -6px;
-    }
-    canvas.wheel {
-      width: 250px;
-      height: 250px;
-      border-radius: 50%;
-      border: 3px solid var(--border);
-    }
-
     .video-frame {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -438,7 +471,7 @@
     <div class="update-banner">
       <span class="update-tag">ОБНОВЛЕНИЕ V1.1.2</span>
       <div class="update-text">
-        Вышла версия v1.1.2: колесо фортуны, чат в стиле Discord (выдели своё сообщение для редактирования/удаления), вкладка Видео и помощь с рейдами / уровнями / кулинг гейм!
+        Вышла версия v1.1.2: быстрые шаблоны в чате, стрик активности + турбо-режим, чат в стиле Discord, вкладка Видео и помощь с рейдами / уровнями / кулинг гейм!
       </div>
     </div>
 
@@ -446,7 +479,6 @@
       <button type="button" class="nav-pill" data-tab="prices">💎 Цены (<span id="countPrices">107</span>)</button>
       <button type="button" class="nav-pill" data-tab="trades">⚖️ Трейды</button>
       <button type="button" class="nav-pill" data-tab="giveaways">🎉 Раздачи (<span id="countGw">0</span>)</button>
-      <button type="button" class="nav-pill" data-tab="wheel">🎡 Колесо</button>
       <button type="button" class="nav-pill active" data-tab="chat">💬 Чат (<span id="countChat">0</span>)</button>
       <button type="button" class="nav-pill" data-tab="videos">🎬 Видео (<span id="countVideos">0</span>)</button>
       <button type="button" class="nav-pill" data-tab="help">⚔️ Помощь / Рейды (<span id="countHelp">0</span>)</button>
@@ -466,14 +498,28 @@
         </div>
       </div>
 
-      <div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
         <button type="button" class="btn-pill-action" id="openProfileBtn">⚙️ Настройки профиля</button>
+        <div class="chat-perks-bar">
+          <span class="streak-pill" id="streakBadge">🔥 Стрик: 0</span>
+          <span class="turbo-pill hidden" id="turboBadge">⚡ ТУРБО-ЧАТ</span>
+          <span class="small-muted" id="turboHint">Каждые 5 сообщений — Турбо</span>
+        </div>
       </div>
 
       <div id="chatEmptyBox" class="empty-chat-box">
         Сообщений пока нет. Напишите первым — ваш ник и аватар берутся из настроек.
       </div>
       <div id="chatMessagesList" class="chat-list hidden"></div>
+
+      <!-- Быстрые шаблоны -->
+      <div class="quick-templates" id="quickTemplatesRow">
+        <button type="button" class="tpl-btn" data-tpl="🤝 Ищу трейд">🤝 Ищу трейд</button>
+        <button type="button" class="tpl-btn" data-tpl="⚔️ Пойду в рейд / пати">⚔️ Пойду в рейд</button>
+        <button type="button" class="tpl-btn" data-tpl="💎 Какие сейчас рабочие коды?">💎 Нужен код</button>
+        <button type="button" class="tpl-btn" data-tpl="🎉 Кто участвует в раздаче?">🎉 Кто в раздачу?</button>
+        <button type="button" class="tpl-btn" data-tpl="🔥 Иду фармить / гриндить">🔥 Фарм</button>
+      </div>
 
       <form id="chatForm" class="chat-composer">
         <div class="chat-attach-row">
@@ -549,26 +595,7 @@
       <div id="gwGrid" class="grid-cards"></div>
     </section>
 
-    <!-- 5. КОЛЕСО ФОРТУНЫ -->
-    <section id="tab-wheel" class="card-box hidden">
-      <div class="section-title">🎡 Колесо фортуны</div>
-      <div class="wheel-wrap">
-        <div class="wheel-pointer"></div>
-        <canvas id="wheelCanvas" class="wheel" width="260" height="260"></canvas>
-        <button type="button" class="btn-yellow" id="spinWheelBtn" style="width:auto; padding:10px 22px;">Крутить колесо</button>
-        <div id="wheelResult" class="muted" style="font-weight:700; color:var(--yellow);"></div>
-      </div>
-      <div class="sub-box">
-        <div class="small-muted">Варианты (по одному на строку):</div>
-        <textarea id="wheelOptionsInput" rows="4">Удача x2
-Бонус юнит
-Попробуй ещё
-Редкий дроп
-Приз дня</textarea>
-      </div>
-    </section>
-
-    <!-- 6. ВИДЕО -->
+    <!-- 5. ВИДЕО -->
     <section id="tab-videos" class="card-box hidden">
       <div class="section-title">🎬 Видео</div>
       <form id="videoForm" class="sub-box">
@@ -579,7 +606,7 @@
       <div id="videosGrid" class="grid-cards"></div>
     </section>
 
-    <!-- 7. ПОМОЩЬ / РЕЙДЫ / УРОВНИ / КУЛИНГ ГЕЙМ -->
+    <!-- 6. ПОМОЩЬ / РЕЙДЫ / УРОВНИ / КУЛИНГ ГЕЙМ -->
     <section id="tab-help" class="card-box hidden">
       <div class="section-title">⚔️ Помощь / Рейды / Уровни / Кулинг гейм</div>
       <form id="helpForm" class="sub-box">
@@ -644,7 +671,6 @@
         <button type="submit" class="btn-yellow">Отправить запрос</button>
       </form>
 
-      <!-- 2. Фильтры по режимам и сложностям -->
       <div class="filter-row" id="helpFilterRow">
         <button type="button" class="filter-btn active" data-filter="ALL">Все</button>
         <button type="button" class="filter-btn" data-filter="RAID">Рейды</button>
@@ -657,13 +683,13 @@
       <div id="helpGrid" class="grid-cards"></div>
     </section>
 
-    <!-- 8. КОДЫ -->
+    <!-- 7. КОДЫ -->
     <section id="tab-codes" class="card-box hidden">
       <div class="section-title">💎 Коды</div>
       <div id="codesGrid" class="grid-cards"></div>
     </section>
 
-    <!-- 9. СОЗДАТЕЛИ -->
+    <!-- 8. СОЗДАТЕЛИ -->
     <section id="tab-creators" class="card-box hidden">
       <div class="section-title"># Создатели</div>
       <div class="item-card">
@@ -673,17 +699,17 @@
       </div>
     </section>
 
-    <!-- 10. ВЕРСИЯ v1.1.2 -->
+    <!-- 9. ВЕРСИЯ v1.1.2 -->
     <section id="tab-version" class="card-box hidden">
       <div class="section-title">📋 Версия v1.1.2</div>
       <div class="muted">
-        • Общий чат с прикреплением юнита, редактированием и удалением своих сообщений.<br/>
+        • Общий чат с быстрыми шаблонами, стриком и турбо-режимом.<br/>
         • Профиль с ником, аватаром и био.<br/>
-        • Цены юнитов, калькулятор трейдов, раздачи, колесо фортуны, видео, помощь в рейдах и коды.
+        • Цены юнитов, калькулятор трейдов, раздачи, видео, помощь в рейдах и коды.
       </div>
     </section>
 
-    <!-- 11. ПОДДЕРЖКА -->
+    <!-- 10. ПОДДЕРЖКА -->
     <section id="tab-support" class="card-box hidden">
       <div class="section-title"><span class="sos-badge">SOS</span> Поддержка</div>
       <form id="supportForm" class="sub-box">
@@ -693,7 +719,7 @@
       <div id="supportSentMsg" class="small-muted hidden" style="color:var(--ok-text);">Заявка отправлена!</div>
     </section>
 
-    <!-- 12. ЗАЯВКИ -->
+    <!-- 11. ЗАЯВКИ -->
     <section id="tab-tickets" class="card-box hidden">
       <div class="section-title">📩 Заявки</div>
       <div id="ticketsGrid" class="grid-cards"></div>
@@ -879,6 +905,8 @@
     const NICK_KEY = "std_v112_nick";
     const AVATAR_KEY = "std_v112_avatar";
     const BIO_KEY = "std_v112_bio";
+    const STREAK_KEY = "std_v112_streak";
+    const TURBO_UNTIL_KEY = "std_v112_turbo_until";
 
     function esc(s) {
       return String(s || "")
@@ -899,6 +927,27 @@
 
     function getNick() {
       return (localStorage.getItem(NICK_KEY) || "").trim() || "Игрок";
+    }
+
+    function getStreak() {
+      return parseInt(localStorage.getItem(STREAK_KEY) || "0", 10) || 0;
+    }
+
+    function isTurboActive() {
+      const until = parseInt(localStorage.getItem(TURBO_UNTIL_KEY) || "0", 10) || 0;
+      return Date.now() < until;
+    }
+
+    function updatePerksUI() {
+      const s = getStreak();
+      const turbo = isTurboActive();
+      document.getElementById("streakBadge").textContent = `🔥 Стрик: ${s}`;
+      document.getElementById("turboBadge").classList.toggle("hidden", !turbo);
+      const totalMsgs = Object.keys(chatMsgs || {}).length;
+      const toNext = 5 - (totalMsgs % 5 || 5);
+      document.getElementById("turboHint").textContent = turbo
+        ? "Активен бонус скорости!"
+        : `До Турбо: ${toNext === 5 ? 5 : toNext} сообщ.`;
     }
 
     function setAvatarContent(el, nick, url) {
@@ -955,7 +1004,6 @@
       document.querySelectorAll("section[id^='tab-']").forEach(sec => {
         sec.classList.toggle("hidden", sec.id !== "tab-" + tab);
       });
-      if (tab === "wheel") drawWheel();
     }
 
     document.querySelectorAll("#navPills .nav-pill").forEach(btn => {
@@ -1085,6 +1133,8 @@
         .sort((a, b) => (a[1].createdAt || 0) - (b[1].createdAt || 0));
 
       document.getElementById("countChat").textContent = String(entries.length);
+      updatePerksUI();
+
       const emptyBox = document.getElementById("chatEmptyBox");
       const listEl = document.getElementById("chatMessagesList");
 
@@ -1108,13 +1158,16 @@
           ? `<img src="${esc(m.avatar)}" alt="${esc(nick)}" onerror="this.remove();this.parentNode.textContent='${initial}';" />`
           : initial;
 
+        const streakTag = m.streak ? `<span class="small-muted">🔥${esc(m.streak)}</span>` : "";
+        const turboTag = m.turbo ? `<span class="badge ok">⚡ ТУРБО</span>` : "";
+
         return `
-          <div class="msg-item ${isSel ? "selected" : ""}" onclick="onChatItemClick(event, '${id}', ${isMine})">
+          <div class="msg-item ${isSel ? "selected" : ""} ${m.turbo ? "turbo-msg" : ""}" onclick="onChatItemClick(event, '${id}', ${isMine})">
             <div class="msg-top">
               <button type="button" class="author-trigger" onclick="openAuthorCard('${esc(nick).replace(/'/g, "\\'")}', '${esc(m.bio || "").replace(/'/g, "\\'")}', '${esc(m.avatar || "").replace(/'/g, "\\'")}')">
                 <span class="avatar">${avHtml}</span>
                 <span>
-                  <strong style="font-size:0.88rem;">${esc(nick)}</strong>
+                  <strong style="font-size:0.88rem;">${esc(nick)}</strong> ${streakTag} ${turboTag}
                   ${isMine ? `<span class="small-muted" style="display:block;">Нажмите для ред./уд.</span>` : ""}
                 </span>
               </button>
@@ -1133,11 +1186,31 @@
       }).join("");
     }
 
+    // Быстрые шаблоны
+    document.querySelectorAll("#quickTemplatesRow .tpl-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const inp = document.getElementById("chatInput");
+        const attached = document.getElementById("attachUnitSelect").value;
+        let text = btn.dataset.tpl;
+        if (attached) text += ` • ${attached}`;
+        inp.value = text;
+        inp.focus();
+      });
+    });
+
     document.getElementById("chatForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const input = document.getElementById("chatInput");
       const text = input.value.trim();
       if (!text) return;
+
+      const nextStreak = getStreak() + 1;
+      localStorage.setItem(STREAK_KEY, String(nextStreak));
+
+      const countBefore = Object.keys(chatMsgs || {}).length;
+      if ((countBefore + 1) % 5 === 0) {
+        localStorage.setItem(TURBO_UNTIL_KEY, String(Date.now() + 60000));
+      }
 
       const attachedUnit = document.getElementById("attachUnitSelect").value;
       const id = "msg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
@@ -1147,6 +1220,8 @@
         avatar: (localStorage.getItem(AVATAR_KEY) || "").slice(0, 200000),
         bio: (localStorage.getItem(BIO_KEY) || "").trim(),
         attachedUnit,
+        streak: nextStreak,
+        turbo: isTurboActive(),
         text,
         createdAt: Date.now()
       };
@@ -1199,7 +1274,6 @@
       closeProfileModal();
     });
 
-    // Раздачи
     document.getElementById("gwForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const prize = document.getElementById("gwPrize").value.trim();
@@ -1241,72 +1315,6 @@
       }).join("") : `<div class="muted">Раздач пока нет.</div>`;
     }
 
-    // Колесо фортуны
-    const wCanvas = document.getElementById("wheelCanvas");
-    const wCtx = wCanvas.getContext("2d");
-    const wColors = ["#eab308", "#2563eb", "#16a34a", "#dc2626", "#9333ea", "#0891b2"];
-    let wAngle = 0;
-    let wSpinning = false;
-
-    function getWheelItems() {
-      const lines = document.getElementById("wheelOptionsInput").value.split("\n").map(s => s.trim()).filter(Boolean);
-      return lines.length >= 2 ? lines : ["Приз 1", "Приз 2"];
-    }
-
-    function drawWheel() {
-      const items = getWheelItems();
-      const n = items.length;
-      const cx = wCanvas.width / 2;
-      const cy = wCanvas.height / 2;
-      const r = cx - 4;
-      const step = (Math.PI * 2) / n;
-      wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
-      for (let i = 0; i < n; i++) {
-        const a0 = wAngle + i * step;
-        const a1 = a0 + step;
-        wCtx.beginPath();
-        wCtx.moveTo(cx, cy);
-        wCtx.arc(cx, cy, r, a0, a1);
-        wCtx.closePath();
-        wCtx.fillStyle = wColors[i % wColors.length];
-        wCtx.fill();
-        wCtx.save();
-        wCtx.translate(cx, cy);
-        wCtx.rotate(a0 + step / 2);
-        wCtx.textAlign = "right";
-        wCtx.fillStyle = "#fff";
-        wCtx.font = "bold 12px system-ui, sans-serif";
-        wCtx.fillText(items[i].slice(0, 14), r - 10, 4);
-        wCtx.restore();
-      }
-    }
-
-    document.getElementById("spinWheelBtn").addEventListener("click", () => {
-      if (wSpinning) return;
-      const items = getWheelItems();
-      wSpinning = true;
-      const start = wAngle;
-      const target = start + (5 + Math.random() * 4) * Math.PI * 2;
-      const dur = 2600;
-      const t0 = performance.now();
-      const step = (Math.PI * 2) / items.length;
-
-      function tick(now) {
-        const p = Math.min(1, (now - t0) / dur);
-        wAngle = start + (target - start) * (1 - Math.pow(1 - p, 3));
-        drawWheel();
-        if (p < 1) requestAnimationFrame(tick);
-        else {
-          wSpinning = false;
-          const ptr = ((Math.PI * 1.5 - wAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-          const idx = Math.floor(ptr / step) % items.length;
-          document.getElementById("wheelResult").textContent = "Выпало: " + items[idx];
-        }
-      }
-      requestAnimationFrame(tick);
-    });
-
-    // Видео
     document.getElementById("videoForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const title = document.getElementById("videoTitle").value.trim();
@@ -1333,7 +1341,6 @@
       }).join("") : `<div class="muted">Видео пока нет.</div>`;
     }
 
-    // Помощь / Рейды / Уровни / Кулинг гейм (пункты 1, 2, 4)
     document.getElementById("helpModeSelect").addEventListener("change", (e) => {
       const m = e.target.value;
       document.getElementById("helpRaidRow").classList.toggle("hidden", m !== "RAID");
@@ -1475,7 +1482,6 @@
       }).join("") : `<div class="muted">Подходящих запросов пока нет.</div>`;
     }
 
-    // Коды
     function renderCodes() {
       document.getElementById("countCodes").textContent = String(DEFAULT_CODES.length);
       document.getElementById("codesGrid").innerHTML = DEFAULT_CODES.map(c => `
@@ -1487,7 +1493,6 @@
       `).join("");
     }
 
-    // Поддержка и заявки
     document.getElementById("supportForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const text = document.getElementById("supportText").value.trim();
@@ -1548,6 +1553,7 @@
     renderTickets();
     syncAll();
     setInterval(syncAll, 5000);
+    setInterval(updatePerksUI, 1000);
   </script>
 </body>
 </html>
