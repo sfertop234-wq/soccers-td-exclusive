@@ -3,32 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOCCERS TOWER DEFENS EXCLUSIVE v1.1.2</title>
+  <title>Группа стд(для фанатов) • v1.1.3</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --card-hover: #192232;
-      --border: #233044;
-      --text: #eef2f7;
-      --muted: #8b9bb4;
-      --accent: #3b82f6;
+      --bg: #171421;
+      --sidebar: #201c2d;
+      --rail: #120f1a;
+      --card: #241f34;
+      --card-hover: #2c2640;
+      --border: #362e4d;
+      --text: #f3f1f8;
+      --muted: #a69ec0;
+      --accent: #5865f2;
       --gold: #f59e0b;
       --danger: #dc2626;
-      --danger-bg: rgba(220, 38, 38, 0.16);
-      --up: #16a34a;
-      --up-bg: rgba(22, 163, 74, 0.16);
-      --down: #dc2626;
-      --down-bg: rgba(220, 38, 38, 0.16);
+      --danger-bg: rgba(220, 38, 38, 0.18);
+      --up: #22c55e;
+      --up-bg: rgba(34, 197, 94, 0.16);
+      --down: #ef4444;
+      --down-bg: rgba(239, 68, 68, 0.16);
       --flat: #94a3b8;
       --flat-bg: rgba(148, 163, 184, 0.14);
     }
 
     body[data-theme="old"] {
       --bg: #09090b;
-      --card: #141417;
-      --card-hover: #1c1c21;
-      --border: #2a2a32;
+      --sidebar: #111115;
+      --rail: #070709;
+      --card: #16161b;
+      --card-hover: #1e1e25;
+      --border: #2a2a34;
       --text: #f4f4f5;
       --muted: #a1a1aa;
       --accent: #eab308;
@@ -36,7 +40,9 @@
     }
 
     body[data-theme="classic"] {
-      --bg: #f1f5f9;
+      --bg: #eef2f6;
+      --sidebar: #e2e8f0;
+      --rail: #cbd5e1;
       --card: #ffffff;
       --card-hover: #f8fafc;
       --border: #cbd5e1;
@@ -51,64 +57,155 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 16px 12px 56px; transition: background 0.2s, color 0.2s; }
-    .container { max-width: 1160px; margin: 0 auto; }
-
-    header {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px; margin-bottom: 12px; display: flex; flex-wrap: wrap;
-      justify-content: space-between; align-items: center; gap: 14px;
+    body {
+      background: linear-gradient(155deg, #1b1530 0%, #2b1936 48%, #2d1b24 100%);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
     }
-    .profile-chip {
-      display: flex; align-items: center; gap: 10px;
-      background: rgba(127, 127, 127, 0.08); border: 1px solid var(--border);
-      padding: 6px 12px 6px 6px; border-radius: 999px; cursor: pointer;
+    body[data-theme="old"] { background: var(--bg); }
+    body[data-theme="classic"] { background: var(--bg); }
+
+    .dc-shell {
+      display: grid;
+      grid-template-columns: 64px 270px 1fr;
+      min-height: 100vh;
+    }
+
+    /* ЛЕВАЯ ПОЛОСА СЕРВЕРОВ (КАК НА 1 ФОТО) */
+    .server-rail {
+      background: rgba(14, 11, 24, 0.72);
+      backdrop-filter: blur(10px);
+      border-right: 1px solid rgba(255,255,255,0.07);
+      padding: 12px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .rail-icon {
+      width: 44px; height: 44px; border-radius: 16px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.9rem; position: relative; cursor: pointer;
+    }
+    .rail-icon.active { border-radius: 14px; background: var(--accent); color: #fff; }
+    .rail-badge {
+      position: absolute; bottom: -2px; right: -2px;
+      background: #ed4245; color: #fff; font-size: 0.65rem; font-weight: 800;
+      min-width: 17px; height: 17px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center; padding: 0 4px;
+      border: 2px solid #141020;
+    }
+
+    /* БОКОВАЯ ПАНЕЛЬ КАНАЛОВ (КАК НА 1 ФОТО) */
+    .channel-sidebar {
+      background: rgba(26, 21, 41, 0.76);
+      backdrop-filter: blur(12px);
+      border-right: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-height: 100vh;
+      position: sticky;
+      top: 0;
+    }
+    .sidebar-scroll {
+      overflow-y: auto;
+      padding: 12px 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .guild-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 4px 6px;
+    }
+    .guild-title { font-weight: 800; font-size: 0.98rem; line-height: 1.25; }
+    .search-pill {
+      background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 999px; padding: 7px 12px; font-size: 0.82rem; color: var(--muted);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .boost-banner {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 8px 10px; font-size: 0.78rem;
+      display: flex; justify-content: space-between; align-items: center; color: var(--muted);
+    }
+    .cat-label {
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em;
+      color: var(--muted); padding: 6px 6px 2px; text-transform: uppercase;
+    }
+    .chan-btn {
+      width: 100%; text-align: left; background: transparent; border: none;
+      border-radius: 10px; padding: 8px 10px; color: var(--muted);
+      font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .chan-btn:hover { background: rgba(255,255,255,0.07); color: var(--text); }
+    .chan-btn.active { background: rgba(255,255,255,0.15); color: #ffffff; }
+    body[data-theme="classic"] .chan-btn.active { background: var(--accent); color: #ffffff; }
+
+    .chan-count {
+      font-size: 0.72rem; background: rgba(255,255,255,0.12);
+      padding: 1px 6px; border-radius: 999px; color: var(--text);
+    }
+
+    /* НИЖНЯЯ КАРТОЧКА ПРОФИЛЯ В СТИЛЕ DISCORD */
+    .user-dock {
+      background: rgba(15, 12, 26, 0.85);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .user-dock-info {
+      display: flex; align-items: center; gap: 8px; min-width: 0; cursor: pointer;
     }
     .avatar-circle {
-      width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
-      background: rgba(59, 130, 246, 0.2); border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem;
-      overflow: hidden; flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
+      background: rgba(88, 101, 242, 0.25); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.88rem;
+      overflow: hidden; flex-shrink: 0; position: relative;
     }
     .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
 
-    .announce-bar {
-      background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.35);
-      border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
-      font-size: 0.88rem; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    /* ОСНОВНАЯ ОБЛАСТЬ КАНАЛА */
+    .main-area {
+      padding: 16px 18px 60px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
     }
-    body[data-theme="classic"] .announce-bar { color: #1e3a8a; }
-    body:not([data-theme="classic"]) .announce-bar { color: #dbeafe; }
-
-    .announce-tag {
-      background: var(--accent); color: #fff; font-size: 0.7rem; font-weight: 800;
-      padding: 2px 8px; border-radius: 6px; text-transform: uppercase;
+    .channel-topbar {
+      background: rgba(24, 19, 38, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
-    body[data-theme="old"] .announce-tag { color: #09090b; }
-
-    .brand-tag {
-      display: inline-block; background: rgba(245, 158, 11, 0.16); color: var(--gold);
-      border: 1px solid rgba(245, 158, 11, 0.35); font-size: 0.72rem; font-weight: 800;
-      letter-spacing: 0.08em; padding: 3px 9px; border-radius: 6px; margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-    h1 { font-size: 1.35rem; margin-bottom: 4px; }
-    .subtitle { color: var(--muted); font-size: 0.85rem; }
-
-    .header-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .db-status {
-      font-size: 0.78rem; padding: 6px 10px; border-radius: 999px;
-      background: rgba(127,127,127,0.06); border: 1px solid var(--border); color: var(--muted);
+    .mobile-menu-btn {
+      display: none; width: auto; padding: 7px 11px; font-weight: 700;
+      background: rgba(255,255,255,0.08); border: 1px solid var(--border);
     }
 
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .tab-btn {
-      background: var(--card); color: var(--muted); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 13px; font-weight: 700; cursor: pointer; font-size: 0.86rem;
-      width: auto;
+    @media (max-width: 820px) {
+      .dc-shell { grid-template-columns: 1fr; }
+      .server-rail { display: none; }
+      .channel-sidebar {
+        position: fixed; inset: 0 auto 0 0; width: 295px; max-width: 86vw;
+        max-height: 100vh; z-index: 500; transform: translateX(-105%);
+        transition: transform 0.2s ease;
+      }
+      .channel-sidebar.open { transform: translateX(0); }
+      .mobile-menu-btn { display: inline-flex; align-items: center; gap: 6px; }
     }
-    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    body[data-theme="old"] .tab-btn.active { color: #09090b; }
+
+    .sidebar-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 450;
+    }
 
     button, select, input, textarea {
       background: var(--card); color: var(--text); border: 1px solid var(--border);
@@ -120,52 +217,61 @@
       background: rgba(245, 158, 11, 0.18); color: var(--gold); border-color: rgba(245, 158, 11, 0.45);
       font-weight: 700; cursor: pointer; width: auto;
     }
-    button.secondary-btn { background: rgba(127,127,127,0.08); border-color: var(--border); font-weight: 600; cursor: pointer; width: auto; }
+    button.secondary-btn { background: rgba(255,255,255,0.07); border-color: var(--border); font-weight: 600; cursor: pointer; width: auto; }
     button.danger-btn {
       background: var(--danger-bg); color: #ef4444; border-color: rgba(220, 38, 38, 0.45);
       font-weight: 700; cursor: pointer; width: auto;
     }
     button.fav-btn {
-      background: rgba(127,127,127,0.06); border: 1px solid var(--border); color: var(--muted);
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--muted);
       width: auto; padding: 4px 8px; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
     }
-    button.fav-btn.active { color: var(--gold); border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.12); }
+    button.fav-btn.active { color: var(--gold); border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.14); }
     button:active { transform: scale(0.98); }
 
     .controls { display: grid; grid-template-columns: 1.2fr auto auto auto auto; gap: 10px; margin-bottom: 16px; }
-    @media (max-width: 900px) { .controls { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 960px) { .controls { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 560px) { .controls { grid-template-columns: 1fr; } }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px; }
 
     .item-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      background: rgba(31, 25, 48, 0.84); border: 1px solid var(--border); border-radius: 14px;
       padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
+    body[data-theme="classic"] .item-card { background: var(--card); }
     .item-card:hover { background: var(--card-hover); }
     .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .item-class { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
     .item-name { font-size: 1.02rem; font-weight: 700; }
+    .subtitle { color: var(--muted); font-size: 0.85rem; }
 
     .badge { padding: 4px 8px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
     .badge.up { color: var(--up); background: var(--up-bg); }
     .badge.down { color: var(--down); background: var(--down-bg); }
     .badge.flat { color: var(--flat); background: var(--flat-bg); }
     .badge.creator { color: var(--gold); background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.35); }
-    .badge.active-code { color: #16a34a; background: rgba(22, 163, 74, 0.16); border: 1px solid rgba(22, 163, 74, 0.35); }
-    .badge.expired-code { color: #dc2626; background: rgba(220, 38, 38, 0.16); border: 1px solid rgba(220, 38, 38, 0.35); }
+    .badge.active-code { color: #22c55e; background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .badge.expired-code { color: #ef4444; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.35); }
 
     .item-bottom {
       display: flex; justify-content: space-between; align-items: baseline;
       border-top: 1px solid var(--border); padding-top: 10px;
     }
-    .value-price { font-size: 1.25rem; font-weight: 800; color: var(--accent); }
+    .value-price { font-size: 1.25rem; font-weight: 800; color: #7c8cff; }
+    body[data-theme="old"] .value-price { color: var(--gold); }
+    body[data-theme="classic"] .value-price { color: var(--accent); }
     .prev-price { font-size: 0.78rem; color: var(--muted); }
 
-    .gw-form, .admin-box, .trade-panel, .chat-panel, .wheel-panel {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    .gw-form, .admin-box, .trade-panel, .chat-panel {
+      background: rgba(31, 25, 48, 0.86); border: 1px solid var(--border); border-radius: 14px;
       padding: 16px; margin-bottom: 16px; display: grid; gap: 10px;
     }
+    body[data-theme="classic"] .gw-form,
+    body[data-theme="classic"] .admin-box,
+    body[data-theme="classic"] .trade-panel,
+    body[data-theme="classic"] .chat-panel { background: var(--card); }
+
     .gw-row, .trade-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
     .trade-cols { grid-template-columns: 1fr 1fr; }
     @media (max-width: 680px) { .gw-row, .trade-cols { grid-template-columns: 1fr; } }
@@ -173,7 +279,7 @@
     .trade-list { display: grid; gap: 6px; margin-top: 6px; }
     .trade-chip {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      background: rgba(127,127,127,0.05); border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
       border-radius: 10px; padding: 8px 10px; font-size: 0.85rem;
     }
 
@@ -181,64 +287,68 @@
     .gw-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .creator-note { font-size: 0.8rem; color: var(--gold); }
     .winners-box {
-      background: rgba(22, 163, 74, 0.12); border: 1px solid rgba(22, 163, 74, 0.35);
-      color: #16a34a; padding: 10px; border-radius: 10px; font-size: 0.85rem;
+      background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac; padding: 10px; border-radius: 10px; font-size: 0.85rem;
     }
-    body:not([data-theme="classic"]) .winners-box { color: #86efac; }
+    body[data-theme="classic"] .winners-box { color: #15803d; }
     .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 10px; }
     .stat-num { font-size: 1.35rem; font-weight: 800; color: var(--gold); margin-top: 4px; }
     .code-str { font-family: monospace; font-size: 1.05rem; font-weight: 700; color: var(--gold); }
-    .ok-msg { color: #16a34a; font-size: 0.85rem; font-weight: 600; }
-    body:not([data-theme="classic"]) .ok-msg { color: #4ade80; }
+    .ok-msg { color: #4ade80; font-size: 0.85rem; font-weight: 600; }
+    body[data-theme="classic"] .ok-msg { color: #16a34a; }
     .hidden { display: none !important; }
 
-    /* КОЛЕСО ФОРТУНЫ */
+    /* КОЛЕСО ПРИ ВЫБОРЕ ПОБЕДИТЕЛЕЙ РОЗДАЧИ */
     .wheel-stage {
-      display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 12px 0;
-      position: relative;
+      display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 6px 0;
     }
     .wheel-pointer {
       width: 0; height: 0;
-      border-left: 14px solid transparent;
-      border-right: 14px solid transparent;
-      border-top: 26px solid var(--gold);
+      border-left: 13px solid transparent;
+      border-right: 13px solid transparent;
+      border-top: 24px solid var(--gold);
       filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45));
       margin-bottom: -8px; z-index: 2;
     }
     .wheel-canvas {
-      width: 290px; height: 290px; max-width: 82vw; max-height: 82vw;
-      border-radius: 50%; border: 5px solid var(--border);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      width: 280px; height: 280px; max-width: 78vw; max-height: 78vw;
+      border-radius: 50%; border: 4px solid var(--border);
     }
 
     /* ЧАТ В СТИЛЕ DISCORD */
     .chat-feed {
-      display: grid; gap: 6px; max-height: 470px; overflow-y: auto;
+      display: grid; gap: 6px; max-height: 490px; overflow-y: auto;
       padding: 12px; border-radius: 12px;
-      background: rgba(127, 127, 127, 0.05); border: 1px solid var(--border);
+      background: rgba(14, 11, 24, 0.45); border: 1px solid var(--border);
     }
+    body[data-theme="classic"] .chat-feed { background: rgba(15, 23, 42, 0.04); }
     .chat-msg {
-      border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px;
+      border-radius: 10px; padding: 10px 12px; display: grid; gap: 5px;
       cursor: pointer; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s;
     }
-    .chat-msg:hover { background: rgba(127, 127, 127, 0.08); }
+    .chat-msg:hover { background: rgba(255,255,255,0.05); }
     .chat-msg.selected {
-      background: rgba(59, 130, 246, 0.14);
+      background: rgba(88, 101, 242, 0.18);
       border-color: var(--accent);
     }
-    .chat-msg-top {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-    }
+    .chat-msg-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .chat-author-btn {
       display: flex; align-items: center; gap: 10px; background: transparent; border: none;
       padding: 0; width: auto; cursor: pointer; text-align: left;
     }
     .chat-time { font-size: 0.74rem; color: var(--muted); }
-    .chat-msg-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .chat-unit-card {
-      background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.35);
-      border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between;
-      align-items: center; gap: 8px; font-size: 0.85rem;
+    .chat-msg-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding-left: 44px; }
+    .discord-input-bar {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.07); border: 1px solid var(--border);
+      border-radius: 14px; padding: 6px 8px;
+    }
+    .discord-input-bar input {
+      background: transparent; border: none; padding: 8px 6px; flex: 1;
+    }
+    .discord-send-btn {
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      background: var(--accent); color: #fff; border: none; font-weight: 800; cursor: pointer;
     }
 
     /* ВИДЕО */
@@ -254,12 +364,10 @@
     .mode-pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .mode-pill {
       padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: rgba(127,127,127,0.06); color: var(--text); font-weight: 700;
+      background: rgba(255,255,255,0.05); color: var(--text); font-weight: 700;
       font-size: 0.84rem; cursor: pointer; width: auto;
     }
-    .mode-pill.active {
-      background: var(--accent); color: #fff; border-color: var(--accent);
-    }
+    .mode-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     body[data-theme="old"] .mode-pill.active { color: #09090b; }
 
     .modal-backdrop {
@@ -276,368 +384,416 @@
     .theme-option {
       border: 1px solid var(--border); border-radius: 10px; padding: 10px;
       text-align: center; cursor: pointer; font-weight: 700; font-size: 0.85rem;
-      background: rgba(127,127,127,0.05); width: 100%;
+      background: rgba(255,255,255,0.05); width: 100%;
     }
     .theme-option.active {
-      border-color: var(--accent); background: rgba(59, 130, 246, 0.16); color: var(--accent);
-    }
-    body[data-theme="old"] .theme-option.active {
-      border-color: var(--gold); background: rgba(234, 179, 8, 0.16); color: var(--gold);
+      border-color: var(--accent); background: rgba(88, 101, 242, 0.22); color: #fff;
     }
     .profile-preview {
       display: flex; align-items: center; gap: 12px;
-      background: rgba(127,127,127,0.05); border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
       border-radius: 12px; padding: 12px;
     }
   </style>
 </head>
 <body data-theme="new">
-  <div id="mainApp" class="container">
-    <header>
-      <div>
-        <div class="brand-tag">EXCLUSIVE • v1.1.2</div>
-        <h1>SOCCERS TOWER DEFENS exclusive</h1>
-        <p class="subtitle">Цены • Трейды • Роздачи • Колесо • Чат • Видео • Рейды</p>
+  <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+  <div id="mainApp" class="dc-shell">
+    <!-- ЛЕВАЯ КОЛОНКА ИКОНОК СЕРВЕРОВ -->
+    <aside class="server-rail" aria-label="Серверы">
+      <div class="rail-icon" title="Личные сообщения">💬<span class="rail-badge">5</span></div>
+      <div class="rail-icon" title="Создать сервер">＋<span class="rail-badge">3</span></div>
+      <div class="rail-icon active" title="Группа стд(для фанатов)">СТД<span class="rail-badge" id="railUnread">99</span></div>
+      <div class="rail-icon" title="Розыгрыши">🎉<span class="rail-badge" id="railGwCount">0</span></div>
+      <div class="rail-icon" title="Коды">💎<span class="rail-badge">3</span></div>
+    </aside>
+
+    <!-- БОКОВОЕ МЕНЮ КАНАЛОВ (КАК НА 1 ФОТО) -->
+    <aside id="channelSidebar" class="channel-sidebar">
+      <div class="sidebar-scroll">
+        <div class="guild-header">
+          <div class="guild-title">Группа стд(для фанатов)</div>
+          <button id="closeSidebarBtn" type="button" class="secondary-btn mobile-menu-btn" style="padding:4px 8px;">✕</button>
+        </div>
+
+        <div class="search-pill">
+          <span>🔍 Поиск</span>
+          <span style="font-size:0.74rem;">Онлайн: <strong id="onlineCountSidebar" style="color:#4ade80;">1</strong></span>
+        </div>
+
+        <div class="boost-banner">
+          <span>Нужно бустов</span>
+          <span>Бусты: 0/36 &gt;</span>
+        </div>
+
+        <div class="cat-label">📌 ИНФОРМАЦИЯ</div>
+        <button type="button" class="chan-btn" data-tab="info"># ❓ | информация</button>
+        <button type="button" class="chan-btn" data-tab="tickets"># ❔ | вопросы-для-меня <span class="chan-count" id="ticketsBadge">0</span></button>
+        <button type="button" class="chan-btn" data-tab="rules"># 📜 | правила</button>
+        <button type="button" class="chan-btn active" data-tab="prices"># 💎 | валюта-юнитов <span class="chan-count" id="unitsCount">0</span></button>
+        <button type="button" class="chan-btn" data-tab="updates"># ✨ | новости-по-стд</button>
+        <button type="button" class="chan-btn" data-tab="codes"># 💎 | коди <span class="chan-count" id="codesCount">3</span></button>
+        <button type="button" class="chan-btn" data-tab="creators"># 🎁 | конкурсы</button>
+        <button type="button" class="chan-btn" data-tab="giveaways"># 🎉 | раздачи <span class="chan-count" id="gwCount">0</span></button>
+        <button type="button" class="chan-btn" data-tab="support"># 🛒 | поддержка-заявки</button>
+
+        <div class="cat-label">『💬』ОБЩЕНИЕ:</div>
+        <button type="button" class="chan-btn" data-tab="chat"># •💬-чат <span class="chan-count" id="chatCountBadge">0</span></button>
+        <button type="button" class="chan-btn" data-tab="trades"># 🐉 | трейд</button>
+        <button type="button" class="chan-btn" data-tab="videos"># 🎬 | видосики <span class="chan-count" id="videosCountBadge">0</span></button>
+        <button type="button" class="chan-btn" data-tab="help"># ⚔️ | рейды-и-помощь <span class="chan-count" id="helpCountBadge">0</span></button>
       </div>
-      <div class="header-pills">
-        <div id="headerProfileBtn" class="profile-chip" title="Открыть настройки профиля">
-          <div id="headerAvatar" class="avatar-circle">Г</div>
+
+      <div class="user-dock">
+        <div id="headerProfileBtn" class="user-dock-info" title="Настройки профиля">
+          <div id="headerAvatar" class="avatar-circle">Р</div>
+          <div style="min-width:0;">
+            <div id="currentNickLabel" style="font-size:0.86rem; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Ryu Ishigori</div>
+            <div id="headerBioLabel" class="subtitle" style="font-size:0.72rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">v1.1.3 • В сети</div>
+          </div>
+        </div>
+        <button id="openSettingsBtn" type="button" class="secondary-btn" style="padding:7px 9px; font-size:0.85rem;" title="Настройки">⚙️</button>
+      </div>
+    </aside>
+
+    <!-- ПРАВАЯ ЧАСТЬ: АКТИВНЫЙ КАНАЛ -->
+    <main class="main-area">
+      <div class="channel-topbar">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button id="openSidebarBtn" type="button" class="mobile-menu-btn">☰ Каналы</button>
           <div>
-            <div id="currentNickLabel" style="font-size:0.84rem; font-weight:700;">Гость</div>
-            <div id="headerBioLabel" class="subtitle" style="font-size:0.72rem; max-width:160px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Без био</div>
+            <div id="activeChannelTitle" style="font-weight:800; font-size:1.05rem;"># 💎 | валюта-юнитов</div>
+            <div id="activeChannelSub" class="subtitle" style="font-size:0.78rem;">База: <strong id="dbStatusText">Подключение...</strong> • v1.1.3</div>
           </div>
         </div>
-        <button id="openSettingsBtn" type="button" class="secondary-btn" style="padding:8px 12px; font-size:0.84rem;">⚙️ Настройки</button>
-        <div class="db-status">Онлайн: <strong id="onlineCountHeader" style="color:#16a34a;">1</strong></div>
-        <div class="db-status">База: <strong id="dbStatusText" style="color:var(--text);">Подключение...</strong></div>
-      </div>
-    </header>
-
-    <div id="announceBar" class="announce-bar">
-      <span class="announce-tag">ОБНОВЛЕНИЕ v1.1.2</span>
-      <span id="announceText">Вышла версия v1.1.2: колесо фортуны, чат в стиле Discord (выдели своё сообщение для редактирования/удаления), вкладка Видео и помощь с рейдами / уровнями / кулинг гейм!</span>
-    </div>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="prices">Цены (<span id="unitsCount">0</span>)</button>
-      <button class="tab-btn" data-tab="trades">⚖️ Трейды</button>
-      <button class="tab-btn" data-tab="giveaways">Роздачи (<span id="gwCount">0</span>)</button>
-      <button class="tab-btn" data-tab="wheel">🎡 Колесо</button>
-      <button class="tab-btn" data-tab="chat">💬 Чат (<span id="chatCountBadge">0</span>)</button>
-      <button class="tab-btn" data-tab="videos">🎬 Видео (<span id="videosCountBadge">0</span>)</button>
-      <button class="tab-btn" data-tab="help">⚔️ Помощь / Рейды (<span id="helpCountBadge">0</span>)</button>
-      <button class="tab-btn" data-tab="codes">Коды (<span id="codesCount">3</span>)</button>
-      <button class="tab-btn" data-tab="creators"># Создатели</button>
-      <button class="tab-btn" data-tab="updates">📋 v1.1.2</button>
-      <button class="tab-btn" data-tab="support">🆘 Поддержка</button>
-      <button class="tab-btn" data-tab="tickets">📩 Заявки (<span id="ticketsBadge">0</span>)</button>
-    </div>
-
-    <!-- ВКЛАДКА ЦЕН -->
-    <section id="tab-prices">
-      <div class="controls">
-        <input id="searchInput" type="search" placeholder="Поиск юнита или трейта..." />
-        <select id="classFilter">
-          <option value="ALL">Все классы / трейты</option>
-          <option value="ASCENDED">ASCENDED</option>
-          <option value="SPECIAL GRADE">SPECIAL GRADE</option>
-          <option value="ANNIVERSARY">ANNIVERSARY</option>
-          <option value="MYTHIC">MYTHIC</option>
-          <option value="LEGENDARY">LEGENDARY</option>
-          <option value="EPIC">EPIC</option>
-          <option value="TRAITED">TRAITED</option>
-          <option value="FORTUNE">FORTUNE</option>
-          <option value="PAYDAY">PAYDAY</option>
-          <option value="THO / TA / HR / C2">THO / TA / HR / C2</option>
-        </select>
-        <select id="trendFilter">
-          <option value="ALL">Все изменения</option>
-          <option value="UP">Поднялась ▲</option>
-          <option value="DOWN">Упала ▼</option>
-          <option value="FLAT">Без изменений —</option>
-        </select>
-        <select id="sortFilter">
-          <option value="DEFAULT">Сортировка: список</option>
-          <option value="PRICE_DESC">Дорогие сверху ↓</option>
-          <option value="PRICE_ASC">Дешёвые сверху ↑</option>
-          <option value="NAME_ASC">По названию (А–Я)</option>
-        </select>
-        <button id="favFilterBtn" type="button" class="secondary-btn" style="width:100%;">☆ Избранные</button>
-      </div>
-      <div id="pricesGrid" class="grid"></div>
-    </section>
-
-    <!-- ВКЛАДКА ТРЕЙДОВ -->
-    <section id="tab-trades" class="hidden">
-      <div class="trade-panel">
-        <div style="font-weight:700;">Калькулятор обменов (Трейдов) — v1.1.2</div>
-        <div class="subtitle">Добавь юнитов или трейты с обеих сторон, чтобы сравнить стоимость обмена и разницу.</div>
-        <div class="stat-grid">
-          <div class="stat-card">
-            <div class="item-class">Отдаю</div>
-            <div class="stat-num" id="giveTotalDisplay" style="color:var(--accent);">0</div>
-          </div>
-          <div class="stat-card">
-            <div class="item-class">Получаю</div>
-            <div class="stat-num" id="getTotalDisplay" style="color:#16a34a;">0</div>
-          </div>
-          <div class="stat-card">
-            <div class="item-class">Разница (Получаю − Отдаю)</div>
-            <div class="stat-num" id="tradeDiffDisplay">0</div>
-          </div>
-          <div class="stat-card">
-            <div class="item-class">Оценка сделки</div>
-            <div class="stat-num" id="tradeVerdictDisplay" style="font-size:1.02rem;">Добавь юнитов</div>
-          </div>
-        </div>
-        <div class="trade-cols">
-          <div class="admin-box" style="margin-bottom:0;">
-            <div style="font-weight:700;">Я отдаю</div>
-            <div style="display:flex; gap:8px; align-items:center;">
-              <select id="giveUnitSelect"></select>
-              <button id="addGiveBtn" type="button" class="action-btn">+</button>
-            </div>
-            <div id="giveList" class="trade-list"></div>
-          </div>
-          <div class="admin-box" style="margin-bottom:0;">
-            <div style="font-weight:700;">Я получаю</div>
-            <div style="display:flex; gap:8px; align-items:center;">
-              <select id="getUnitSelect"></select>
-              <button id="addGetBtn" type="button" class="action-btn">+</button>
-            </div>
-            <div id="getList" class="trade-list"></div>
-          </div>
-        </div>
-        <div>
-          <button id="clearTradeBtn" type="button" class="secondary-btn">Очистить трейд</button>
-        </div>
+        <div class="subtitle" id="announceShortText" style="font-size:0.8rem;">Колесо победителей в раздачах • Чат без юнитов • Меню в стиле Discord</div>
       </div>
 
-      <div class="trade-cols">
-        <div class="admin-box">
-          <div style="font-weight:700; color:#16a34a;">✅ Мой список «Есть»</div>
-          <div style="display:flex; gap:8px; align-items:center;">
-            <select id="haveUnitSelect"></select>
-            <button id="addHaveBtn" type="button" class="action-btn">Добавить</button>
-          </div>
-          <div id="haveList" class="trade-list"></div>
-        </div>
-        <div class="admin-box">
-          <div style="font-weight:700; color:var(--gold);">🔎 Мой список «Ищу»</div>
-          <div style="display:flex; gap:8px; align-items:center;">
-            <select id="wantUnitSelect"></select>
-            <button id="addWantBtn" type="button" class="warn-btn">Добавить</button>
-          </div>
-          <div id="wantList" class="trade-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ВКЛАДКА РОЗДАЧ -->
-    <section id="tab-giveaways" class="hidden">
-      <div id="latestWinnerBanner" class="winners-box hidden" style="margin-bottom:14px;"></div>
-      <form id="gwForm" class="gw-form">
-        <div style="font-weight:700;">Создать общую роздачу (видят все участники)</div>
-        <input id="gwAuthor" type="text" placeholder="Твой ник в Discord (например: Рюи / sfertop234)" required />
-        <textarea id="gwText" rows="2" placeholder="Какого юнита или приз разыгрываешь?" required></textarea>
-        <div class="gw-row">
-          <input id="gwMinutes" type="number" min="1" max="1440" value="5" placeholder="Время (мин)" required />
-          <input id="gwWinners" type="number" min="1" max="50" value="1" placeholder="Победителей" required />
-          <button type="submit" class="action-btn" style="width:100%;">Запустить</button>
-        </div>
-      </form>
-      <div id="gwGrid" class="grid"></div>
-    </section>
-
-    <!-- ВКЛАДКА КОЛЕСА ФОРТУНЫ -->
-    <section id="tab-wheel" class="hidden">
-      <div class="wheel-panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div>
-            <div style="font-weight:700;">🎡 Колесо фортуны</div>
-            <div class="subtitle">Крути колесо на юнитов и награды, либо задай свои варианты через запятую.</div>
-          </div>
-          <button id="resetWheelBtn" type="button" class="secondary-btn">Стандартные юниты</button>
-        </div>
-
-        <input id="wheelItemsInput" type="text" placeholder="Варианты через запятую (например: harv, naoya, kogane, 2,000 Gems)" />
-
-        <div class="wheel-stage">
-          <div class="wheel-pointer"></div>
-          <canvas id="wheelCanvas" class="wheel-canvas" width="320" height="320"></canvas>
-          <button id="spinWheelBtn" type="button" class="action-btn" style="padding:11px 22px; font-size:1rem;">🎲 Крутить колесо</button>
-          <div id="wheelResultBox" class="winners-box hidden" style="width:100%; max-width:520px; text-align:center;"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ВКЛАДКА ЧАТА (В СТИЛЕ DISCORD) -->
-    <section id="tab-chat" class="hidden">
-      <div class="chat-panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div>
-            <div style="font-weight:700;">💬 Общий чат (как в Discord)</div>
-            <div class="subtitle">Ваш ник и аватар берутся из «⚙️ Настройки». Нажмите на своё сообщение, чтобы выделить и отредактировать или удалить.</div>
-          </div>
-          <button type="button" class="secondary-btn" onclick="openSettingsModal()">⚙️ Настройки профиля</button>
-        </div>
-
-        <div id="chatFeed" class="chat-feed"></div>
-
-        <form id="chatForm" style="display:grid; gap:10px; margin-top:4px;">
-          <div class="gw-row" style="grid-template-columns: 2fr 1fr;">
-            <select id="chatUnitSelect">
-              <option value="">— Прикрепить юнита к сообщению (необязательно) —</option>
-            </select>
-            <button type="submit" class="action-btn" style="width:100%;">Отправить в чат</button>
-          </div>
-          <textarea id="chatTextInput" rows="2" maxlength="400" placeholder="Написать сообщение..." required></textarea>
-        </form>
-      </div>
-    </section>
-
-    <!-- ВКЛАДКА ВИДЕО -->
-    <section id="tab-videos" class="hidden">
-      <form id="videoForm" class="gw-form">
-        <div style="font-weight:700;">🎬 Выложить видео</div>
-        <div class="subtitle">Вставьте ссылку на видео (MP4 / YouTube / Rutube / VK) или выберите видеофайл с устройства.</div>
-        <input id="videoTitleInput" type="text" maxlength="100" placeholder="Название видео..." required />
-        <input id="videoUrlInput" type="text" placeholder="Ссылка на видео (https://...) — или выбери файл ниже" />
-        <input id="videoFileInput" type="file" accept="video/*" style="padding:6px;" />
-        <textarea id="videoDescInput" rows="2" maxlength="250" placeholder="Описание видео (необязательно)..."></textarea>
-        <button type="submit" class="action-btn">Опубликовать видео</button>
-      </form>
-      <div id="videosGrid" class="grid"></div>
-    </section>
-
-    <!-- ВКЛАДКА ПОМОЩИ: РЕЙДЫ / УРОВНИ / КУЛИНГ ГЕЙМ -->
-    <section id="tab-help" class="hidden">
-      <form id="helpForm" class="gw-form">
-        <div style="font-weight:700;">⚔️ Помощь: «Помогите пройти»</div>
-        <div class="subtitle">Выбери режим — Рейд, Уровни (1–15 + обычный/хард мод) или Кулинг гейм (персонаж) — и отправь запрос.</div>
-
-        <div class="mode-pills" id="helpModePills">
-          <button type="button" class="mode-pill active" data-mode="RAID">Рейд</button>
-          <button type="button" class="mode-pill" data-mode="LEVELS">Уровни (1–15)</button>
-          <button type="button" class="mode-pill" data-mode="CULLING">Кулинг гейм</button>
-        </div>
-
-        <!-- ВАРИАНТ 1: РЕЙД -->
-        <div id="helpRaidBox" style="display:grid; gap:8px;">
-          <label class="subtitle">Выберите рейд:</label>
-          <select id="helpRaidSelect">
-            <option value="РЕЙД СУКУНИ">РЕЙД СУКУНИ</option>
-            <option value="РЕЙД МЕГУНИ">РЕЙД МЕГУНИ</option>
-            <option value="РЕЙД ГОДЖО">РЕЙД ГОДЖО</option>
-            <option value="РЕЙД КЕНЗЯКУ">РЕЙД КЕНЗЯКУ</option>
-            <option value="РЕЙД ТОДЖИ">РЕЙД ТОДЖИ</option>
-            <option value="РЕЙД ПИНЯТИ">РЕЙД ПИНЯТИ</option>
-            <option value="РЕЙД КАЗИНО">РЕЙД КАЗИНО</option>
+      <!-- КАНАЛ ЦЕН -->
+      <section id="tab-prices">
+        <div class="controls">
+          <input id="searchInput" type="search" placeholder="Поиск юнита или трейта..." />
+          <select id="classFilter">
+            <option value="ALL">Все классы / трейты</option>
+            <option value="ASCENDED">ASCENDED</option>
+            <option value="SPECIAL GRADE">SPECIAL GRADE</option>
+            <option value="ANNIVERSARY">ANNIVERSARY</option>
+            <option value="MYTHIC">MYTHIC</option>
+            <option value="LEGENDARY">LEGENDARY</option>
+            <option value="EPIC">EPIC</option>
+            <option value="TRAITED">TRAITED</option>
+            <option value="FORTUNE">FORTUNE</option>
+            <option value="PAYDAY">PAYDAY</option>
+            <option value="THO / TA / HR / C2">THO / TA / HR / C2</option>
           </select>
+          <select id="trendFilter">
+            <option value="ALL">Все изменения</option>
+            <option value="UP">Поднялась ▲</option>
+            <option value="DOWN">Упала ▼</option>
+            <option value="FLAT">Без изменений —</option>
+          </select>
+          <select id="sortFilter">
+            <option value="DEFAULT">Сортировка: список</option>
+            <option value="PRICE_DESC">Дорогие сверху ↓</option>
+            <option value="PRICE_ASC">Дешёвые сверху ↑</option>
+            <option value="NAME_ASC">По названию (А–Я)</option>
+          </select>
+          <button id="favFilterBtn" type="button" class="secondary-btn" style="width:100%;">☆ Избранные</button>
         </div>
+        <div id="pricesGrid" class="grid"></div>
+      </section>
 
-        <!-- ВАРИАНТ 2: УРОВНИ 1-15 + ХАРД МОД ИЛИ ОБЫЧНЫЙ -->
-        <div id="helpLevelsBox" class="hidden" style="display:grid; gap:8px;">
+      <!-- КАНАЛ ТРЕЙДОВ -->
+      <section id="tab-trades" class="hidden">
+        <div class="trade-panel">
+          <div style="font-weight:700;">Калькулятор обменов (Трейдов) — v1.1.3</div>
+          <div class="subtitle">Добавь юнитов или трейты с обеих сторон, чтобы сравнить стоимость обмена и разницу.</div>
+          <div class="stat-grid">
+            <div class="item-card" style="padding:12px;">
+              <div class="item-class">Отдаю</div>
+              <div class="stat-num" id="giveTotalDisplay" style="color:#7c8cff;">0</div>
+            </div>
+            <div class="item-card" style="padding:12px;">
+              <div class="item-class">Получаю</div>
+              <div class="stat-num" id="getTotalDisplay" style="color:#22c55e;">0</div>
+            </div>
+            <div class="item-card" style="padding:12px;">
+              <div class="item-class">Разница (Получаю − Отдаю)</div>
+              <div class="stat-num" id="tradeDiffDisplay">0</div>
+            </div>
+            <div class="item-card" style="padding:12px;">
+              <div class="item-class">Оценка сделки</div>
+              <div class="stat-num" id="tradeVerdictDisplay" style="font-size:1.02rem;">Добавь юнитов</div>
+            </div>
+          </div>
           <div class="trade-cols">
-            <div>
-              <label class="subtitle" style="display:block; margin-bottom:4px;">Уровень (1–15):</label>
-              <select id="helpLevelNum">
-                <option value="1">Уровень 1</option>
-                <option value="2">Уровень 2</option>
-                <option value="3">Уровень 3</option>
-                <option value="4">Уровень 4</option>
-                <option value="5">Уровень 5</option>
-                <option value="6">Уровень 6</option>
-                <option value="7">Уровень 7</option>
-                <option value="8">Уровень 8</option>
-                <option value="9">Уровень 9</option>
-                <option value="10">Уровень 10</option>
-                <option value="11">Уровень 11</option>
-                <option value="12">Уровень 12</option>
-                <option value="13">Уровень 13</option>
-                <option value="14">Уровень 14</option>
-                <option value="15">Уровень 15</option>
-              </select>
+            <div class="admin-box" style="margin-bottom:0;">
+              <div style="font-weight:700;">Я отдаю</div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <select id="giveUnitSelect"></select>
+                <button id="addGiveBtn" type="button" class="action-btn">+</button>
+              </div>
+              <div id="giveList" class="trade-list"></div>
             </div>
-            <div>
-              <label class="subtitle" style="display:block; margin-bottom:4px;">Сложность:</label>
-              <select id="helpDiffSelect">
-                <option value="Обычный">Обычный</option>
-                <option value="Хард мод">Хард мод</option>
-              </select>
+            <div class="admin-box" style="margin-bottom:0;">
+              <div style="font-weight:700;">Я получаю</div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <select id="getUnitSelect"></select>
+                <button id="addGetBtn" type="button" class="action-btn">+</button>
+              </div>
+              <div id="getList" class="trade-list"></div>
             </div>
           </div>
-        </div>
-
-        <!-- ВАРИАНТ 3: КУЛИНГ ГЕЙМ (ХИГУРУМА / НАОЯ / КАШИМО) -->
-        <div id="helpCullingBox" class="hidden" style="display:grid; gap:8px;">
-          <label class="subtitle">Кулинг гейм — какого персонажа нужно получить:</label>
-          <select id="helpCharSelect">
-            <option value="Хигурума">Хигурума</option>
-            <option value="Наоя">Наоя</option>
-            <option value="Кашимо">Кашимо</option>
-          </select>
-        </div>
-
-        <input id="helpNoteInput" type="text" maxlength="160" placeholder="Ваш ник в Discord или комментарий (необязательно)..." />
-        <button type="submit" class="action-btn">Отправить запрос на помощь</button>
-      </form>
-      <div id="helpGrid" class="grid"></div>
-    </section>
-
-    <!-- ВКЛАДКА КОДОВ -->
-    <section id="tab-codes" class="hidden">
-      <div id="codesGrid" class="grid"></div>
-    </section>
-
-    <!-- ВКЛАДКА СОЗДАТЕЛЕЙ -->
-    <section id="tab-creators" class="hidden">
-      <div id="creatorsGrid" class="grid"></div>
-    </section>
-
-    <!-- ВКЛАДКА ОБНОВЛЕНИЙ -->
-    <section id="tab-updates" class="hidden">
-      <div class="grid">
-        <article class="item-card">
           <div>
-            <div class="item-class">АКТУАЛЬНАЯ ВЕРСИЯ</div>
-            <div class="item-name">Обновление v1.1.2</div>
-            <div class="subtitle" style="margin-top:8px;">
-              • Анимация колеса фортуны с призами/юнитами.<br/>
-              • Чат в стиле Discord: выделение своего сообщения для редактирования или удаления, ник и аватар из настроек.<br/>
-              • Вкладка «Видео»: публикация и удаление видео участников.<br/>
-              • Вкладка «Помощь / Рейды»: рейды (Сукуни, Мегуни, Годжо, Кензяку, Тоджи, Пиняти, Казино), уровни 1–15 (обычный / хард мод) и кулинг гейм (Хигурума, Наоя, Кашимо).
+            <button id="clearTradeBtn" type="button" class="secondary-btn">Очистить трейд</button>
+          </div>
+        </div>
+
+        <div class="trade-cols">
+          <div class="admin-box">
+            <div style="font-weight:700; color:#4ade80;">✅ Мой список «Есть»</div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <select id="haveUnitSelect"></select>
+              <button id="addHaveBtn" type="button" class="action-btn">Добавить</button>
+            </div>
+            <div id="haveList" class="trade-list"></div>
+          </div>
+          <div class="admin-box">
+            <div style="font-weight:700; color:var(--gold);">🔎 Мой список «Ищу»</div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <select id="wantUnitSelect"></select>
+              <button id="addWantBtn" type="button" class="warn-btn">Добавить</button>
+            </div>
+            <div id="wantList" class="trade-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- КАНАЛ РОЗДАЧ (С КОЛЕСОМ ПРИ ВЫБОРЕ ПОБЕДИТЕЛЕЙ) -->
+      <section id="tab-giveaways" class="hidden">
+        <div id="latestWinnerBanner" class="winners-box hidden" style="margin-bottom:14px;"></div>
+        <form id="gwForm" class="gw-form">
+          <div style="font-weight:700;">Создать общую роздачу (видят все участники)</div>
+          <input id="gwAuthor" type="text" placeholder="Твой ник в Discord" required />
+          <textarea id="gwText" rows="2" placeholder="Какого юнита или приз разыгрываешь?" required></textarea>
+          <div class="gw-row">
+            <input id="gwMinutes" type="number" min="1" max="1440" value="5" placeholder="Время (мин)" required />
+            <input id="gwWinners" type="number" min="1" max="50" value="1" placeholder="Победителей" required />
+            <button type="submit" class="action-btn" style="width:100%;">Запустить</button>
+          </div>
+        </form>
+        <div id="gwGrid" class="grid"></div>
+      </section>
+
+      <!-- КАНАЛ ЧАТА (БЕЗ ЮНИТОВ, ВЫДЕЛЕНИЕ СВОИХ СООБЩЕНИЙ) -->
+      <section id="tab-chat" class="hidden">
+        <div class="chat-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div style="font-weight:700;">💬 # •💬-чат</div>
+              <div class="subtitle">Ник и аватар — из настроек. Нажми на своё сообщение, чтобы выделить и отредактировать или удалить.</div>
+            </div>
+            <button type="button" class="secondary-btn" onclick="openSettingsModal()">⚙️ Настройки</button>
+          </div>
+
+          <div id="chatFeed" class="chat-feed"></div>
+
+          <form id="chatForm" class="discord-input-bar">
+            <input id="chatTextInput" type="text" maxlength="400" placeholder="Написать сообщение..." required />
+            <button type="submit" class="discord-send-btn" title="Отправить">➤</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- КАНАЛ ВИДЕО -->
+      <section id="tab-videos" class="hidden">
+        <form id="videoForm" class="gw-form">
+          <div style="font-weight:700;">🎬 # 🎬 | видосики</div>
+          <div class="subtitle">Вставьте ссылку на видео (MP4 / YouTube) или загрузите видеофайл с устройства.</div>
+          <input id="videoTitleInput" type="text" maxlength="100" placeholder="Название видео..." required />
+          <input id="videoUrlInput" type="text" placeholder="Ссылка на видео (https://...) — или выбери файл ниже" />
+          <input id="videoFileInput" type="file" accept="video/*" style="padding:6px;" />
+          <textarea id="videoDescInput" rows="2" maxlength="250" placeholder="Описание видео (необязательно)..."></textarea>
+          <button type="submit" class="action-btn">Опубликовать видео</button>
+        </form>
+        <div id="videosGrid" class="grid"></div>
+      </section>
+
+      <!-- КАНАЛ ПОМОЩИ: РЕЙДЫ / УРОВНИ / КУЛИНГ ГЕЙМ -->
+      <section id="tab-help" class="hidden">
+        <form id="helpForm" class="gw-form">
+          <div style="font-weight:700;">⚔️ Помощь: «Помогите пройти»</div>
+          <div class="subtitle">Выбери режим — Рейд, Уровни (1–15 + обычный/хард мод) или Кулинг гейм — и отправь запрос.</div>
+
+          <div class="mode-pills" id="helpModePills">
+            <button type="button" class="mode-pill active" data-mode="RAID">Рейд</button>
+            <button type="button" class="mode-pill" data-mode="LEVELS">Уровни (1–15)</button>
+            <button type="button" class="mode-pill" data-mode="CULLING">Кулинг гейм</button>
+          </div>
+
+          <div id="helpRaidBox" style="display:grid; gap:8px;">
+            <label class="subtitle">Выберите рейд:</label>
+            <select id="helpRaidSelect">
+              <option value="РЕЙД СУКУНИ">РЕЙД СУКУНИ</option>
+              <option value="РЕЙД МЕГУНИ">РЕЙД МЕГУНИ</option>
+              <option value="РЕЙД ГОДЖО">РЕЙД ГОДЖО</option>
+              <option value="РЕЙД КЕНЗЯКУ">РЕЙД КЕНЗЯКУ</option>
+              <option value="РЕЙД ТОДЖИ">РЕЙД ТОДЖИ</option>
+              <option value="РЕЙД ПИНЯТИ">РЕЙД ПИНЯТИ</option>
+              <option value="РЕЙД КАЗИНО">РЕЙД КАЗИНО</option>
+            </select>
+          </div>
+
+          <div id="helpLevelsBox" class="hidden" style="display:grid; gap:8px;">
+            <div class="trade-cols">
+              <div>
+                <label class="subtitle" style="display:block; margin-bottom:4px;">Уровень (1–15):</label>
+                <select id="helpLevelNum">
+                  <option value="1">Уровень 1</option>
+                  <option value="2">Уровень 2</option>
+                  <option value="3">Уровень 3</option>
+                  <option value="4">Уровень 4</option>
+                  <option value="5">Уровень 5</option>
+                  <option value="6">Уровень 6</option>
+                  <option value="7">Уровень 7</option>
+                  <option value="8">Уровень 8</option>
+                  <option value="9">Уровень 9</option>
+                  <option value="10">Уровень 10</option>
+                  <option value="11">Уровень 11</option>
+                  <option value="12">Уровень 12</option>
+                  <option value="13">Уровень 13</option>
+                  <option value="14">Уровень 14</option>
+                  <option value="15">Уровень 15</option>
+                </select>
+              </div>
+              <div>
+                <label class="subtitle" style="display:block; margin-bottom:4px;">Сложность:</label>
+                <select id="helpDiffSelect">
+                  <option value="Обычный">Обычный</option>
+                  <option value="Хард мод">Хард мод</option>
+                </select>
+              </div>
             </div>
           </div>
-        </article>
-      </div>
-    </section>
 
-    <!-- ВКЛАДКА ПОДДЕРЖКИ -->
-    <section id="tab-support" class="hidden">
-      <form id="supportForm" class="gw-form">
-        <div style="font-weight:700;">Написать в поддержку</div>
-        <div class="subtitle">Нашли баг, неверную цену юнита или есть предложение? Напишите сюда.</div>
-        <input id="supNick" type="text" placeholder="Ваш ник в Discord..." required />
-        <select id="supType">
-          <option value="Баг / Ошибка">Баг / Ошибка на сайте</option>
-          <option value="Неверная цена">Неверная цена юнита</option>
-          <option value="Вопрос / Предложение">Вопрос или предложение</option>
-        </select>
-        <textarea id="supMessage" rows="3" placeholder="Опишите проблему подробно..." required></textarea>
-        <button type="submit" class="action-btn">Отправить сообщение</button>
-        <div id="supSentNote" class="ok-msg hidden">Сообщение отправлено! Можете посмотреть его во вкладке «Заявки».</div>
-      </form>
-    </section>
+          <div id="helpCullingBox" class="hidden" style="display:grid; gap:8px;">
+            <label class="subtitle">Кулинг гейм — какого персонажа нужно получить:</label>
+            <select id="helpCharSelect">
+              <option value="Хигурума">Хигурума</option>
+              <option value="Наоя">Наоя</option>
+              <option value="Кашимо">Кашимо</option>
+            </select>
+          </div>
 
-    <!-- ВКЛАДКА ПРОСМОТРА ЗАЯВОК ПОДДЕРЖКИ -->
-    <section id="tab-tickets" class="hidden">
-      <div class="admin-box">
-        <div style="font-weight:700;">📩 Обращения из поддержки</div>
-        <div class="subtitle">Здесь отображаются сообщения, отправленные через вкладку «Поддержка».</div>
+          <input id="helpNoteInput" type="text" maxlength="160" placeholder="Ваш ник в Discord или комментарий (необязательно)..." />
+          <button type="submit" class="action-btn">Отправить запрос на помощь</button>
+        </form>
+        <div id="helpGrid" class="grid"></div>
+      </section>
+
+      <!-- КОДЫ -->
+      <section id="tab-codes" class="hidden">
+        <div id="codesGrid" class="grid"></div>
+      </section>
+
+      <!-- КОНКУРСЫ / СОЗДАТЕЛИ -->
+      <section id="tab-creators" class="hidden">
+        <div id="creatorsGrid" class="grid"></div>
+      </section>
+
+      <!-- НОВОСТИ -->
+      <section id="tab-updates" class="hidden">
+        <div class="grid">
+          <article class="item-card">
+            <div>
+              <div class="item-class">АКТУАЛЬНАЯ ВЕРСИЯ</div>
+              <div class="item-name">Обновление v1.1.3</div>
+              <div class="subtitle" style="margin-top:8px;">
+                • Колесо победителей прямо в раздачах при выборе победителя.<br/>
+                • Навигация по каналам как на 1-м скриншоте (Группа стд(для фанатов)).<br/>
+                • В чате убрано прикрепление юнитов, выделение своих сообщений для редактирования/удаления оставлено.
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ИНФОРМАЦИЯ -->
+      <section id="tab-info" class="hidden">
+        <div class="grid">
+          <article class="item-card">
+            <div>
+              <div class="item-class">ИНФОРМАЦИЯ</div>
+              <div class="item-name">Группа стд(для фанатов)</div>
+              <div class="subtitle" style="margin-top:8px;">
+                Актуальные ценности юнитов и трейтов, калькулятор трейдов, общие раздачи с колесом победителей, чат, видео и помощь в рейдах / уровнях / кулинг гейм.
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ПРАВИЛА -->
+      <section id="tab-rules" class="hidden">
+        <div class="grid">
+          <article class="item-card">
+            <div>
+              <div class="item-class">ПРАВИЛА</div>
+              <div class="item-name">Правила сообщества</div>
+              <div class="subtitle" style="margin-top:8px;">
+                1. Без спама и оскорблений в чате.<br/>
+                2. Не фейкуйте призы в раздачах.<br/>
+                3. Указывайте точный режим и уровень при запросе помощи.
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ПОДДЕРЖКА -->
+      <section id="tab-support" class="hidden">
+        <form id="supportForm" class="gw-form">
+          <div style="font-weight:700;">Написать в поддержку</div>
+          <div class="subtitle">Нашли баг, неверную цену юнита или есть предложение? Напишите сюда.</div>
+          <input id="supNick" type="text" placeholder="Ваш ник в Discord..." required />
+          <select id="supType">
+            <option value="Баг / Ошибка">Баг / Ошибка на сайте</option>
+            <option value="Неверная цена">Неверная цена юнита</option>
+            <option value="Вопрос / Предложение">Вопрос или предложение</option>
+          </select>
+          <textarea id="supMessage" rows="3" placeholder="Опишите проблему подробно..." required></textarea>
+          <button type="submit" class="action-btn">Отправить сообщение</button>
+          <div id="supSentNote" class="ok-msg hidden">Сообщение отправлено! Можете посмотреть его в «вопросы-для-меня».</div>
+        </form>
+      </section>
+
+      <!-- ВОПРОСЫ / ЗАЯВКИ -->
+      <section id="tab-tickets" class="hidden">
+        <div class="admin-box">
+          <div style="font-weight:700;">📩 Обращения из поддержки</div>
+          <div class="subtitle">Здесь отображаются сообщения, отправленные через раздел поддержки.</div>
+        </div>
+        <div id="ticketsGrid" class="grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО КОЛЕСА ПОБЕДИТЕЛЕЙ РОЗДАЧИ -->
+  <div id="winnerWheelModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:440px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-size:1.1rem;">🎡 Колесо победителей</h2>
+        <button id="closeWinnerWheelBtn" type="button" class="secondary-btn" style="padding:6px 10px;">✕</button>
       </div>
-      <div id="ticketsGrid" class="grid"></div>
-    </section>
+      <div id="winnerWheelTitle" class="subtitle"></div>
+      <div class="wheel-stage">
+        <div class="wheel-pointer"></div>
+        <canvas id="winnerWheelCanvas" class="wheel-canvas" width="300" height="300"></canvas>
+        <button id="spinWinnerWheelBtn" type="button" class="action-btn">🎲 Крутить колесо</button>
+        <div id="winnerWheelResult" class="winners-box hidden" style="width:100%; text-align:center;"></div>
+      </div>
+    </div>
   </div>
 
   <!-- МОДАЛЬНОЕ ОКНО НАСТРОЕК -->
@@ -651,16 +807,16 @@
       <div>
         <div class="item-class" style="margin-bottom:6px;">ДИЗАЙН САЙТА</div>
         <div class="theme-grid">
-          <button type="button" class="theme-option active" data-theme-choice="new">✨ Новый</button>
-          <button type="button" class="theme-option" data-theme-choice="old">🕰️ Старый</button>
-          <button type="button" class="theme-option" data-theme-choice="classic">📄 Классический</button>
+          <button type="button" class="theme-option active" data-theme-choice="new">✨ Discord</button>
+          <button type="button" class="theme-option" data-theme-choice="old">🕰️ Тёмный</button>
+          <button type="button" class="theme-option" data-theme-choice="classic">📄 Светлый</button>
         </div>
       </div>
 
       <div class="profile-preview">
-        <div id="previewAvatar" class="avatar-circle" style="width:48px; height:48px;">Г</div>
+        <div id="previewAvatar" class="avatar-circle" style="width:48px; height:48px;">Р</div>
         <div>
-          <div id="previewName" style="font-weight:700;">Гость</div>
+          <div id="previewName" style="font-weight:700;">Ryu Ishigori</div>
           <div id="previewBio" class="subtitle" style="font-size:0.8rem;">Без био</div>
         </div>
       </div>
@@ -853,11 +1009,27 @@
 
     const CREATORS = [
       {
-        name: "Рюи",
-        role: "СОЗДАТЕЛЬ САЙТА",
-        desc: "Основатель проекта SOCCERS TOWER DEFENS exclusive v1.1.2, роздач, кодов и Discord-сообщества."
+        name: "Ryu Ishigori",
+        role: "СОЗДАТЕЛЬ СЕРВЕРА",
+        desc: "Создатель проекта Группа стд(для фанатов) v1.1.3, раздач с колесом победителей, кодов и сообщества."
       }
     ];
+
+    const CHANNEL_META = {
+      prices: { title: "# 💎 | валюта-юнитов", sub: "Актуальные ценности юнитов и трейтов" },
+      trades: { title: "# 🐉 | трейд", sub: "Калькулятор обменов и списки Есть / Ищу" },
+      giveaways: { title: "# 🎉 | раздачи", sub: "Роздачи с колесом выбора победителей" },
+      chat: { title: "# •💬-чат", sub: "Общий чат участников" },
+      videos: { title: "# 🎬 | видосики", sub: "Видео участников сообщества" },
+      help: { title: "# ⚔️ | рейды-и-помощь", sub: "Рейды, уровни 1–15 и кулинг гейм" },
+      codes: { title: "# 💎 | коди", sub: "Рабочие промокоды" },
+      creators: { title: "# 🎁 | конкурсы", sub: "Создатели и конкурсы" },
+      updates: { title: "# ✨ | новости-по-стд", sub: "Новости обновления v1.1.3" },
+      info: { title: "# ❓ | информация", sub: "О сервере и разделах" },
+      rules: { title: "# 📜 | правила", sub: "Правила общения и обменов" },
+      support: { title: "# 🛒 | поддержка-заявки", sub: "Отправить обращение или баг-репорт" },
+      tickets: { title: "# ❔ | вопросы-для-меня", sub: "Список отправленных обращений" }
+    };
 
     const USER_KEY = "std_exclusive_uid_v3";
     const NICK_KEY = "std_exclusive_nick_v3";
@@ -886,7 +1058,7 @@
     }
 
     function getUserNick() {
-      return (localStorage.getItem(NICK_KEY) || "").trim() || ("Гость#" + getUserId().slice(-4).toUpperCase());
+      return (localStorage.getItem(NICK_KEY) || "").trim() || "Ryu Ishigori";
     }
 
     function renderAvatarEl(el, name, avatarUrl) {
@@ -897,29 +1069,26 @@
         img.src = cleanUrl;
         img.alt = name || "Аватар";
         img.onerror = () => {
-          el.textContent = (name || "Г").slice(0, 1).toUpperCase();
+          el.textContent = (name || "R").slice(0, 1).toUpperCase();
         };
         el.innerHTML = "";
         el.appendChild(img);
       } else {
-        el.textContent = (name || "Г").slice(0, 1).toUpperCase();
+        el.textContent = (name || "R").slice(0, 1).toUpperCase();
       }
     }
 
     function syncProfileUI() {
-      const nick = (localStorage.getItem(NICK_KEY) || "").trim();
+      const nick = (localStorage.getItem(NICK_KEY) || "").trim() || "Ryu Ishigori";
       const bio = (localStorage.getItem(BIO_KEY) || "").trim();
       const avatar = (localStorage.getItem(AVATAR_KEY) || "").trim();
-      const displayName = nick || "Гость";
 
-      document.getElementById("currentNickLabel").textContent = displayName;
-      document.getElementById("headerBioLabel").textContent = bio || "Без био";
-      renderAvatarEl(document.getElementById("headerAvatar"), displayName, avatar);
+      document.getElementById("currentNickLabel").textContent = nick;
+      document.getElementById("headerBioLabel").textContent = bio || "v1.1.3 • В сети";
+      renderAvatarEl(document.getElementById("headerAvatar"), nick, avatar);
 
-      if (nick) {
-        document.getElementById("gwAuthor").value = nick;
-        document.getElementById("supNick").value = nick;
-      }
+      document.getElementById("gwAuthor").value = nick;
+      document.getElementById("supNick").value = nick;
     }
 
     function applyTheme(themeName) {
@@ -934,7 +1103,7 @@
     let draftTheme = localStorage.getItem(THEME_KEY) || "new";
 
     function updateModalPreview() {
-      const name = document.getElementById("accNameInput").value.trim() || "Гость";
+      const name = document.getElementById("accNameInput").value.trim() || "Ryu Ishigori";
       const bio = document.getElementById("accBioInput").value.trim() || "Без био";
       const avatar = document.getElementById("accAvatarInput").value.trim();
       document.getElementById("previewName").textContent = name;
@@ -963,7 +1132,6 @@
 
     let units = [...DEFAULT_UNITS];
     let codes = [...DEFAULT_CODES];
-    let announcement = "Вышла версия v1.1.2: колесо фортуны, чат в стиле Discord (выдели своё сообщение для редактирования/удаления), вкладка Видео и помощь с рейдами / уровнями / кулинг гейм!";
     let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
     let haveList = JSON.parse(localStorage.getItem(HAVE_KEY) || "[]");
     let wantList = JSON.parse(localStorage.getItem(WANT_KEY) || "[]");
@@ -980,7 +1148,39 @@
     let selectedChatMsgId = null;
     let editingChatMsgId = null;
     let currentHelpMode = "RAID";
+    let activeTab = "prices";
     const dbStatusEl = document.getElementById("dbStatusText");
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".chan-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      Object.keys(CHANNEL_META).forEach(t => {
+        const sec = document.getElementById("tab-" + t);
+        if (sec) sec.classList.toggle("hidden", t !== tab);
+      });
+      const meta = CHANNEL_META[tab] || CHANNEL_META.prices;
+      document.getElementById("activeChannelTitle").textContent = meta.title;
+      document.getElementById("activeChannelSub").innerHTML = `${escapeHtml(meta.sub)} • База: <strong id="dbStatusText">${escapeHtml(dbStatusEl?.textContent || "Готово")}</strong>`;
+      closeMobileSidebar();
+    }
+
+    function openMobileSidebar() {
+      document.getElementById("channelSidebar").classList.add("open");
+      document.getElementById("sidebarBackdrop").classList.remove("hidden");
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById("channelSidebar").classList.remove("open");
+      document.getElementById("sidebarBackdrop").classList.add("hidden");
+    }
+
+    document.getElementById("openSidebarBtn").addEventListener("click", openMobileSidebar);
+    document.getElementById("closeSidebarBtn").addEventListener("click", closeMobileSidebar);
+    document.getElementById("sidebarBackdrop").addEventListener("click", closeMobileSidebar);
+
+    document.querySelectorAll(".chan-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
 
     async function dbRequest(path, method = "GET", body = null) {
       const base = FIREBASE_DB_URL.replace(/\/+$/, "");
@@ -1009,21 +1209,11 @@
           if (prev && units[prev]) el.value = prev;
         }
       });
-
-      const chatUnitSelect = document.getElementById("chatUnitSelect");
-      if (chatUnitSelect) {
-        const prevChat = chatUnitSelect.value;
-        chatUnitSelect.innerHTML = `<option value="">— Прикрепить юнита к сообщению (необязательно) —</option>` + opts;
-        if (prevChat && units[prevChat]) chatUnitSelect.value = prevChat;
-      }
     }
 
     window.toggleFavorite = function(name) {
-      if (favorites.includes(name)) {
-        favorites = favorites.filter(x => x !== name);
-      } else {
-        favorites.push(name);
-      }
+      if (favorites.includes(name)) favorites = favorites.filter(x => x !== name);
+      else favorites.push(name);
       localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
       renderPrices();
     };
@@ -1128,7 +1318,7 @@
         diffEl.style.color = "var(--gold)";
       } else {
         diffEl.textContent = (diff > 0 ? "+" : "") + formatShortNum(diff);
-        diffEl.style.color = diff > 0 ? "#16a34a" : diff < 0 ? "#dc2626" : "var(--gold)";
+        diffEl.style.color = diff > 0 ? "#22c55e" : diff < 0 ? "#ef4444" : "var(--gold)";
       }
 
       const verdictEl = document.getElementById("tradeVerdictDisplay");
@@ -1137,10 +1327,10 @@
         verdictEl.style.color = "var(--muted)";
       } else if (getSum > giveSum * 1.05 || (giveSum === 0 && getSum > 0)) {
         verdictEl.textContent = "Выгодный трейд (W)";
-        verdictEl.style.color = "#16a34a";
+        verdictEl.style.color = "#22c55e";
       } else if (getSum < giveSum * 0.95 || (getSum === 0 && giveSum > 0)) {
         verdictEl.textContent = "В минус (L)";
-        verdictEl.style.color = "#dc2626";
+        verdictEl.style.color = "#ef4444";
       } else {
         verdictEl.textContent = "Равный обмен (F)";
         verdictEl.style.color = "var(--gold)";
@@ -1169,61 +1359,48 @@
       renderTrades();
     };
 
-    /* КОЛЕСО ФОРТУНЫ */
-    const wheelCanvas = document.getElementById("wheelCanvas");
-    const wheelCtx = wheelCanvas.getContext("2d");
-    const wheelColors = ["#3b82f6", "#f59e0b", "#16a34a", "#8b5cf6", "#ef4444", "#06b6d4", "#ec4899", "#84cc16"];
-    let wheelAngle = 0;
-    let wheelSpinning = false;
+    /* КОЛЕСО ПРИ ВЫБОРЕ ПОБЕДИТЕЛЕЙ РОЗДАЧИ */
+    const wwModal = document.getElementById("winnerWheelModal");
+    const wwCanvas = document.getElementById("winnerWheelCanvas");
+    const wwCtx = wwCanvas.getContext("2d");
+    const wheelColors = ["#5865f2", "#f59e0b", "#22c55e", "#ec4899", "#06b6d4", "#8b5cf6", "#ef4444", "#eab308"];
+    let activeWheelGwId = null;
+    let wwPool = [];
+    let wwAngle = 0;
+    let wwSpinning = false;
 
-    function getWheelItems() {
-      const raw = document.getElementById("wheelItemsInput").value.trim();
-      const parts = raw ? raw.split(",").map(s => s.trim()).filter(Boolean) : [];
-      if (parts.length >= 2) return parts;
-      return units.slice(0, 8).map(u => `${u.name} (${u.rawValue})`);
-    }
-
-    function drawWheel() {
-      const items = getWheelItems();
-      const n = items.length;
-      const cx = wheelCanvas.width / 2;
-      const cy = wheelCanvas.height / 2;
+    function drawWinnerWheel() {
+      const list = wwPool.length ? wwPool : ["Участник 1", "Участник 2"];
+      const n = list.length;
+      const cx = wwCanvas.width / 2;
+      const cy = wwCanvas.height / 2;
       const r = Math.min(cx, cy) - 6;
-
-      wheelCtx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
       const step = (Math.PI * 2) / n;
 
+      wwCtx.clearRect(0, 0, wwCanvas.width, wwCanvas.height);
       for (let i = 0; i < n; i++) {
-        const start = wheelAngle + i * step;
+        const start = wwAngle + i * step;
         const end = start + step;
-        wheelCtx.beginPath();
-        wheelCtx.moveTo(cx, cy);
-        wheelCtx.arc(cx, cy, r, start, end);
-        wheelCtx.closePath();
-        wheelCtx.fillStyle = wheelColors[i % wheelColors.length];
-        wheelCtx.fill();
-        wheelCtx.strokeStyle = "rgba(0,0,0,0.28)";
-        wheelCtx.lineWidth = 2;
-        wheelCtx.stroke();
+        wwCtx.beginPath();
+        wwCtx.moveTo(cx, cy);
+        wwCtx.arc(cx, cy, r, start, end);
+        wwCtx.closePath();
+        wwCtx.fillStyle = wheelColors[i % wheelColors.length];
+        wwCtx.fill();
+        wwCtx.strokeStyle = "rgba(0,0,0,0.35)";
+        wwCtx.lineWidth = 2;
+        wwCtx.stroke();
 
-        wheelCtx.save();
-        wheelCtx.translate(cx, cy);
-        wheelCtx.rotate(start + step / 2);
-        wheelCtx.textAlign = "right";
-        wheelCtx.fillStyle = "#ffffff";
-        wheelCtx.font = "bold 12px system-ui, sans-serif";
-        const label = items[i].length > 16 ? items[i].slice(0, 15) + "…" : items[i];
-        wheelCtx.fillText(label, r - 12, 4);
-        wheelCtx.restore();
+        wwCtx.save();
+        wwCtx.translate(cx, cy);
+        wwCtx.rotate(start + step / 2);
+        wwCtx.textAlign = "right";
+        wwCtx.fillStyle = "#ffffff";
+        wwCtx.font = "bold 12px system-ui, sans-serif";
+        const label = list[i].length > 15 ? list[i].slice(0, 14) + "…" : list[i];
+        wwCtx.fillText(label, r - 12, 4);
+        wwCtx.restore();
       }
-
-      wheelCtx.beginPath();
-      wheelCtx.arc(cx, cy, 18, 0, Math.PI * 2);
-      wheelCtx.fillStyle = "#0f172a";
-      wheelCtx.fill();
-      wheelCtx.strokeStyle = "#ffffff";
-      wheelCtx.lineWidth = 2;
-      wheelCtx.stroke();
     }
 
     function playTickSound() {
@@ -1232,76 +1409,93 @@
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "triangle";
-        osc.frequency.value = 680;
-        gain.gain.value = 0.04;
+        osc.frequency.value = 700;
+        gain.gain.value = 0.035;
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        osc.stop(ctx.currentTime + 0.03);
+        osc.stop(ctx.currentTime + 0.025);
       } catch {}
     }
 
-    document.getElementById("resetWheelBtn").addEventListener("click", () => {
-      document.getElementById("wheelItemsInput").value = "";
-      drawWheel();
+    window.openGiveawayWheel = function(gwId) {
+      const gw = giveaways[gwId];
+      if (!gw) return;
+      activeWheelGwId = gwId;
+      const parts = Object.values(gw.participants || {}).filter(Boolean);
+      wwPool = parts.length ? parts : [gw.author || "Участник"];
+      wwAngle = 0;
+      wwSpinning = false;
+      document.getElementById("winnerWheelTitle").textContent = `Роздача: «${gw.text}» • Участников: ${wwPool.length}`;
+      const resBox = document.getElementById("winnerWheelResult");
+      resBox.classList.add("hidden");
+      drawWinnerWheel();
+      wwModal.classList.remove("hidden");
+    };
+
+    document.getElementById("closeWinnerWheelBtn").addEventListener("click", () => {
+      wwModal.classList.add("hidden");
     });
 
-    document.getElementById("wheelItemsInput").addEventListener("input", drawWheel);
-
-    document.getElementById("spinWheelBtn").addEventListener("click", () => {
-      if (wheelSpinning) return;
-      const items = getWheelItems();
-      wheelSpinning = true;
-      document.getElementById("wheelResultBox").classList.add("hidden");
+    document.getElementById("spinWinnerWheelBtn").addEventListener("click", async () => {
+      if (wwSpinning || !activeWheelGwId || !giveaways[activeWheelGwId]) return;
+      const gw = giveaways[activeWheelGwId];
+      const parts = Object.values(gw.participants || {}).filter(Boolean);
+      const pool = parts.length ? parts : [gw.author || "Участник"];
+      wwPool = pool;
+      wwSpinning = true;
 
       const extraTurns = (5 + Math.random() * 4) * Math.PI * 2;
-      const startAngle = wheelAngle;
+      const startAngle = wwAngle;
       const targetAngle = startAngle + extraTurns;
-      const duration = 3600;
+      const duration = 3400;
       const startTime = performance.now();
-      let lastTickIndex = -1;
-      const step = (Math.PI * 2) / items.length;
+      const step = (Math.PI * 2) / pool.length;
+      let lastIdx = -1;
 
-      function frame(now) {
+      function animate(now) {
         const t = Math.min(1, (now - startTime) / duration);
         const eased = 1 - Math.pow(1 - t, 3);
-        wheelAngle = startAngle + (targetAngle - startAngle) * eased;
-        drawWheel();
+        wwAngle = startAngle + (targetAngle - startAngle) * eased;
+        drawWinnerWheel();
 
-        const currentIdx = Math.floor(((wheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / step);
-        if (currentIdx !== lastTickIndex) {
-          lastTickIndex = currentIdx;
+        const curIdx = Math.floor((((wwAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) / step);
+        if (curIdx !== lastIdx) {
+          lastIdx = curIdx;
           playTickSound();
         }
 
         if (t < 1) {
-          requestAnimationFrame(frame);
+          requestAnimationFrame(animate);
         } else {
-          wheelSpinning = false;
-          // Указатель сверху = -PI/2 (или 1.5*PI)
-          const pointerAngle = (Math.PI * 1.5 - wheelAngle) % (Math.PI * 2);
-          const normalized = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
-          const winIdx = Math.floor(normalized / step) % items.length;
-          const prize = items[winIdx];
-          const resBox = document.getElementById("wheelResultBox");
+          wwSpinning = false;
+          const pointerAngle = (Math.PI * 1.5 - wwAngle) % (Math.PI * 2);
+          const norm = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
+          const winIdx = Math.floor(norm / step) % pool.length;
+          const winnerName = pool[winIdx];
+
+          gw.finished = true;
+          gw.winners = [winnerName];
+          const resBox = document.getElementById("winnerWheelResult");
           resBox.classList.remove("hidden");
-          resBox.innerHTML = `🎡 Выпало: <strong>${escapeHtml(prize)}</strong>!`;
+          resBox.innerHTML = `🏆 Колесо выбрало победителя: <strong>${escapeHtml(winnerName)}</strong>!`;
+          renderGiveaways();
+          try {
+            await dbRequest(`giveaways/${activeWheelGwId}`, "PATCH", { finished: true, winners: [winnerName] });
+          } catch {}
         }
       }
-      requestAnimationFrame(frame);
+      requestAnimationFrame(animate);
     });
 
-    /* РОЗЫГРЫШИ */
     function pickWinnersWeighted(participantsObj, weightsObj, count) {
       const pool = Object.entries(participantsObj || {}).map(([uid, nick]) => ({
         uid,
         nick,
         weight: Math.max(1, Number((weightsObj || {})[uid]) || 1)
       }));
-
       const winners = [];
       const n = Math.min(count, pool.length);
-
       for (let i = 0; i < n; i++) {
         const totalWeight = pool.reduce((sum, item) => sum + item.weight, 0);
         let rnd = Math.random() * totalWeight;
@@ -1341,19 +1535,15 @@
     async function sendHeartbeat() {
       try {
         const uid = getUserId();
-        await dbRequest(`online/${uid}`, "PUT", {
-          nick: getUserNick(),
-          lastSeen: Date.now()
-        });
+        await dbRequest(`online/${uid}`, "PUT", { nick: getUserNick(), lastSeen: Date.now() });
       } catch {}
     }
 
     async function syncFromCloud() {
       try {
-        const [gwData, onlineData, savedAnnounce, ticketsData, chatData, profilesData, vidsData, helpData] = await Promise.all([
+        const [gwData, onlineData, ticketsData, chatData, profilesData, vidsData, helpData] = await Promise.all([
           dbRequest("giveaways"),
           dbRequest("online"),
-          dbRequest("settings/announcement"),
           dbRequest("support_tickets"),
           dbRequest("chat_messages"),
           dbRequest("profiles"),
@@ -1367,20 +1557,13 @@
         videosList = vidsData || {};
         helpRequests = helpData || {};
 
-        if (typeof savedAnnounce === "string" && savedAnnounce.trim()) {
-          announcement = savedAnnounce.trim();
-          document.getElementById("announceText").textContent = announcement;
-        }
-
         const now = Date.now();
         const activeOnline = {};
         for (const [uid, info] of Object.entries(onlineData || {})) {
-          if (info && info.lastSeen && now - info.lastSeen < 35000) {
-            activeOnline[uid] = info;
-          }
+          if (info && info.lastSeen && now - info.lastSeen < 35000) activeOnline[uid] = info;
         }
         onlineUsers = activeOnline;
-        document.getElementById("onlineCountHeader").textContent = String(Math.max(1, Object.keys(onlineUsers).length));
+        document.getElementById("onlineCountSidebar").textContent = String(Math.max(1, Object.keys(onlineUsers).length));
 
         for (const [id, gw] of Object.entries(giveaways)) {
           if (gw && !gw.finished && now >= gw.endsAt) {
@@ -1421,6 +1604,7 @@
         .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
 
       document.getElementById("gwCount").textContent = String(entries.length);
+      document.getElementById("railGwCount").textContent = String(entries.length);
       const grid = document.getElementById("gwGrid");
       const bannerEl = document.getElementById("latestWinnerBanner");
 
@@ -1428,7 +1612,7 @@
       if (finishedWithWinners) {
         const [, fgw] = finishedWithWinners;
         bannerEl.classList.remove("hidden");
-        bannerEl.innerHTML = `🎉 <strong>Внимание!</strong> В розыгрыше «${escapeHtml(fgw.text)}» приз получает: <strong>${escapeHtml(fgw.winners.join(", "))}</strong>!`;
+        bannerEl.innerHTML = `🎉 <strong>Победитель:</strong> в розыгрыше «${escapeHtml(fgw.text)}» победил(и): <strong>${escapeHtml(fgw.winners.join(", "))}</strong>!`;
       } else {
         bannerEl.classList.add("hidden");
       }
@@ -1445,17 +1629,19 @@
         const count = Object.keys(participants).length;
         const leftText = gw.finished ? "Завершена" : `Осталось: ${formatLeft(gw.endsAt - Date.now())}`;
 
+        const wheelBtn = `<button type="button" class="warn-btn" onclick="openGiveawayWheel('${id}')">🎡 Колесо победителей</button>`;
+
         let actionBlock = "";
         if (gw.finished) {
           const wList = Array.isArray(gw.winners) && gw.winners.length ? gw.winners.join(", ") : "никто не участвовал";
           const copyBtn = Array.isArray(gw.winners) && gw.winners.length
-            ? `<button type="button" class="secondary-btn" onclick="copyWinners('${id}', this)">Скопировать победителя</button>`
+            ? `<button type="button" class="secondary-btn" onclick="copyWinners('${id}', this)">Копировать</button>`
             : "";
-          actionBlock = `<div class="winners-box" style="width:100%;">🎁 <strong>Приз получает:</strong> ${escapeHtml(wList)}</div>${copyBtn}`;
+          actionBlock = `<div class="winners-box" style="width:100%;">🎁 <strong>Победитель:</strong> ${escapeHtml(wList)}</div>${wheelBtn}${copyBtn}`;
         } else if (isCreator) {
-          actionBlock = `<div class="creator-note">Вы создатель — участие недоступно</div>`;
+          actionBlock = `<div class="creator-note">Вы создатель</div>${wheelBtn}`;
         } else {
-          actionBlock = `<button type="button" class="${joined ? "secondary-btn" : "action-btn"}" onclick="toggleJoin('${id}')">${joined ? "Выйти из участия" : "Участвовать"}</button>`;
+          actionBlock = `<button type="button" class="${joined ? "secondary-btn" : "action-btn"}" onclick="toggleJoin('${id}')">${joined ? "Выйти" : "Участвовать"}</button>${wheelBtn}`;
         }
 
         const deleteBtn = isCreator
@@ -1481,7 +1667,7 @@
       }).join("");
     }
 
-    /* ЧАТ В СТИЛЕ DISCORD */
+    /* ЧАТ В СТИЛЕ DISCORD (БЕЗ ЮНИТОВ) */
     function formatChatTime(ts) {
       if (!ts) return "";
       const d = new Date(ts);
@@ -1565,7 +1751,7 @@
       if (!feed) return;
 
       if (!entries.length) {
-        feed.innerHTML = `<div class="subtitle">Сообщений пока нет. Напишите первым — ваш ник и аватар берутся из настроек.</div>`;
+        feed.innerHTML = `<div class="subtitle">Сообщений пока нет. Напишите первым!</div>`;
         return;
       }
 
@@ -1581,16 +1767,6 @@
         const avatarHtml = avatar
           ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(nick)}" onerror="this.remove();this.parentNode.textContent='${initial}';" />`
           : initial;
-
-        const unitBox = m.unit ? `
-          <div class="chat-unit-card">
-            <div>
-              <div class="item-class" style="margin-bottom:1px;">ЮНИТ • ${escapeHtml(m.unit.className || "")}</div>
-              <strong>${escapeHtml(m.unit.name)}</strong>
-            </div>
-            <div class="value-price" style="font-size:1rem;">${escapeHtml(m.unit.rawValue)}</div>
-          </div>
-        ` : "";
 
         const mineControls = isSelected ? `
           <div class="chat-msg-actions">
@@ -1608,7 +1784,7 @@
                 <span class="avatar-circle" style="width:34px; height:34px; font-size:0.84rem;">${avatarHtml}</span>
                 <span>
                   <strong style="font-size:0.92rem;">${escapeHtml(nick)}</strong>
-                  <span class="subtitle" style="display:block; font-size:0.71rem;">${isMine ? "Нажми на сообщение для действий" : "Нажми на профиль"}</span>
+                  ${isMine ? `<span class="subtitle" style="display:block; font-size:0.71rem;">Нажми для редактирования/удаления</span>` : ""}
                 </span>
               </button>
               <div style="display:flex; gap:6px; align-items:center;">
@@ -1617,7 +1793,6 @@
               </div>
             </div>
             <div style="white-space:pre-line; font-size:0.93rem; line-height:1.4; padding-left:44px;">${escapeHtml(m.text)}</div>
-            ${unitBox}
             ${mineControls}
           </div>
         `;
@@ -1627,17 +1802,11 @@
     document.getElementById("chatForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const textInput = document.getElementById("chatTextInput");
-      const unitSelect = document.getElementById("chatUnitSelect");
       const text = textInput.value.trim();
       if (!text) return;
 
       const nick = getUserNick();
       await publishCurrentProfile();
-
-      const uIdx = parseInt(unitSelect.value, 10);
-      const pickedUnit = (!Number.isNaN(uIdx) && units[uIdx])
-        ? { name: units[uIdx].name, className: units[uIdx].className, rawValue: units[uIdx].rawValue }
-        : null;
 
       const msgId = "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
       const payload = {
@@ -1646,13 +1815,11 @@
         avatar: (localStorage.getItem(AVATAR_KEY) || "").slice(0, 250000),
         bio: (localStorage.getItem(BIO_KEY) || "").trim(),
         text,
-        unit: pickedUnit,
         createdAt: Date.now()
       };
 
       chatMessages[msgId] = payload;
       textInput.value = "";
-      unitSelect.value = "";
       renderChat();
       const feed = document.getElementById("chatFeed");
       feed.scrollTop = feed.scrollHeight;
@@ -1717,9 +1884,6 @@
     document.getElementById("videoFileInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      if (file.size > 2500000) {
-        alert("Файл больше 2.5 МБ может не сохраниться в базе. Лучше вставить ссылку на видео.");
-      }
       const reader = new FileReader();
       reader.onload = () => {
         document.getElementById("videoUrlInput").value = String(reader.result || "");
@@ -1738,13 +1902,7 @@
       }
 
       const vidId = "v_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5);
-      const item = {
-        author: getUserNick(),
-        title,
-        src,
-        desc,
-        createdAt: Date.now()
-      };
+      const item = { author: getUserNick(), title, src, desc, createdAt: Date.now() };
       videosList[vidId] = item;
       document.getElementById("videoTitleInput").value = "";
       document.getElementById("videoUrlInput").value = "";
@@ -1786,7 +1944,7 @@
       if (!grid) return;
 
       if (!entries.length) {
-        grid.innerHTML = `<div class="item-card"><div class="subtitle">Запросов на помощь пока нет. Выберите рейд, уровень или кулинг гейм выше!</div></div>`;
+        grid.innerHTML = `<div class="item-card"><div class="subtitle">Запросов на помощь пока нет.</div></div>`;
         return;
       }
 
@@ -1825,13 +1983,7 @@
 
       const note = document.getElementById("helpNoteInput").value.trim();
       const reqId = "h_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5);
-      const item = {
-        author: getUserNick(),
-        category,
-        summary,
-        note,
-        createdAt: Date.now()
-      };
+      const item = { author: getUserNick(), category, summary, note, createdAt: Date.now() };
 
       helpRequests[reqId] = item;
       document.getElementById("helpNoteInput").value = "";
@@ -1842,7 +1994,6 @@
       } catch {}
     });
 
-    /* ПОДДЕРЖКА И ЗАЯВКИ */
     function renderTickets() {
       const ticketEntries = Object.entries(supportTickets || {})
         .filter(([, t]) => t && t.message)
@@ -1891,13 +2042,8 @@
       if (participants[myId]) {
         await dbRequest(`giveaways/${id}/participants/${myId}`, "DELETE");
       } else {
-        let nick = (localStorage.getItem(NICK_KEY) || "").trim();
-        if (!nick) {
-          nick = prompt("Введи свой ник в Discord для участия:") || getUserNick();
-          localStorage.setItem(NICK_KEY, nick.trim());
-          syncProfileUI();
-        }
-        await dbRequest(`giveaways/${id}/participants/${myId}`, "PUT", nick.trim());
+        const nick = getUserNick();
+        await dbRequest(`giveaways/${id}/participants/${myId}`, "PUT", nick);
       }
       await syncFromCloud();
     };
@@ -1984,6 +2130,7 @@
       if (e.key === "Escape") {
         if (!settingsModal.classList.contains("hidden")) closeSettingsModal();
         if (!userProfileModal.classList.contains("hidden")) userProfileModal.classList.add("hidden");
+        if (!wwModal.classList.contains("hidden")) wwModal.classList.add("hidden");
         if (!document.getElementById("editMsgModal").classList.contains("hidden")) closeEditMsgModal();
       }
     });
@@ -2025,12 +2172,8 @@
       try {
         localStorage.setItem(NICK_KEY, nextName);
         localStorage.setItem(BIO_KEY, nextBio);
-        if (nextAvatar.length < 400000) {
-          localStorage.setItem(AVATAR_KEY, nextAvatar);
-        } else {
-          localStorage.removeItem(AVATAR_KEY);
-          alert("Файл аватара слишком большой для локального сохранения, имя и био сохранены. Лучше вставить ссылку на картинку.");
-        }
+        if (nextAvatar.length < 400000) localStorage.setItem(AVATAR_KEY, nextAvatar);
+        else localStorage.removeItem(AVATAR_KEY);
       } catch {
         localStorage.removeItem(AVATAR_KEY);
       }
@@ -2052,36 +2195,22 @@
 
     document.getElementById("addGiveBtn").addEventListener("click", () => {
       const idx = parseInt(document.getElementById("giveUnitSelect").value, 10);
-      if (!Number.isNaN(idx) && units[idx]) {
-        giveItems.push({ ...units[idx] });
-        renderTrades();
-      }
+      if (!Number.isNaN(idx) && units[idx]) { giveItems.push({ ...units[idx] }); renderTrades(); }
     });
 
     document.getElementById("addGetBtn").addEventListener("click", () => {
       const idx = parseInt(document.getElementById("getUnitSelect").value, 10);
-      if (!Number.isNaN(idx) && units[idx]) {
-        getItems.push({ ...units[idx] });
-        renderTrades();
-      }
+      if (!Number.isNaN(idx) && units[idx]) { getItems.push({ ...units[idx] }); renderTrades(); }
     });
 
     document.getElementById("addHaveBtn").addEventListener("click", () => {
       const idx = parseInt(document.getElementById("haveUnitSelect").value, 10);
-      if (!Number.isNaN(idx) && units[idx]) {
-        haveList.push({ ...units[idx] });
-        localStorage.setItem(HAVE_KEY, JSON.stringify(haveList));
-        renderHaveWantLists();
-      }
+      if (!Number.isNaN(idx) && units[idx]) { haveList.push({ ...units[idx] }); localStorage.setItem(HAVE_KEY, JSON.stringify(haveList)); renderHaveWantLists(); }
     });
 
     document.getElementById("addWantBtn").addEventListener("click", () => {
       const idx = parseInt(document.getElementById("wantUnitSelect").value, 10);
-      if (!Number.isNaN(idx) && units[idx]) {
-        wantList.push({ ...units[idx] });
-        localStorage.setItem(WANT_KEY, JSON.stringify(wantList));
-        renderHaveWantLists();
-      }
+      if (!Number.isNaN(idx) && units[idx]) { wantList.push({ ...units[idx] }); localStorage.setItem(WANT_KEY, JSON.stringify(wantList)); renderHaveWantLists(); }
     });
 
     document.getElementById("clearTradeBtn").addEventListener("click", () => {
@@ -2132,18 +2261,6 @@
       setTimeout(() => { btn.textContent = prev; }, 1200);
     };
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const tab = btn.dataset.tab;
-        ["prices", "trades", "giveaways", "wheel", "chat", "videos", "help", "codes", "creators", "updates", "support", "tickets"].forEach(t => {
-          document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
-        });
-        if (tab === "wheel") drawWheel();
-      });
-    });
-
     ["searchInput", "classFilter", "trendFilter", "sortFilter"].forEach(id => {
       document.getElementById(id).addEventListener("input", renderPrices);
       document.getElementById(id).addEventListener("change", renderPrices);
@@ -2160,7 +2277,6 @@
     renderChat();
     renderVideos();
     renderHelp();
-    drawWheel();
     publishCurrentProfile();
     sendHeartbeat();
     syncFromCloud();
