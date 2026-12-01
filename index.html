@@ -3,850 +3,755 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Группа стд(для фанатов) • v1.1.5</title>
+  <title>v1.1.2 • Общий чат и списки</title>
   <style>
     :root {
-      --bg: #171421;
-      --sidebar: #201c2d;
-      --rail: #120f1a;
-      --card: #241f34;
-      --card-hover: #2c2640;
-      --border: #362e4d;
-      --text: #f3f1f8;
-      --muted: #a69ec0;
-      --accent: #5865f2;
-      --gold: #f59e0b;
-      --danger: #dc2626;
-      --danger-bg: rgba(220, 38, 38, 0.18);
-      --up: #22c55e;
-      --up-bg: rgba(34, 197, 94, 0.16);
-      --down: #ef4444;
-      --down-bg: rgba(239, 68, 68, 0.16);
-      --flat: #94a3b8;
-      --flat-bg: rgba(148, 163, 184, 0.14);
+      --bg: #0c0c0f;
+      --panel: #16161b;
+      --panel-2: #1c1c23;
+      --border: #282832;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --yellow: #eab308;
+      --yellow-hover: #facc15;
+      --blue-banner-bg: #111b2e;
+      --blue-banner-border: #1e335c;
+      --danger-bg: rgba(220, 38, 38, 0.16);
+      --danger-text: #f87171;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --ok-text: #4ade80;
     }
 
-    body[data-theme="old"] {
-      --bg: #09090b;
-      --sidebar: #111115;
-      --rail: #070709;
-      --card: #16161b;
-      --card-hover: #1e1e25;
-      --border: #2a2a34;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --accent: #eab308;
-      --gold: #facc15;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
 
-    body[data-theme="classic"] {
-      --bg: #eef2f6;
-      --sidebar: #e2e8f0;
-      --rail: #cbd5e1;
-      --card: #ffffff;
-      --card-hover: #f8fafc;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #2563eb;
-      --gold: #d97706;
-      --danger-bg: rgba(220, 38, 38, 0.12);
-      --up-bg: rgba(22, 163, 74, 0.12);
-      --down-bg: rgba(220, 38, 38, 0.12);
-      --flat-bg: rgba(100, 116, 139, 0.14);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      background: linear-gradient(155deg, #1b1530 0%, #2b1936 48%, #2d1b24 100%);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      padding: 14px 12px 64px;
     }
-    body[data-theme="old"] { background: var(--bg); }
-    body[data-theme="classic"] { background: var(--bg); }
 
-    .dc-shell {
+    .app-wrap {
+      max-width: 780px;
+      margin: 0 auto;
       display: grid;
-      grid-template-columns: 330px 1fr;
-      min-height: 100vh;
+      gap: 14px;
     }
 
-    .dc-drawer {
+    .update-banner {
+      background: var(--blue-banner-bg);
+      border: 1px solid var(--blue-banner-border);
+      border-radius: 14px;
+      padding: 14px 16px;
       display: grid;
-      grid-template-columns: 60px 1fr;
-      min-height: 100vh;
-      background: rgba(20, 16, 33, 0.92);
-      border-right: 1px solid rgba(255,255,255,0.08);
+      gap: 8px;
+    }
+    .update-tag {
+      display: inline-block;
+      width: fit-content;
+      background: var(--yellow);
+      color: #09090b;
+      font-weight: 900;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 7px;
+      text-transform: uppercase;
+    }
+    .update-text {
+      font-size: 0.92rem;
+      line-height: 1.42;
+      color: #e5e7eb;
     }
 
-    .server-rail {
-      background: rgba(12, 9, 22, 0.78);
-      border-right: 1px solid rgba(255,255,255,0.07);
-      padding: 12px 0;
+    .nav-pills {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-pill {
+      width: auto;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .nav-pill:hover {
+      background: var(--panel-2);
+      border-color: #3a3a48;
+    }
+    .nav-pill.active {
+      background: var(--yellow);
+      color: #09090b;
+      border-color: var(--yellow);
+      font-weight: 800;
+    }
+    .sos-badge {
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .card-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    .sub-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .muted { color: var(--muted); font-size: 0.85rem; line-height: 1.4; }
+    .small-muted { color: var(--muted); font-size: 0.78rem; }
+
+    button, input, select, textarea {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      outline: none;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--yellow);
+    }
+
+    button.btn-pill-action {
+      width: auto;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.btn-pill-action:hover { border-color: var(--yellow); }
+
+    button.btn-yellow {
+      background: var(--yellow);
+      color: #09090b;
+      border: 1px solid var(--yellow);
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 10px 14px;
+    }
+    button.btn-yellow:hover { background: var(--yellow-hover); }
+
+    button.btn-dark {
+      width: auto;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+
+    button.btn-danger {
+      width: auto;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+
+    .empty-chat-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 14px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .chat-list {
+      display: grid;
+      gap: 8px;
+      max-height: 440px;
+      overflow-y: auto;
+    }
+    .msg-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: grid;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .msg-item.selected {
+      border-color: var(--yellow);
+      background: rgba(234, 179, 8, 0.08);
+    }
+    .msg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .author-trigger {
+      width: auto;
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #272732;
+      border: 1px solid #3a3a48;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--yellow);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .attached-unit-tag {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: var(--yellow);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .msg-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chat-composer {
+      display: grid;
       gap: 10px;
     }
-    .rail-icon {
-      width: 42px; height: 42px; border-radius: 16px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.1);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 0.85rem; position: relative; cursor: pointer;
-      color: var(--text);
+    .chat-attach-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: stretch;
     }
-    .rail-icon.active { border-radius: 14px; background: var(--accent); color: #fff; }
-    .rail-badge {
-      position: absolute; bottom: -2px; right: -2px;
-      background: #ed4245; color: #fff; font-size: 0.65rem; font-weight: 800;
-      min-width: 17px; height: 17px; border-radius: 999px;
-      display: flex; align-items: center; justify-content: center; padding: 0 4px;
-      border: 2px solid #141020;
+    @media (max-width: 520px) {
+      .chat-attach-row { grid-template-columns: 1fr; }
     }
+    .chat-send-btn {
+      width: auto;
+      min-width: 132px;
+      background: var(--yellow);
+      color: #09090b;
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      line-height: 1.2;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    .chat-send-btn:hover { background: var(--yellow-hover); }
 
-    .channel-sidebar {
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .item-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 100vh;
+      gap: 10px;
     }
-    .sidebar-scroll {
-      overflow-y: auto;
-      padding: 12px 10px 16px;
+    .price-val { font-size: 1.15rem; font-weight: 800; color: var(--yellow); }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .badge.up { background: var(--ok-bg); color: var(--ok-text); }
+    .badge.down { background: var(--danger-bg); color: var(--danger-text); }
+    .badge.flat { background: rgba(156, 163, 175, 0.15); color: var(--muted); }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge.warn { background: rgba(234, 179, 8, 0.16); color: var(--yellow); }
+    .badge.info { background: rgba(96, 165, 250, 0.16); color: #60a5fa; }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
+
+    .filter-row {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-btn {
+      width: auto;
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--yellow);
+      color: #09090b;
+      border-color: var(--yellow);
+    }
+
+    .party-tags {
+      display: flex;
+      flex-wrap: wrap;
       gap: 5px;
+      margin-top: 4px;
     }
-    .guild-title { font-weight: 800; font-size: 1rem; line-height: 1.25; padding: 4px 6px; }
-    .search-pill {
-      background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 999px; padding: 7px 12px; font-size: 0.82rem; color: var(--muted);
-      display: flex; align-items: center; justify-content: space-between; margin: 2px 0;
-    }
-    .boost-banner {
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 12px; padding: 8px 10px; font-size: 0.78rem;
-      display: flex; justify-content: space-between; align-items: center; color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .cat-label {
-      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em;
-      color: var(--muted); padding: 8px 6px 2px; text-transform: uppercase;
-    }
-    .chan-btn {
-      width: 100%; text-align: left; background: transparent; border: none;
-      border-radius: 10px; padding: 8px 10px; color: var(--muted);
-      font-weight: 700; font-size: 0.88rem; cursor: pointer;
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    }
-    .chan-btn:hover { background: rgba(255,255,255,0.07); color: var(--text); }
-    .chan-btn.active { background: rgba(255,255,255,0.16); color: #ffffff; }
-    body[data-theme="classic"] .chan-btn.active { background: var(--accent); color: #ffffff; }
-
-    .chan-count {
-      font-size: 0.72rem; background: rgba(255,255,255,0.12);
-      padding: 1px 7px; border-radius: 999px; color: var(--text);
+    .party-tag {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.74rem;
+      color: var(--text);
     }
 
-    .user-dock {
-      background: rgba(15, 12, 26, 0.92);
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding: 10px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      position: sticky; bottom: 0;
-    }
-    .user-dock-info {
-      display: flex; align-items: center; gap: 8px; min-width: 0; cursor: pointer;
-    }
-    .avatar-circle {
-      width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
-      background: rgba(88, 101, 242, 0.25); border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.88rem;
-      overflow: hidden; flex-shrink: 0;
-    }
-    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
-
-    .main-area {
-      padding: 14px 16px 60px;
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-    }
-    .channel-topbar {
-      background: rgba(24, 19, 38, 0.88);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
     }
 
-    @media (max-width: 820px) {
-      .dc-shell { grid-template-columns: 1fr; }
-      .dc-drawer { min-height: auto; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
-      .channel-sidebar { min-height: auto; }
-      .sidebar-scroll { max-height: 240px; }
-    }
-
-    button, select, input, textarea {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 9px 12px; font-size: 0.9rem; outline: none; width: 100%;
-    }
-    button.action-btn { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; cursor: pointer; width: auto; }
-    body[data-theme="old"] button.action-btn { color: #09090b; }
-    button.warn-btn {
-      background: rgba(245, 158, 11, 0.18); color: var(--gold); border-color: rgba(245, 158, 11, 0.45);
-      font-weight: 700; cursor: pointer; width: auto;
-    }
-    button.secondary-btn { background: rgba(255,255,255,0.07); border-color: var(--border); font-weight: 600; cursor: pointer; width: auto; }
-    button.danger-btn {
-      background: var(--danger-bg); color: #ef4444; border-color: rgba(220, 38, 38, 0.45);
-      font-weight: 700; cursor: pointer; width: auto;
-    }
-    button.fav-btn {
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--muted);
-      width: auto; padding: 4px 8px; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
-    }
-    button.fav-btn.active { color: var(--gold); border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.14); }
-    button:active { transform: scale(0.98); }
-
-    .controls { display: grid; grid-template-columns: 1.2fr auto auto auto auto; gap: 10px; margin-bottom: 16px; }
-    @media (max-width: 960px) { .controls { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 560px) { .controls { grid-template-columns: 1fr; } }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px; }
-
-    .item-card {
-      background: rgba(31, 25, 48, 0.9); border: 1px solid var(--border); border-radius: 14px;
-      padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-    }
-    body[data-theme="classic"] .item-card { background: var(--card); }
-    .item-card:hover { background: var(--card-hover); }
-    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .item-class { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
-    .item-name { font-size: 1.02rem; font-weight: 700; }
-    .subtitle { color: var(--muted); font-size: 0.85rem; }
-
-    .badge { padding: 4px 8px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
-    .badge.up { color: var(--up); background: var(--up-bg); }
-    .badge.down { color: var(--down); background: var(--down-bg); }
-    .badge.flat { color: var(--flat); background: var(--flat-bg); }
-    .badge.creator { color: var(--gold); background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.35); }
-    .badge.active-code { color: #22c55e; background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.35); }
-    .badge.expired-code { color: #ef4444; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.35); }
-    .badge.party-open { color: #22c55e; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.35); }
-    .badge.party-full { color: #f59e0b; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.35); }
-    .badge.party-done { color: #60a5fa; background: rgba(96, 165, 250, 0.16); border: 1px solid rgba(96, 165, 250, 0.35); }
-
-    .item-bottom {
-      display: flex; justify-content: space-between; align-items: baseline;
-      border-top: 1px solid var(--border); padding-top: 10px;
-    }
-    .value-price { font-size: 1.25rem; font-weight: 800; color: #7c8cff; }
-    body[data-theme="old"] .value-price { color: var(--gold); }
-    body[data-theme="classic"] .value-price { color: var(--accent); }
-    .prev-price { font-size: 0.78rem; color: var(--muted); }
-
-    .gw-form, .admin-box, .trade-panel, .chat-panel {
-      background: rgba(31, 25, 48, 0.9); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; margin-bottom: 16px; display: grid; gap: 10px;
-    }
-    body[data-theme="classic"] .gw-form,
-    body[data-theme="classic"] .admin-box,
-    body[data-theme="classic"] .trade-panel,
-    body[data-theme="classic"] .chat-panel { background: var(--card); }
-
-    .gw-row, .trade-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-    .trade-cols { grid-template-columns: 1fr 1fr; }
-    @media (max-width: 680px) { .gw-row, .trade-cols { grid-template-columns: 1fr; } }
-
-    .trade-list { display: grid; gap: 6px; margin-top: 6px; }
-    .trade-chip {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-      border-radius: 10px; padding: 8px 10px; font-size: 0.85rem;
-    }
-
-    .gw-meta { font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; }
-    .gw-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .creator-note { font-size: 0.8rem; color: var(--gold); }
-    .winners-box {
-      background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #86efac; padding: 10px; border-radius: 10px; font-size: 0.85rem;
-    }
-    body[data-theme="classic"] .winners-box { color: #15803d; }
-    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 10px; }
-    .stat-num { font-size: 1.35rem; font-weight: 800; color: var(--gold); margin-top: 4px; }
-    .code-str { font-family: monospace; font-size: 1.05rem; font-weight: 700; color: var(--gold); }
-    .ok-msg { color: #4ade80; font-size: 0.85rem; font-weight: 600; }
-    body[data-theme="classic"] .ok-msg { color: #16a34a; }
-    .hidden { display: none !important; }
-
-    .wheel-stage {
-      display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 6px 0;
+    .wheel-wrap {
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      padding: 6px 0;
     }
     .wheel-pointer {
       width: 0; height: 0;
-      border-left: 13px solid transparent;
-      border-right: 13px solid transparent;
-      border-top: 24px solid var(--gold);
-      margin-bottom: -8px; z-index: 2;
+      border-left: 11px solid transparent;
+      border-right: 11px solid transparent;
+      border-top: 20px solid var(--yellow);
+      margin-bottom: -6px;
     }
-    .wheel-canvas {
-      width: 280px; height: 280px; max-width: 78vw; max-height: 78vw;
-      border-radius: 50%; border: 4px solid var(--border);
-    }
-
-    .chat-feed {
-      display: grid; gap: 6px; max-height: 460px; overflow-y: auto;
-      padding: 12px; border-radius: 12px;
-      background: rgba(14, 11, 24, 0.45); border: 1px solid var(--border);
-    }
-    body[data-theme="classic"] .chat-feed { background: rgba(15, 23, 42, 0.04); }
-    .chat-msg {
-      border-radius: 10px; padding: 10px 12px; display: grid; gap: 5px;
-      cursor: pointer; border: 1px solid transparent;
-    }
-    .chat-msg:hover { background: rgba(255,255,255,0.05); }
-    .chat-msg.selected { background: rgba(88, 101, 242, 0.18); border-color: var(--accent); }
-    .chat-msg-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .chat-author-btn {
-      display: flex; align-items: center; gap: 10px; background: transparent; border: none;
-      padding: 0; width: auto; cursor: pointer; text-align: left;
-    }
-    .chat-time { font-size: 0.74rem; color: var(--muted); }
-    .chat-msg-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding-left: 44px; }
-    .discord-input-bar {
-      display: flex; align-items: center; gap: 8px;
-      background: rgba(255,255,255,0.07); border: 1px solid var(--border);
-      border-radius: 14px; padding: 6px 8px;
-    }
-    .discord-input-bar input { background: transparent; border: none; padding: 8px 6px; flex: 1; }
-    .discord-send-btn {
-      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-      background: var(--accent); color: #fff; border: none; font-weight: 800; cursor: pointer;
+    canvas.wheel {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      border: 3px solid var(--border);
     }
 
-    .video-box {
-      width: 100%; border-radius: 10px; overflow: hidden;
-      background: #000; border: 1px solid var(--border);
-    }
-    .video-box video, .video-box iframe { width: 100%; aspect-ratio: 16 / 9; display: block; border: 0; }
-
-    .mode-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .mode-pill {
-      padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: rgba(255,255,255,0.05); color: var(--text); font-weight: 700;
-      font-size: 0.84rem; cursor: pointer; width: auto;
-    }
-    .mode-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    body[data-theme="old"] .mode-pill.active { color: #09090b; }
-
-    .party-members { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .party-chip {
-      font-size: 0.76rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
-      background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: var(--text);
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #000;
+      display: block;
     }
 
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
-      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 999;
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 99;
     }
-    .modal-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 20px; width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
-      display: grid; gap: 14px; position: relative; z-index: 1000;
+    .modal-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      width: 100%;
+      max-width: 440px;
+      display: grid;
+      gap: 12px;
+      max-height: 88vh;
+      overflow-y: auto;
     }
-    .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    @media (max-width: 480px) { .theme-grid { grid-template-columns: 1fr; } }
-    .theme-option {
-      border: 1px solid var(--border); border-radius: 10px; padding: 10px;
-      text-align: center; cursor: pointer; font-weight: 700; font-size: 0.85rem;
-      background: rgba(255,255,255,0.05); width: 100%;
-    }
-    .theme-option.active { border-color: var(--accent); background: rgba(88, 101, 242, 0.22); color: #fff; }
-    .profile-preview {
-      display: flex; align-items: center; gap: 12px;
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px;
-    }
+
+    .hidden { display: none !important; }
   </style>
 </head>
-<body data-theme="new">
-  <div id="mainApp" class="dc-shell">
-    <div class="dc-drawer">
-      <aside class="server-rail" aria-label="Серверы">
-        <div class="rail-icon" onclick="openTab('chat')" title="Чат">💬<span class="rail-badge" id="railChatCount">0</span></div>
-        <div class="rail-icon" onclick="openTab('help')" title="Помощь / Рейды">⚔️<span class="rail-badge" id="railHelpCount">0</span></div>
-        <div class="rail-icon active" onclick="openTab('prices')" title="Группа стд(для фанатов)">СТД</div>
-        <div class="rail-icon" onclick="openTab('giveaways')" title="Раздачи">🎉<span class="rail-badge" id="railGwCount">0</span></div>
-        <div class="rail-icon" onclick="openTab('codes')" title="Коды">💎<span class="rail-badge">3</span></div>
-        <div class="rail-icon" onclick="openTab('videos')" title="Видосики">🎬<span class="rail-badge" id="railVidCount">0</span></div>
-      </aside>
-
-      <aside class="channel-sidebar">
-        <div class="sidebar-scroll">
-          <div class="guild-title">Группа стд(для фанатов) &gt;</div>
-
-          <div class="search-pill">
-            <span>🔍 Поиск</span>
-            <span style="font-size:0.74rem;">Онлайн: <strong id="onlineCountSidebar" style="color:#4ade80;">1</strong></span>
-          </div>
-
-          <div class="boost-banner">
-            <span>Нужно бустов</span>
-            <span>Бусты: 0/36 &gt;</span>
-          </div>
-
-          <div class="cat-label">📌 ИНФОРМАЦИЯ ⌄</div>
-          <button type="button" class="chan-btn" data-tab="info"># ❓ | информация</button>
-          <button type="button" class="chan-btn" data-tab="tickets"># ❔ | вопросы-для-меня <span class="chan-count" id="ticketsBadge">0</span></button>
-          <button type="button" class="chan-btn" data-tab="rules"># 📜 | правила</button>
-          <button type="button" class="chan-btn active" data-tab="prices"># 💎 | валюта-юнитов <span class="chan-count" id="unitsCount">0</span></button>
-          <button type="button" class="chan-btn" data-tab="updates"># ✨ | новости-по-стд</button>
-          <button type="button" class="chan-btn" data-tab="codes"># 💎 | коди <span class="chan-count" id="codesCount">3</span></button>
-          <button type="button" class="chan-btn" data-tab="creators"># 🎁 | конкурсы</button>
-          <button type="button" class="chan-btn" data-tab="giveaways"># 🎉 | раздачи <span class="chan-count" id="gwCount">0</span></button>
-          <button type="button" class="chan-btn" data-tab="support"># 🛒 | магазин-поддержка</button>
-
-          <div class="cat-label">『💬』ОБЩЕНИЕ: ⌄</div>
-          <button type="button" class="chan-btn" data-tab="chat"># •💬-чат <span class="chan-count" id="chatCountBadge">0</span></button>
-          <button type="button" class="chan-btn" data-tab="trades"># 🐉 | трейд</button>
-          <button type="button" class="chan-btn" data-tab="videos"># 🎬 | видосики <span class="chan-count" id="videosCountBadge">0</span></button>
-          <button type="button" class="chan-btn" data-tab="help"># ⚔️ | рейды-и-помощь <span class="chan-count" id="helpCountBadge">0</span></button>
-        </div>
-
-        <div class="user-dock">
-          <div id="headerProfileBtn" class="user-dock-info" title="Настройки профиля">
-            <div id="headerAvatar" class="avatar-circle">R</div>
-            <div style="min-width:0;">
-              <div id="currentNickLabel" style="font-size:0.86rem; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Ryu Ishigori</div>
-              <div id="headerBioLabel" class="subtitle" style="font-size:0.72rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Не беспокоить</div>
-            </div>
-          </div>
-          <button id="openSettingsBtn" type="button" class="secondary-btn" style="padding:7px 9px; font-size:0.85rem;" title="Настройки">⚙️</button>
-        </div>
-      </aside>
+<body>
+  <div class="app-wrap">
+    <div class="update-banner">
+      <span class="update-tag">ОБНОВЛЕНИЕ V1.1.2</span>
+      <div class="update-text">
+        Вышла версия v1.1.2: колесо фортуны, чат в стиле Discord (выдели своё сообщение для редактирования/удаления), вкладка Видео и помощь с рейдами / уровнями / кулинг гейм!
+      </div>
     </div>
 
-    <main class="main-area">
-      <div class="channel-topbar">
-        <div style="min-width:0;">
-          <div id="activeChannelTitle" style="font-weight:800; font-size:1.02rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"># 💎 | валюта-юнитов</div>
-          <div id="activeChannelSub" class="subtitle" style="font-size:0.76rem;">Актуальные ценности юнитов и трейтов • База: <strong id="dbStatusText">Запуск...</strong></div>
+    <nav class="nav-pills" id="navPills">
+      <button type="button" class="nav-pill" data-tab="prices">💎 Цены (<span id="countPrices">107</span>)</button>
+      <button type="button" class="nav-pill" data-tab="trades">⚖️ Трейды</button>
+      <button type="button" class="nav-pill" data-tab="giveaways">🎉 Раздачи (<span id="countGw">0</span>)</button>
+      <button type="button" class="nav-pill" data-tab="wheel">🎡 Колесо</button>
+      <button type="button" class="nav-pill active" data-tab="chat">💬 Чат (<span id="countChat">0</span>)</button>
+      <button type="button" class="nav-pill" data-tab="videos">🎬 Видео (<span id="countVideos">0</span>)</button>
+      <button type="button" class="nav-pill" data-tab="help">⚔️ Помощь / Рейды (<span id="countHelp">0</span>)</button>
+      <button type="button" class="nav-pill" data-tab="codes">💎 Коды (<span id="countCodes">3</span>)</button>
+      <button type="button" class="nav-pill" data-tab="creators"># Создатели</button>
+      <button type="button" class="nav-pill" data-tab="version">📋 v1.1.2</button>
+      <button type="button" class="nav-pill" data-tab="support"><span class="sos-badge">SOS</span> Поддержка</button>
+      <button type="button" class="nav-pill" data-tab="tickets">📩 Заявки (<span id="countTickets">0</span>)</button>
+    </nav>
+
+    <!-- 1. ЧАТ -->
+    <section id="tab-chat" class="card-box">
+      <div>
+        <div class="section-title">💬 Общий чат (как в Discord)</div>
+        <div class="muted" style="margin-top:4px;">
+          Ваш ник и аватар берутся из «⚙️ Настройки». Нажмите на своё сообщение, чтобы выделить и отредактировать или удалить.
         </div>
-        <button type="button" class="secondary-btn" style="padding:6px 10px; font-size:0.8rem;" onclick="openSettingsModal()">⚙️ Профиль</button>
       </div>
 
-      <section id="tab-prices">
-        <div class="controls">
-          <input id="searchInput" type="search" placeholder="Поиск юнита или трейта..." />
-          <select id="classFilter">
-            <option value="ALL">Все классы / трейты</option>
-            <option value="ASCENDED">ASCENDED</option>
-            <option value="SPECIAL GRADE">SPECIAL GRADE</option>
-            <option value="ANNIVERSARY">ANNIVERSARY</option>
-            <option value="MYTHIC">MYTHIC</option>
-            <option value="LEGENDARY">LEGENDARY</option>
-            <option value="EPIC">EPIC</option>
-            <option value="TRAITED">TRAITED</option>
-            <option value="FORTUNE">FORTUNE</option>
-            <option value="PAYDAY">PAYDAY</option>
-            <option value="THO / TA / HR / C2">THO / TA / HR / C2</option>
-          </select>
-          <select id="trendFilter">
-            <option value="ALL">Все изменения</option>
-            <option value="UP">Поднялась ▲</option>
-            <option value="DOWN">Упала ▼</option>
-            <option value="FLAT">Без изменений —</option>
-          </select>
-          <select id="sortFilter">
-            <option value="DEFAULT">Сортировка: список</option>
-            <option value="PRICE_DESC">Дорогие сверху ↓</option>
-            <option value="PRICE_ASC">Дешёвые сверху ↑</option>
-            <option value="NAME_ASC">По названию (А–Я)</option>
-          </select>
-          <button id="favFilterBtn" type="button" class="secondary-btn" style="width:100%;">☆ Избранные</button>
-        </div>
-        <div id="pricesGrid" class="grid"></div>
-      </section>
-
-      <section id="tab-trades" class="hidden">
-        <div class="trade-panel">
-          <div style="font-weight:700;">Калькулятор обменов (Трейдов)</div>
-          <div class="subtitle">Добавь юнитов или трейты с обеих сторон, чтобы сравнить стоимость обмена и разницу.</div>
-          <div class="stat-grid">
-            <div class="item-card" style="padding:12px;">
-              <div class="item-class">Отдаю</div>
-              <div class="stat-num" id="giveTotalDisplay" style="color:#7c8cff;">0</div>
-            </div>
-            <div class="item-card" style="padding:12px;">
-              <div class="item-class">Получаю</div>
-              <div class="stat-num" id="getTotalDisplay" style="color:#22c55e;">0</div>
-            </div>
-            <div class="item-card" style="padding:12px;">
-              <div class="item-class">Разница (Получаю − Отдаю)</div>
-              <div class="stat-num" id="tradeDiffDisplay">0</div>
-            </div>
-            <div class="item-card" style="padding:12px;">
-              <div class="item-class">Оценка сделки</div>
-              <div class="stat-num" id="tradeVerdictDisplay" style="font-size:1.02rem;">Добавь юнитов</div>
-            </div>
-          </div>
-          <div class="trade-cols">
-            <div class="admin-box" style="margin-bottom:0;">
-              <div style="font-weight:700;">Я отдаю</div>
-              <div style="display:flex; gap:8px; align-items:center;">
-                <select id="giveUnitSelect"></select>
-                <button id="addGiveBtn" type="button" class="action-btn">+</button>
-              </div>
-              <div id="giveList" class="trade-list"></div>
-            </div>
-            <div class="admin-box" style="margin-bottom:0;">
-              <div style="font-weight:700;">Я получаю</div>
-              <div style="display:flex; gap:8px; align-items:center;">
-                <select id="getUnitSelect"></select>
-                <button id="addGetBtn" type="button" class="action-btn">+</button>
-              </div>
-              <div id="getList" class="trade-list"></div>
-            </div>
-          </div>
-          <div>
-            <button id="clearTradeBtn" type="button" class="secondary-btn">Очистить трейд</button>
-          </div>
-        </div>
-
-        <div class="trade-cols">
-          <div class="admin-box">
-            <div style="font-weight:700; color:#4ade80;">✅ Мой список «Есть»</div>
-            <div style="display:flex; gap:8px; align-items:center;">
-              <select id="haveUnitSelect"></select>
-              <button id="addHaveBtn" type="button" class="action-btn">Добавить</button>
-            </div>
-            <div id="haveList" class="trade-list"></div>
-          </div>
-          <div class="admin-box">
-            <div style="font-weight:700; color:var(--gold);">🔎 Мой список «Ищу»</div>
-            <div style="display:flex; gap:8px; align-items:center;">
-              <select id="wantUnitSelect"></select>
-              <button id="addWantBtn" type="button" class="warn-btn">Добавить</button>
-            </div>
-            <div id="wantList" class="trade-list"></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="tab-giveaways" class="hidden">
-        <div id="latestWinnerBanner" class="winners-box hidden" style="margin-bottom:14px;"></div>
-        <form id="gwForm" class="gw-form">
-          <div style="font-weight:700;">Создать общую роздачу</div>
-          <input id="gwAuthor" type="text" placeholder="Твой ник в Discord" required />
-          <textarea id="gwText" rows="2" placeholder="Какого юнита или приз разыгрываешь?" required></textarea>
-          <div class="gw-row">
-            <input id="gwMinutes" type="number" min="1" max="1440" value="5" placeholder="Время (мин)" required />
-            <input id="gwWinners" type="number" min="1" max="50" value="1" placeholder="Победителей" required />
-            <button type="submit" class="action-btn" style="width:100%;">Запустить</button>
-          </div>
-        </form>
-        <div id="gwGrid" class="grid"></div>
-      </section>
-
-      <section id="tab-chat" class="hidden">
-        <div class="chat-panel">
-          <div>
-            <div style="font-weight:700;"># •💬-чат</div>
-            <div class="subtitle">Ник и аватар — из настроек. Нажми на своё сообщение, чтобы отредактировать или удалить.</div>
-          </div>
-
-          <div id="chatFeed" class="chat-feed"></div>
-
-          <form id="chatForm" class="discord-input-bar">
-            <input id="chatTextInput" type="text" maxlength="400" placeholder="Написать сообщение..." required />
-            <button type="submit" class="discord-send-btn" title="Отправить">➤</button>
-          </form>
-        </div>
-      </section>
-
-      <section id="tab-videos" class="hidden">
-        <form id="videoForm" class="gw-form">
-          <div style="font-weight:700;">🎬 # 🎬 | видосики</div>
-          <div class="subtitle">Вставьте ссылку на видео (MP4 / YouTube) или загрузите видеофайл с устройства.</div>
-          <input id="videoTitleInput" type="text" maxlength="100" placeholder="Название видео..." required />
-          <input id="videoUrlInput" type="text" placeholder="Ссылка на видео (https://...) — или выбери файл ниже" />
-          <input id="videoFileInput" type="file" accept="video/*" style="padding:6px;" />
-          <textarea id="videoDescInput" rows="2" maxlength="250" placeholder="Описание видео (необязательно)..."></textarea>
-          <button type="submit" class="action-btn">Опубликовать видео</button>
-        </form>
-        <div id="videosGrid" class="grid"></div>
-      </section>
-
-      <!-- КАНАЛ ПОМОЩИ: РЕЙДЫ / УРОВНИ / КУЛИНГ ГЕЙМ (1, 2, 4) -->
-      <section id="tab-help" class="hidden">
-        <form id="helpForm" class="gw-form">
-          <div style="font-weight:700;">⚔️ Помощь: «Помогите пройти»</div>
-          <div class="subtitle">Выбери режим, статус пати и отправь запрос.</div>
-
-          <div class="mode-pills" id="helpModePills">
-            <button type="button" class="mode-pill active" data-mode="RAID">Рейд</button>
-            <button type="button" class="mode-pill" data-mode="LEVELS">Уровни (1–15)</button>
-            <button type="button" class="mode-pill" data-mode="CULLING">Кулинг гейм</button>
-          </div>
-
-          <div id="helpRaidBox" style="display:grid; gap:8px;">
-            <label class="subtitle">Выберите рейд:</label>
-            <select id="helpRaidSelect">
-              <option value="РЕЙД СУКУНИ">РЕЙД СУКУНИ</option>
-              <option value="РЕЙД МЕГУНИ">РЕЙД МЕГУНИ</option>
-              <option value="РЕЙД ГОДЖО">РЕЙД ГОДЖО</option>
-              <option value="РЕЙД КЕНЗЯКУ">РЕЙД КЕНЗЯКУ</option>
-              <option value="РЕЙД ТОДЖИ">РЕЙД ТОДЖИ</option>
-              <option value="РЕЙД ПИНЯТИ">РЕЙД ПИНЯТИ</option>
-              <option value="РЕЙД КАЗИНО">РЕЙД КАЗИНО</option>
-            </select>
-          </div>
-
-          <div id="helpLevelsBox" class="hidden" style="display:grid; gap:8px;">
-            <div class="trade-cols">
-              <div>
-                <label class="subtitle" style="display:block; margin-bottom:4px;">Уровень (1–15):</label>
-                <select id="helpLevelNum">
-                  <option value="1">Уровень 1</option>
-                  <option value="2">Уровень 2</option>
-                  <option value="3">Уровень 3</option>
-                  <option value="4">Уровень 4</option>
-                  <option value="5">Уровень 5</option>
-                  <option value="6">Уровень 6</option>
-                  <option value="7">Уровень 7</option>
-                  <option value="8">Уровень 8</option>
-                  <option value="9">Уровень 9</option>
-                  <option value="10">Уровень 10</option>
-                  <option value="11">Уровень 11</option>
-                  <option value="12">Уровень 12</option>
-                  <option value="13">Уровень 13</option>
-                  <option value="14">Уровень 14</option>
-                  <option value="15">Уровень 15</option>
-                </select>
-              </div>
-              <div>
-                <label class="subtitle" style="display:block; margin-bottom:4px;">Сложность:</label>
-                <select id="helpDiffSelect">
-                  <option value="Обычный">Обычный</option>
-                  <option value="Хард мод">Хард мод</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div id="helpCullingBox" class="hidden" style="display:grid; gap:8px;">
-            <label class="subtitle">Кулинг гейм — какого персонажа нужно получить:</label>
-            <select id="helpCharSelect">
-              <option value="Хигурума">Хигурума</option>
-              <option value="Наоя">Наоя</option>
-              <option value="Кашимо">Кашимо</option>
-            </select>
-          </div>
-
-          <div class="trade-cols">
-            <div>
-              <label class="subtitle" style="display:block; margin-bottom:4px;">Статус пати:</label>
-              <select id="helpPartyStatusSelect">
-                <option value="Ищу пати">Ищу пати</option>
-                <option value="Собрано">Собрано</option>
-                <option value="Пройдено">Пройдено</option>
-              </select>
-            </div>
-            <div>
-              <label class="subtitle" style="display:block; margin-bottom:4px;">Ник в Discord или заметка:</label>
-              <input id="helpNoteInput" type="text" maxlength="160" placeholder="Например: нужен саппорт / мой ник..." />
-            </div>
-          </div>
-
-          <button type="submit" class="action-btn">Отправить запрос на помощь</button>
-        </form>
-
-        <div class="mode-pills" id="helpFilterPills" style="margin-bottom:14px;">
-          <button type="button" class="mode-pill active" data-filter="ALL">Все</button>
-          <button type="button" class="mode-pill" data-filter="RAID">Рейды</button>
-          <button type="button" class="mode-pill" data-filter="LEVELS">Уровни (1–15)</button>
-          <button type="button" class="mode-pill" data-filter="NORMAL">Обычный</button>
-          <button type="button" class="mode-pill" data-filter="HARD">Хард мод</button>
-          <button type="button" class="mode-pill" data-filter="CULLING">Кулинг гейм</button>
-        </div>
-
-        <div id="helpGrid" class="grid"></div>
-      </section>
-
-      <section id="tab-codes" class="hidden"><div id="codesGrid" class="grid"></div></section>
-      <section id="tab-creators" class="hidden"><div id="creatorsGrid" class="grid"></div></section>
-      <section id="tab-updates" class="hidden">
-        <div class="grid">
-          <article class="item-card">
-            <div>
-              <div class="item-class">АКТУАЛЬНАЯ ВЕРСИЯ</div>
-              <div class="item-name">Обновление v1.1.5</div>
-              <div class="subtitle" style="margin-top:8px;">
-                • В помощи добавлены статусы пати («Ищу пати», «Собрано», «Пройдено») и кнопка «Присоединюсь».<br/>
-                • Быстрые фильтры по режимам и сложностям (Рейды, Уровни 1–15, Обычный, Хард мод, Кулинг гейм).<br/>
-                • Кнопка «Копировать» для быстрого копирования запроса в Discord.
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="tab-info" class="hidden">
-        <div class="grid">
-          <article class="item-card">
-            <div>
-              <div class="item-class">ИНФОРМАЦИЯ</div>
-              <div class="item-name">Группа стд(для фанатов)</div>
-              <div class="subtitle" style="margin-top:8px;">
-                Актуальные ценности юнитов, калькулятор трейдов, общие раздачи с колесом победителей, чат, видео и помощь в рейдах / уровнях / кулинг гейм.
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="tab-rules" class="hidden">
-        <div class="grid">
-          <article class="item-card">
-            <div>
-              <div class="item-class">ПРАВИЛА</div>
-              <div class="item-name">Правила сообщества</div>
-              <div class="subtitle" style="margin-top:8px;">
-                1. Без спама и оскорблений в чате.<br/>
-                2. Не фейкуйте призы в раздачах.<br/>
-                3. Указывайте точный режим и уровень при запросе помощи.
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="tab-support" class="hidden">
-        <form id="supportForm" class="gw-form">
-          <div style="font-weight:700;">Написать в поддержку</div>
-          <div class="subtitle">Нашли баг, неверную цену юнита или есть предложение? Напишите сюда.</div>
-          <input id="supNick" type="text" placeholder="Ваш ник в Discord..." required />
-          <select id="supType">
-            <option value="Баг / Ошибка">Баг / Ошибка на сайте</option>
-            <option value="Неверная цена">Неверная цена юнита</option>
-            <option value="Вопрос / Предложение">Вопрос или предложение</option>
-          </select>
-          <textarea id="supMessage" rows="3" placeholder="Опишите проблему подробно..." required></textarea>
-          <button type="submit" class="action-btn">Отправить сообщение</button>
-          <div id="supSentNote" class="ok-msg hidden">Сообщение отправлено! Посмотреть можно в «вопросы-для-меня».</div>
-        </form>
-      </section>
-
-      <section id="tab-tickets" class="hidden">
-        <div class="admin-box">
-          <div style="font-weight:700;">📩 Обращения из поддержки</div>
-          <div class="subtitle">Здесь отображаются сообщения, отправленные через раздел поддержки.</div>
-        </div>
-        <div id="ticketsGrid" class="grid"></div>
-      </section>
-    </main>
-  </div>
-
-  <!-- МОДАЛКИ -->
-  <div id="winnerWheelModal" class="modal-backdrop hidden">
-    <div class="modal-card" style="max-width:440px;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2 style="font-size:1.1rem;">🎡 Колесо победителей</h2>
-        <button id="closeWinnerWheelBtn" type="button" class="secondary-btn" style="padding:6px 10px;">✕</button>
+      <div>
+        <button type="button" class="btn-pill-action" id="openProfileBtn">⚙️ Настройки профиля</button>
       </div>
-      <div id="winnerWheelTitle" class="subtitle"></div>
-      <div class="wheel-stage">
+
+      <div id="chatEmptyBox" class="empty-chat-box">
+        Сообщений пока нет. Напишите первым — ваш ник и аватар берутся из настроек.
+      </div>
+      <div id="chatMessagesList" class="chat-list hidden"></div>
+
+      <form id="chatForm" class="chat-composer">
+        <div class="chat-attach-row">
+          <select id="attachUnitSelect">
+            <option value="">— Прикрепить юнита к с</option>
+          </select>
+          <button type="submit" class="chat-send-btn">Отправить<br/>в чат</button>
+        </div>
+        <input id="chatInput" type="text" maxlength="400" placeholder="Написать сообщение..." required />
+      </form>
+    </section>
+
+    <!-- 2. ЦЕНЫ -->
+    <section id="tab-prices" class="card-box hidden">
+      <div class="section-title">💎 Цены юнитов и трейтов</div>
+      <div class="row-2">
+        <input id="priceSearch" type="search" placeholder="Поиск юнита..." />
+        <select id="priceClassFilter">
+          <option value="ALL">Все классы</option>
+          <option value="ASCENDED">ASCENDED</option>
+          <option value="SPECIAL GRADE">SPECIAL GRADE</option>
+          <option value="ANNIVERSARY">ANNIVERSARY</option>
+          <option value="MYTHIC">MYTHIC</option>
+          <option value="LEGENDARY">LEGENDARY</option>
+          <option value="EPIC">EPIC</option>
+          <option value="TRAITED">TRAITED</option>
+          <option value="FORTUNE">FORTUNE</option>
+          <option value="PAYDAY">PAYDAY</option>
+          <option value="THO / TA / HR / C2">THO / TA / HR / C2</option>
+        </select>
+      </div>
+      <div id="pricesGrid" class="grid-cards"></div>
+    </section>
+
+    <!-- 3. ТРЕЙДЫ -->
+    <section id="tab-trades" class="card-box hidden">
+      <div class="section-title">⚖️ Калькулятор трейдов</div>
+      <div class="row-2">
+        <div class="sub-box">
+          <div style="font-weight:700;">Я отдаю: <span id="tradeGiveSum" style="color:var(--yellow);">0</span></div>
+          <div style="display:flex; gap:8px;">
+            <select id="tradeGiveSelect"></select>
+            <button type="button" class="btn-yellow" id="addGiveBtn" style="width:auto;">+</button>
+          </div>
+          <div id="tradeGiveList" class="small-muted">Пусто</div>
+        </div>
+        <div class="sub-box">
+          <div style="font-weight:700;">Я получаю: <span id="tradeGetSum" style="color:#4ade80;">0</span></div>
+          <div style="display:flex; gap:8px;">
+            <select id="tradeGetSelect"></select>
+            <button type="button" class="btn-yellow" id="addGetBtn" style="width:auto;">+</button>
+          </div>
+          <div id="tradeGetList" class="small-muted">Пусто</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div id="tradeResultText" style="font-weight:700;">Разница: 0</div>
+        <button type="button" class="btn-dark" id="clearTradeBtn">Очистить</button>
+      </div>
+    </section>
+
+    <!-- 4. РАЗДАЧИ -->
+    <section id="tab-giveaways" class="card-box hidden">
+      <div class="section-title">🎉 Раздачи</div>
+      <form id="gwForm" class="sub-box">
+        <input id="gwPrize" type="text" placeholder="Приз / юнит в раздаче..." required />
+        <div class="row-2">
+          <input id="gwMinutes" type="number" min="1" max="1440" value="5" placeholder="Минут" required />
+          <input id="gwWinners" type="number" min="1" max="20" value="1" placeholder="Победителей" required />
+        </div>
+        <button type="submit" class="btn-yellow">Создать раздачу</button>
+      </form>
+      <div id="gwGrid" class="grid-cards"></div>
+    </section>
+
+    <!-- 5. КОЛЕСО ФОРТУНЫ -->
+    <section id="tab-wheel" class="card-box hidden">
+      <div class="section-title">🎡 Колесо фортуны</div>
+      <div class="wheel-wrap">
         <div class="wheel-pointer"></div>
-        <canvas id="winnerWheelCanvas" class="wheel-canvas" width="300" height="300"></canvas>
-        <button id="spinWinnerWheelBtn" type="button" class="action-btn">🎲 Крутить колесо</button>
-        <div id="winnerWheelResult" class="winners-box hidden" style="width:100%; text-align:center;"></div>
+        <canvas id="wheelCanvas" class="wheel" width="260" height="260"></canvas>
+        <button type="button" class="btn-yellow" id="spinWheelBtn" style="width:auto; padding:10px 22px;">Крутить колесо</button>
+        <div id="wheelResult" class="muted" style="font-weight:700; color:var(--yellow);"></div>
       </div>
-    </div>
+      <div class="sub-box">
+        <div class="small-muted">Варианты (по одному на строку):</div>
+        <textarea id="wheelOptionsInput" rows="4">Удача x2
+Бонус юнит
+Попробуй ещё
+Редкий дроп
+Приз дня</textarea>
+      </div>
+    </section>
+
+    <!-- 6. ВИДЕО -->
+    <section id="tab-videos" class="card-box hidden">
+      <div class="section-title">🎬 Видео</div>
+      <form id="videoForm" class="sub-box">
+        <input id="videoTitle" type="text" placeholder="Название видео..." required />
+        <input id="videoUrl" type="text" placeholder="Ссылка на видео (YouTube или .mp4)..." required />
+        <button type="submit" class="btn-yellow">Добавить видео</button>
+      </form>
+      <div id="videosGrid" class="grid-cards"></div>
+    </section>
+
+    <!-- 7. ПОМОЩЬ / РЕЙДЫ / УРОВНИ / КУЛИНГ ГЕЙМ -->
+    <section id="tab-help" class="card-box hidden">
+      <div class="section-title">⚔️ Помощь / Рейды / Уровни / Кулинг гейм</div>
+      <form id="helpForm" class="sub-box">
+        <div class="row-2">
+          <select id="helpModeSelect">
+            <option value="RAID">Рейд</option>
+            <option value="LEVELS">Уровни (1–15)</option>
+            <option value="CULLING">Кулинг гейм</option>
+          </select>
+          <select id="helpStatusSelect">
+            <option value="Ищу пати">Ищу пати</option>
+            <option value="Собрано">Собрано</option>
+            <option value="Пройдено">Пройдено</option>
+          </select>
+        </div>
+
+        <div id="helpRaidRow">
+          <select id="helpRaidSelect">
+            <option value="РЕЙД СУКУНИ">РЕЙД СУКУНИ</option>
+            <option value="РЕЙД МЕГУНИ">РЕЙД МЕГУНИ</option>
+            <option value="РЕЙД ГОДЖО">РЕЙД ГОДЖО</option>
+            <option value="РЕЙД КЕНЗЯКУ">РЕЙД КЕНЗЯКУ</option>
+            <option value="РЕЙД ТОДЖИ">РЕЙД ТОДЖИ</option>
+            <option value="РЕЙД ПИНЯТИ">РЕЙД ПИНЯТИ</option>
+            <option value="РЕЙД КАЗИНО">РЕЙД КАЗИНО</option>
+          </select>
+        </div>
+
+        <div id="helpLevelsRow" class="row-2 hidden">
+          <select id="helpLevelNumSelect">
+            <option value="1">Уровень 1</option>
+            <option value="2">Уровень 2</option>
+            <option value="3">Уровень 3</option>
+            <option value="4">Уровень 4</option>
+            <option value="5">Уровень 5</option>
+            <option value="6">Уровень 6</option>
+            <option value="7">Уровень 7</option>
+            <option value="8">Уровень 8</option>
+            <option value="9">Уровень 9</option>
+            <option value="10">Уровень 10</option>
+            <option value="11">Уровень 11</option>
+            <option value="12">Уровень 12</option>
+            <option value="13">Уровень 13</option>
+            <option value="14">Уровень 14</option>
+            <option value="15">Уровень 15</option>
+          </select>
+          <select id="helpDiffSelect">
+            <option value="Обычный">Обычный</option>
+            <option value="Хард мод">Хард мод</option>
+          </select>
+        </div>
+
+        <div id="helpCullingRow" class="hidden">
+          <select id="helpCharSelect">
+            <option value="Хигурума">Хигурума</option>
+            <option value="Наоя">Наоя</option>
+            <option value="Кашимо">Кашимо</option>
+          </select>
+        </div>
+
+        <input id="helpNoteInput" type="text" maxlength="140" placeholder="Заметка или ник (необязательно)..." />
+        <button type="submit" class="btn-yellow">Отправить запрос</button>
+      </form>
+
+      <!-- 2. Фильтры по режимам и сложностям -->
+      <div class="filter-row" id="helpFilterRow">
+        <button type="button" class="filter-btn active" data-filter="ALL">Все</button>
+        <button type="button" class="filter-btn" data-filter="RAID">Рейды</button>
+        <button type="button" class="filter-btn" data-filter="LEVELS">Уровни (1–15)</button>
+        <button type="button" class="filter-btn" data-filter="NORMAL">Обычный</button>
+        <button type="button" class="filter-btn" data-filter="HARD">Хард мод</button>
+        <button type="button" class="filter-btn" data-filter="CULLING">Кулинг гейм</button>
+      </div>
+
+      <div id="helpGrid" class="grid-cards"></div>
+    </section>
+
+    <!-- 8. КОДЫ -->
+    <section id="tab-codes" class="card-box hidden">
+      <div class="section-title">💎 Коды</div>
+      <div id="codesGrid" class="grid-cards"></div>
+    </section>
+
+    <!-- 9. СОЗДАТЕЛИ -->
+    <section id="tab-creators" class="card-box hidden">
+      <div class="section-title"># Создатели</div>
+      <div class="item-card">
+        <span class="badge warn">СОЗДАТЕЛЬ</span>
+        <div style="font-weight:800;">Ryu Ishigori</div>
+        <div class="muted">Автор версии v1.1.2, комьюнити-хаба, чата и списков юнитов.</div>
+      </div>
+    </section>
+
+    <!-- 10. ВЕРСИЯ v1.1.2 -->
+    <section id="tab-version" class="card-box hidden">
+      <div class="section-title">📋 Версия v1.1.2</div>
+      <div class="muted">
+        • Общий чат с прикреплением юнита, редактированием и удалением своих сообщений.<br/>
+        • Профиль с ником, аватаром и био.<br/>
+        • Цены юнитов, калькулятор трейдов, раздачи, колесо фортуны, видео, помощь в рейдах и коды.
+      </div>
+    </section>
+
+    <!-- 11. ПОДДЕРЖКА -->
+    <section id="tab-support" class="card-box hidden">
+      <div class="section-title"><span class="sos-badge">SOS</span> Поддержка</div>
+      <form id="supportForm" class="sub-box">
+        <textarea id="supportText" rows="3" placeholder="Опишите проблему или вопрос..." required></textarea>
+        <button type="submit" class="btn-yellow">Отправить заявку</button>
+      </form>
+      <div id="supportSentMsg" class="small-muted hidden" style="color:var(--ok-text);">Заявка отправлена!</div>
+    </section>
+
+    <!-- 12. ЗАЯВКИ -->
+    <section id="tab-tickets" class="card-box hidden">
+      <div class="section-title">📩 Заявки</div>
+      <div id="ticketsGrid" class="grid-cards"></div>
+    </section>
   </div>
 
-  <div id="settingsModal" class="modal-backdrop hidden">
-    <div class="modal-card">
+  <!-- Модалка настроек профиля -->
+  <div id="profileModal" class="modal-bg hidden">
+    <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2 style="font-size:1.15rem;">⚙️ Настройки сайта и аккаунта</h2>
-        <button id="closeSettingsBtn" type="button" class="secondary-btn" style="padding:6px 10px;">✕</button>
+        <div class="section-title">⚙️ Настройки профиля</div>
+        <button type="button" class="btn-dark" id="closeProfileModalBtn">✕</button>
       </div>
       <div>
-        <div class="item-class" style="margin-bottom:6px;">ДИЗАЙН САЙТА</div>
-        <div class="theme-grid">
-          <button type="button" class="theme-option active" data-theme-choice="new">✨ Discord</button>
-          <button type="button" class="theme-option" data-theme-choice="old">🕰️ Тёмный</button>
-          <button type="button" class="theme-option" data-theme-choice="classic">📄 Светлый</button>
-        </div>
-      </div>
-      <div class="profile-preview">
-        <div id="previewAvatar" class="avatar-circle" style="width:48px; height:48px;">R</div>
-        <div>
-          <div id="previewName" style="font-weight:700;">Ryu Ishigori</div>
-          <div id="previewBio" class="subtitle" style="font-size:0.8rem;">Без био</div>
-        </div>
-      </div>
-      <div style="display:grid; gap:10px;">
-        <div>
-          <label class="subtitle" style="display:block; margin-bottom:4px;">Имя / Ник</label>
-          <input id="accNameInput" type="text" maxlength="32" placeholder="Введите имя или ник..." />
-        </div>
-        <div>
-          <label class="subtitle" style="display:block; margin-bottom:4px;">Фото / Аватар (ссылка или файл)</label>
-          <div style="display:flex; gap:8px; align-items:center;">
-            <input id="accAvatarInput" type="text" placeholder="https://... или выберите файл ниже" />
-            <button id="clearAvatarBtn" type="button" class="secondary-btn" style="padding:8px 10px; font-size:0.8rem;">Сбросить</button>
-          </div>
-          <input id="accAvatarFile" type="file" accept="image/*" style="margin-top:6px; padding:6px;" />
-        </div>
-        <div>
-          <label class="subtitle" style="display:block; margin-bottom:4px;">Био</label>
-          <textarea id="accBioInput" rows="2" maxlength="140" placeholder="Коротко о себе..."></textarea>
-        </div>
-      </div>
-      <div style="display:flex; gap:10px; justify-content:flex-end;">
-        <button id="cancelSettingsBtn" type="button" class="secondary-btn">Закрыть</button>
-        <button id="saveSettingsBtn" type="button" class="action-btn">Сохранить и закрыть</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="userProfileModal" class="modal-backdrop hidden">
-    <div class="modal-card" style="max-width:420px;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2 style="font-size:1.1rem;">👤 Профиль участника</h2>
-        <button id="closeUserProfileBtn" type="button" class="secondary-btn" style="padding:6px 10px;">✕</button>
-      </div>
-      <div class="profile-preview">
-        <div id="viewProfileAvatar" class="avatar-circle" style="width:54px; height:54px;">Г</div>
-        <div>
-          <div id="viewProfileNick" style="font-weight:800; font-size:1.05rem;">Гость</div>
-          <div id="viewProfileUpdated" class="subtitle" style="font-size:0.76rem;">—</div>
-        </div>
+        <div class="small-muted" style="margin-bottom:4px;">Никнейм</div>
+        <input id="profileNickInput" type="text" maxlength="32" placeholder="Ваш ник..." />
       </div>
       <div>
-        <div class="item-class" style="margin-bottom:4px;">БИО</div>
-        <div id="viewProfileBio" class="subtitle" style="color:var(--text); white-space:pre-line;">Без био</div>
+        <div class="small-muted" style="margin-bottom:4px;">Аватар (ссылка или файл)</div>
+        <input id="profileAvatarInput" type="text" placeholder="https://..." />
+        <input id="profileAvatarFile" type="file" accept="image/*" style="margin-top:6px; padding:6px;" />
       </div>
-      <div style="display:flex; justify-content:flex-end;">
-        <button id="okUserProfileBtn" type="button" class="action-btn">Закрыть</button>
+      <div>
+        <div class="small-muted" style="margin-bottom:4px;">Био</div>
+        <textarea id="profileBioInput" rows="2" maxlength="140" placeholder="О себе..."></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn-dark" id="cancelProfileModalBtn">Отмена</button>
+        <button type="button" class="btn-yellow" id="saveProfileBtn" style="width:auto;">Сохранить</button>
       </div>
     </div>
   </div>
 
-  <div id="editMsgModal" class="modal-backdrop hidden">
-    <div class="modal-card" style="max-width:440px;">
+  <!-- Модалка просмотра профиля участника -->
+  <div id="viewProfileModal" class="modal-bg hidden">
+    <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2 style="font-size:1.08rem;">✏️ Редактировать сообщение</h2>
-        <button id="closeEditMsgBtn" type="button" class="secondary-btn" style="padding:6px 10px;">✕</button>
+        <div class="section-title">👤 Профиль</div>
+        <button type="button" class="btn-dark" id="closeViewProfileBtn">✕</button>
       </div>
-      <textarea id="editMsgTextarea" rows="3" maxlength="400"></textarea>
-      <div style="display:flex; gap:8px; justify-content:flex-end;">
-        <button id="cancelEditMsgBtn" type="button" class="secondary-btn">Отмена</button>
-        <button id="saveEditMsgBtn" type="button" class="action-btn">Сохранить</button>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div id="viewAv" class="avatar">U</div>
+        <div>
+          <div id="viewNick" style="font-weight:800;"></div>
+          <div id="viewBio" class="muted"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка редактирования сообщения -->
+  <div id="editMsgModal" class="modal-bg hidden">
+    <div class="modal-box">
+      <div class="section-title">✏️ Редактировать сообщение</div>
+      <textarea id="editMsgInput" rows="3" maxlength="400"></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn-dark" id="cancelEditMsgBtn">Отмена</button>
+        <button type="button" class="btn-yellow" id="saveEditMsgBtn" style="width:auto;">Сохранить</button>
       </div>
     </div>
   </div>
@@ -965,742 +870,264 @@
     ];
 
     const DEFAULT_CODES = [
-      { code: "The2ndAnniversary", reward: "1,000 Anniversary Coins", status: "Активен" },
-      { code: "PinataTowerDefence", reward: "2,000 Gems", status: "Активен" },
-      { code: "SpinTheWheel", reward: "20 Anniversary Crystals", status: "Активен" }
+      { code: "The2ndAnniversary", reward: "1,000 Anniversary Coins", active: true },
+      { code: "PinataTowerDefence", reward: "2,000 Gems", active: true },
+      { code: "SpinTheWheel", reward: "20 Anniversary Crystals", active: true }
     ];
 
-    const CREATORS = [
-      {
-        name: "Ryu Ishigori",
-        role: "СОЗДАТЕЛЬ СЕРВЕРА",
-        desc: "Создатель проекта Группа стд(для фанатов) v1.1.5, раздач с колесом победителей, кодов и сообщества."
-      }
-    ];
+    const UID_KEY = "std_v112_uid";
+    const NICK_KEY = "std_v112_nick";
+    const AVATAR_KEY = "std_v112_avatar";
+    const BIO_KEY = "std_v112_bio";
 
-    const CHANNEL_META = {
-      prices: { title: "# 💎 | валюта-юнитов", sub: "Актуальные ценности юнитов и трейтов" },
-      trades: { title: "# 🐉 | трейд", sub: "Калькулятор обменов и списки Есть / Ищу" },
-      giveaways: { title: "# 🎉 | раздачи", sub: "Роздачи с колесом выбора победителей" },
-      chat: { title: "# •💬-чат", sub: "Общий чат участников" },
-      videos: { title: "# 🎬 | видосики", sub: "Видео участников сообщества" },
-      help: { title: "# ⚔️ | рейды-и-помощь", sub: "Рейды, уровни 1–15 и кулинг гейм" },
-      codes: { title: "# 💎 | коди", sub: "Рабочие промокоды" },
-      creators: { title: "# 🎁 | конкурсы", sub: "Создатели и конкурсы" },
-      updates: { title: "# ✨ | новости-по-стд", sub: "Новости обновления v1.1.5" },
-      info: { title: "# ❓ | информация", sub: "О сервере и разделах" },
-      rules: { title: "# 📜 | правила", sub: "Правила общения и обменов" },
-      support: { title: "# 🛒 | магазин-поддержка", sub: "Отправить обращение или баг-репорт" },
-      tickets: { title: "# ❔ | вопросы-для-меня", sub: "Список отправленных обращений" }
-    };
-
-    const USER_KEY = "std_exclusive_uid_v3";
-    const NICK_KEY = "std_exclusive_nick_v3";
-    const AVATAR_KEY = "std_exclusive_avatar_v1";
-    const BIO_KEY = "std_exclusive_bio_v1";
-    const THEME_KEY = "std_exclusive_theme_v1";
-    const FAV_KEY = "std_exclusive_favs_v1";
-    const HAVE_KEY = "std_exclusive_have_v1";
-    const WANT_KEY = "std_exclusive_want_v1";
-
-    function escapeHtml(str) {
-      return String(str || "")
+    function esc(s) {
+      return String(s || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    function getUserId() {
-      let id = localStorage.getItem(USER_KEY);
+    function getUid() {
+      let id = localStorage.getItem(UID_KEY);
       if (!id) {
         id = "u_" + Math.random().toString(36).slice(2, 10);
-        localStorage.setItem(USER_KEY, id);
+        localStorage.setItem(UID_KEY, id);
       }
       return id;
     }
 
-    function getUserNick() {
-      return (localStorage.getItem(NICK_KEY) || "").trim() || "Ryu Ishigori";
+    function getNick() {
+      return (localStorage.getItem(NICK_KEY) || "").trim() || "Игрок";
     }
 
-    function renderAvatarEl(el, name, avatarUrl) {
+    function setAvatarContent(el, nick, url) {
       if (!el) return;
-      const cleanUrl = (avatarUrl || "").trim();
-      if (cleanUrl) {
+      const clean = (url || "").trim();
+      if (clean) {
         const img = document.createElement("img");
-        img.src = cleanUrl;
-        img.alt = name || "Аватар";
-        img.onerror = () => { el.textContent = (name || "R").slice(0, 1).toUpperCase(); };
+        img.src = clean;
+        img.alt = nick;
+        img.onerror = () => { el.textContent = (nick || "И").slice(0, 1).toUpperCase(); };
         el.innerHTML = "";
         el.appendChild(img);
       } else {
-        el.textContent = (name || "R").slice(0, 1).toUpperCase();
+        el.textContent = (nick || "И").slice(0, 1).toUpperCase();
       }
     }
 
-    function syncProfileUI() {
-      const nick = getUserNick();
-      const bio = (localStorage.getItem(BIO_KEY) || "").trim();
-      const avatar = (localStorage.getItem(AVATAR_KEY) || "").trim();
-
-      document.getElementById("currentNickLabel").textContent = nick;
-      document.getElementById("headerBioLabel").textContent = bio || "Не беспокоить";
-      renderAvatarEl(document.getElementById("headerAvatar"), nick, avatar);
-
-      document.getElementById("gwAuthor").value = nick;
-      document.getElementById("supNick").value = nick;
-    }
-
-    function applyTheme(themeName) {
-      const valid = ["new", "old", "classic"].includes(themeName) ? themeName : "new";
-      document.body.setAttribute("data-theme", valid);
-      localStorage.setItem(THEME_KEY, valid);
-      document.querySelectorAll(".theme-option").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.themeChoice === valid);
-      });
-    }
-
-    let draftTheme = localStorage.getItem(THEME_KEY) || "new";
-
-    function updateModalPreview() {
-      const name = document.getElementById("accNameInput").value.trim() || "Ryu Ishigori";
-      const bio = document.getElementById("accBioInput").value.trim() || "Без био";
-      const avatar = document.getElementById("accAvatarInput").value.trim();
-      document.getElementById("previewName").textContent = name;
-      document.getElementById("previewBio").textContent = bio;
-      renderAvatarEl(document.getElementById("previewAvatar"), name, avatar);
-    }
-
-    function openSettingsModal() {
-      draftTheme = localStorage.getItem(THEME_KEY) || "new";
-      document.getElementById("accNameInput").value = localStorage.getItem(NICK_KEY) || "";
-      document.getElementById("accAvatarInput").value = localStorage.getItem(AVATAR_KEY) || "";
-      document.getElementById("accBioInput").value = localStorage.getItem(BIO_KEY) || "";
-      document.getElementById("accAvatarFile").value = "";
-      document.querySelectorAll(".theme-option").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.themeChoice === draftTheme);
-      });
-      updateModalPreview();
-      document.getElementById("settingsModal").classList.remove("hidden");
-    }
-
-    function closeSettingsModal() {
-      applyTheme(localStorage.getItem(THEME_KEY) || "new");
-      document.getElementById("settingsModal").classList.add("hidden");
-    }
-
-    let units = [...DEFAULT_UNITS];
-    let codes = [...DEFAULT_CODES];
-    let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
-    let haveList = JSON.parse(localStorage.getItem(HAVE_KEY) || "[]");
-    let wantList = JSON.parse(localStorage.getItem(WANT_KEY) || "[]");
-    let onlyFavs = false;
-    let giveItems = [];
-    let getItems = [];
-    let giveaways = {};
-    let onlineUsers = {};
-    let supportTickets = {};
-    let chatMessages = {};
-    let userProfiles = {};
-    let videosList = {};
-    let helpRequests = {};
-    let selectedChatMsgId = null;
-    let editingChatMsgId = null;
-    let currentHelpMode = "RAID";
-    let currentHelpFilter = "ALL";
-    let lastDbText = "Локальный режим";
-
-    function updateStatusBadge() {
-      const el = document.getElementById("dbStatusText");
-      if (el) el.textContent = lastDbText;
-    }
-
-    window.openTab = function(tab) {
-      const targetTab = CHANNEL_META[tab] ? tab : "prices";
-      document.querySelectorAll(".chan-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === targetTab);
-      });
-      Object.keys(CHANNEL_META).forEach(t => {
-        const sec = document.getElementById("tab-" + t);
-        if (sec) sec.classList.toggle("hidden", t !== targetTab);
-      });
-      const meta = CHANNEL_META[targetTab];
-      document.getElementById("activeChannelTitle").textContent = meta.title;
-      document.getElementById("activeChannelSub").innerHTML = `${escapeHtml(meta.sub)} • База: <strong id="dbStatusText">${escapeHtml(lastDbText)}</strong>`;
-    };
-
-    document.querySelectorAll(".chan-btn").forEach(btn => {
-      btn.addEventListener("click", () => openTab(btn.dataset.tab));
-    });
-
-    async function safeDb(path, method = "GET", body = null) {
+    async function db(path, method = "GET", body = null) {
       try {
-        const base = FIREBASE_DB_URL.replace(/\/+$/, "");
         const opts = { method, headers: { "Content-Type": "application/json" } };
         if (body !== null) opts.body = JSON.stringify(body);
-        const res = await fetch(`${base}/${path}.json`, opts);
-        if (!res.ok) return { ok: false, data: null };
-        const data = await res.json();
+        const r = await fetch(`${FIREBASE_DB_URL}/${path}.json`, opts);
+        if (!r.ok) return { ok: false, data: null };
+        const data = await r.json();
         return { ok: true, data };
       } catch {
         return { ok: false, data: null };
       }
     }
 
-    function parseNum(str) {
-      const clean = String(str || "0").replace(/,/g, "").replace(/\s+/g, "").trim().toUpperCase();
-      if (!clean || clean === "STABLE") return 0;
-      if (clean.endsWith("K")) return parseFloat(clean.slice(0, -1)) * 1000 || 0;
-      if (clean.endsWith("M")) return parseFloat(clean.slice(0, -1)) * 1000000 || 0;
-      return parseFloat(clean) || 0;
+    function parseVal(v) {
+      const s = String(v || "0").replace(/,/g, "").replace(/\s+/g, "").trim().toUpperCase();
+      if (!s || s === "STABLE") return 0;
+      if (s.endsWith("K")) return parseFloat(s.slice(0, -1)) * 1000 || 0;
+      if (s.endsWith("M")) return parseFloat(s.slice(0, -1)) * 1000000 || 0;
+      return parseFloat(s) || 0;
     }
 
-    function populateUnitSelectors() {
-      const opts = units.map((u, idx) => `<option value="${idx}">${escapeHtml(u.name)} (${escapeHtml(u.rawValue)})</option>`).join("");
-      ["giveUnitSelect", "getUnitSelect", "haveUnitSelect", "wantUnitSelect"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = opts;
+    let chatMsgs = {};
+    let giveaways = {};
+    let videos = {};
+    let helps = {};
+    let tickets = {};
+    let selectedMsgId = null;
+    let editingMsgId = null;
+    let giveTrade = [];
+    let getTrade = [];
+    let currentHelpFilter = "ALL";
+
+    function switchTab(tab) {
+      document.querySelectorAll("#navPills .nav-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
       });
+      document.querySelectorAll("section[id^='tab-']").forEach(sec => {
+        sec.classList.toggle("hidden", sec.id !== "tab-" + tab);
+      });
+      if (tab === "wheel") drawWheel();
     }
 
-    window.toggleFavorite = function(name) {
-      if (favorites.includes(name)) favorites = favorites.filter(x => x !== name);
-      else favorites.push(name);
-      localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
-      renderPrices();
-    };
+    document.querySelectorAll("#navPills .nav-pill").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    function fillUnitSelects() {
+      const attachEl = document.getElementById("attachUnitSelect");
+      attachEl.innerHTML = `<option value="">— Прикрепить юнита к с</option>` +
+        DEFAULT_UNITS.map(u => `<option value="${esc(u.name)} (${esc(u.rawValue)})">${esc(u.name)} — ${esc(u.rawValue)}</option>`).join("");
+
+      const tradeOpts = DEFAULT_UNITS.map((u, i) => `<option value="${i}">${esc(u.name)} (${esc(u.rawValue)})</option>`).join("");
+      document.getElementById("tradeGiveSelect").innerHTML = tradeOpts;
+      document.getElementById("tradeGetSelect").innerHTML = tradeOpts;
+    }
 
     function renderPrices() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const cls = document.getElementById("classFilter").value;
-      const trd = document.getElementById("trendFilter").value;
-      const sort = document.getElementById("sortFilter").value;
+      const q = document.getElementById("priceSearch").value.trim().toLowerCase();
+      const cls = document.getElementById("priceClassFilter").value;
+      document.getElementById("countPrices").textContent = String(DEFAULT_UNITS.length);
 
-      const list = units.map(u => {
-        const cur = parseNum(u.rawValue);
-        const prev = parseNum(u.prevRaw);
-        const trend = cur > prev ? "UP" : cur < prev ? "DOWN" : "FLAT";
-        const isFav = favorites.includes(u.name);
-        return { ...u, cur, trend, isFav };
-      }).filter(u => {
-        if (onlyFavs && !u.isFav) return false;
-        if (q && !u.name.toLowerCase().includes(q) && !u.className.toLowerCase().includes(q)) return false;
+      const list = DEFAULT_UNITS.filter(u => {
         if (cls !== "ALL" && u.className !== cls) return false;
-        if (trd !== "ALL" && u.trend !== trd) return false;
+        if (q && !u.name.toLowerCase().includes(q) && !u.className.toLowerCase().includes(q)) return false;
         return true;
       });
 
-      if (sort === "PRICE_DESC") list.sort((a, b) => b.cur - a.cur);
-      else if (sort === "PRICE_ASC") list.sort((a, b) => a.cur - b.cur);
-      else if (sort === "NAME_ASC") list.sort((a, b) => a.name.localeCompare(b.name, "en"));
-
-      document.getElementById("unitsCount").textContent = String(units.length);
       document.getElementById("pricesGrid").innerHTML = list.map(u => {
-        const badgeClass = u.trend === "UP" ? "up" : u.trend === "DOWN" ? "down" : "flat";
-        const badgeText = u.trend === "UP" ? "▲ Поднялась" : u.trend === "DOWN" ? "▼ Упала" : "— Без изменений";
-        const safeName = u.name.replace(/'/g, "\\'");
+        const cur = parseVal(u.rawValue);
+        const prev = parseVal(u.prevRaw);
+        const tr = cur > prev ? ["up", "▲ Рост"] : cur < prev ? ["down", "▼ Падение"] : ["flat", "— Стабильно"];
         return `
-          <article class="item-card">
-            <div class="item-top">
-              <div>
-                <div class="item-class">${escapeHtml(u.className)}</div>
-                <div class="item-name">${escapeHtml(u.name)}</div>
-              </div>
-              <div style="display:flex; gap:6px; align-items:center;">
-                <button type="button" class="fav-btn ${u.isFav ? "active" : ""}" onclick="toggleFavorite('${safeName}')">${u.isFav ? "★" : "☆"}</button>
-                <span class="badge ${badgeClass}">${badgeText}</span>
-              </div>
+          <div class="item-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <span class="small-muted">${esc(u.className)}</span>
+              <span class="badge ${tr[0]}">${tr[1]}</span>
             </div>
-            <div class="item-bottom">
-              <div class="value-price">${escapeHtml(u.rawValue)}</div>
-              <div class="prev-price">Было: ${escapeHtml(u.prevRaw)}</div>
-            </div>
-          </article>
+            <div style="font-weight:700;">${esc(u.name)}</div>
+            <div class="price-val">${esc(u.rawValue)}</div>
+            <div class="small-muted">Было: ${esc(u.prevRaw)}</div>
+          </div>
         `;
       }).join("");
-    }
-
-    function renderHaveWantLists() {
-      document.getElementById("haveList").innerHTML = haveList.map((u, i) => `
-        <div class="trade-chip">
-          <span>${escapeHtml(u.name)} (${escapeHtml(u.rawValue)})</span>
-          <button type="button" class="danger-btn" style="padding:4px 8px;" onclick="removeHaveWant('have', ${i})">×</button>
-        </div>
-      `).join("") || `<div class="subtitle">Пока пусто</div>`;
-
-      document.getElementById("wantList").innerHTML = wantList.map((u, i) => `
-        <div class="trade-chip">
-          <span>${escapeHtml(u.name)} (${escapeHtml(u.rawValue)})</span>
-          <button type="button" class="danger-btn" style="padding:4px 8px;" onclick="removeHaveWant('want', ${i})">×</button>
-        </div>
-      `).join("") || `<div class="subtitle">Пока пусто</div>`;
-    }
-
-    window.removeHaveWant = function(kind, idx) {
-      if (kind === "have") {
-        haveList.splice(idx, 1);
-        localStorage.setItem(HAVE_KEY, JSON.stringify(haveList));
-      } else {
-        wantList.splice(idx, 1);
-        localStorage.setItem(WANT_KEY, JSON.stringify(wantList));
-      }
-      renderHaveWantLists();
-    };
-
-    function formatShortNum(num) {
-      const abs = Math.abs(num);
-      const sign = num < 0 ? "-" : "";
-      if (!abs) return "0";
-      if (abs >= 1000000) return sign + (abs / 1000000).toFixed(2).replace(/\.?0+$/, "") + "M (" + Math.round(abs).toLocaleString("ru-RU") + ")";
-      if (abs >= 1000) return sign + (abs / 1000).toFixed(2).replace(/\.?0+$/, "") + "K (" + Math.round(abs).toLocaleString("ru-RU") + ")";
-      return sign + abs.toLocaleString("ru-RU");
     }
 
     function renderTrades() {
-      const giveSum = giveItems.reduce((s, item) => s + parseNum(item.rawValue), 0);
-      const getSum = getItems.reduce((s, item) => s + parseNum(item.rawValue), 0);
-      const diff = getSum - giveSum;
-
-      document.getElementById("giveTotalDisplay").textContent = formatShortNum(giveSum);
-      document.getElementById("getTotalDisplay").textContent = formatShortNum(getSum);
-
-      const diffEl = document.getElementById("tradeDiffDisplay");
-      if (giveItems.length === 0 && getItems.length === 0) {
-        diffEl.textContent = "0";
-        diffEl.style.color = "var(--gold)";
-      } else {
-        diffEl.textContent = (diff > 0 ? "+" : "") + formatShortNum(diff);
-        diffEl.style.color = diff > 0 ? "#22c55e" : diff < 0 ? "#ef4444" : "var(--gold)";
-      }
-
-      const verdictEl = document.getElementById("tradeVerdictDisplay");
-      if (giveItems.length === 0 && getItems.length === 0) {
-        verdictEl.textContent = "Добавь юнитов";
-        verdictEl.style.color = "var(--muted)";
-      } else if (getSum > giveSum * 1.05 || (giveSum === 0 && getSum > 0)) {
-        verdictEl.textContent = "Выгодный трейд (W)";
-        verdictEl.style.color = "#22c55e";
-      } else if (getSum < giveSum * 0.95 || (getSum === 0 && giveSum > 0)) {
-        verdictEl.textContent = "В минус (L)";
-        verdictEl.style.color = "#ef4444";
-      } else {
-        verdictEl.textContent = "Равный обмен (F)";
-        verdictEl.style.color = "var(--gold)";
-      }
-
-      document.getElementById("giveList").innerHTML = giveItems.map((u, i) => `
-        <div class="trade-chip">
-          <span>${escapeHtml(u.name)} (${escapeHtml(u.rawValue)})</span>
-          <button type="button" class="danger-btn" style="padding:4px 8px;" onclick="removeTradeItem('give', ${i})">×</button>
-        </div>
-      `).join("") || `<div class="subtitle">Пусто</div>`;
-
-      document.getElementById("getList").innerHTML = getItems.map((u, i) => `
-        <div class="trade-chip">
-          <span>${escapeHtml(u.name)} (${escapeHtml(u.rawValue)})</span>
-          <button type="button" class="danger-btn" style="padding:4px 8px;" onclick="removeTradeItem('get', ${i})">×</button>
-        </div>
-      `).join("") || `<div class="subtitle">Пусто</div>`;
-
-      renderHaveWantLists();
+      const sumGive = giveTrade.reduce((a, b) => a + parseVal(b.rawValue), 0);
+      const sumGet = getTrade.reduce((a, b) => a + parseVal(b.rawValue), 0);
+      document.getElementById("tradeGiveSum").textContent = sumGive.toLocaleString("ru-RU");
+      document.getElementById("tradeGetSum").textContent = sumGet.toLocaleString("ru-RU");
+      const diff = sumGet - sumGive;
+      document.getElementById("tradeResultText").textContent = `Разница: ${diff > 0 ? "+" : ""}${diff.toLocaleString("ru-RU")}`;
+      document.getElementById("tradeGiveList").textContent = giveTrade.map(x => `${x.name} (${x.rawValue})`).join(", ") || "Пусто";
+      document.getElementById("tradeGetList").textContent = getTrade.map(x => `${x.name} (${x.rawValue})`).join(", ") || "Пусто";
     }
 
-    window.removeTradeItem = function(side, idx) {
-      if (side === "give") giveItems.splice(idx, 1);
-      else getItems.splice(idx, 1);
-      renderTrades();
-    };
-
-    const wwModal = document.getElementById("winnerWheelModal");
-    const wwCanvas = document.getElementById("winnerWheelCanvas");
-    const wwCtx = wwCanvas.getContext("2d");
-    const wheelColors = ["#5865f2", "#f59e0b", "#22c55e", "#ec4899", "#06b6d4", "#8b5cf6", "#ef4444", "#eab308"];
-    let activeWheelGwId = null;
-    let wwPool = [];
-    let wwAngle = 0;
-    let wwSpinning = false;
-
-    function drawWinnerWheel() {
-      const list = wwPool.length ? wwPool : ["Участник 1", "Участник 2"];
-      const n = list.length;
-      const cx = wwCanvas.width / 2;
-      const cy = wwCanvas.height / 2;
-      const r = Math.min(cx, cy) - 6;
-      const step = (Math.PI * 2) / n;
-
-      wwCtx.clearRect(0, 0, wwCanvas.width, wwCanvas.height);
-      for (let i = 0; i < n; i++) {
-        const start = wwAngle + i * step;
-        const end = start + step;
-        wwCtx.beginPath();
-        wwCtx.moveTo(cx, cy);
-        wwCtx.arc(cx, cy, r, start, end);
-        wwCtx.closePath();
-        wwCtx.fillStyle = wheelColors[i % wheelColors.length];
-        wwCtx.fill();
-        wwCtx.strokeStyle = "rgba(0,0,0,0.35)";
-        wwCtx.lineWidth = 2;
-        wwCtx.stroke();
-
-        wwCtx.save();
-        wwCtx.translate(cx, cy);
-        wwCtx.rotate(start + step / 2);
-        wwCtx.textAlign = "right";
-        wwCtx.fillStyle = "#ffffff";
-        wwCtx.font = "bold 12px system-ui, sans-serif";
-        const label = list[i].length > 15 ? list[i].slice(0, 14) + "…" : list[i];
-        wwCtx.fillText(label, r - 12, 4);
-        wwCtx.restore();
-      }
-    }
-
-    window.openGiveawayWheel = function(gwId) {
-      const gw = giveaways[gwId];
-      if (!gw) return;
-      activeWheelGwId = gwId;
-      const parts = Object.values(gw.participants || {}).filter(Boolean);
-      wwPool = parts.length ? parts : [gw.author || "Участник"];
-      wwAngle = 0;
-      wwSpinning = false;
-      document.getElementById("winnerWheelTitle").textContent = `Роздача: «${gw.text}» • Участников: ${wwPool.length}`;
-      document.getElementById("winnerWheelResult").classList.add("hidden");
-      drawWinnerWheel();
-      wwModal.classList.remove("hidden");
-    };
-
-    document.getElementById("closeWinnerWheelBtn").addEventListener("click", () => wwModal.classList.add("hidden"));
-
-    document.getElementById("spinWinnerWheelBtn").addEventListener("click", async () => {
-      if (wwSpinning || !activeWheelGwId || !giveaways[activeWheelGwId]) return;
-      const gw = giveaways[activeWheelGwId];
-      const parts = Object.values(gw.participants || {}).filter(Boolean);
-      const pool = parts.length ? parts : [gw.author || "Участник"];
-      wwPool = pool;
-      wwSpinning = true;
-
-      const extraTurns = (5 + Math.random() * 4) * Math.PI * 2;
-      const startAngle = wwAngle;
-      const targetAngle = startAngle + extraTurns;
-      const duration = 3200;
-      const startTime = performance.now();
-      const step = (Math.PI * 2) / pool.length;
-
-      function animate(now) {
-        const t = Math.min(1, (now - startTime) / duration);
-        const eased = 1 - Math.pow(1 - t, 3);
-        wwAngle = startAngle + (targetAngle - startAngle) * eased;
-        drawWinnerWheel();
-
-        if (t < 1) {
-          requestAnimationFrame(animate);
-        } else {
-          wwSpinning = false;
-          const pointerAngle = (Math.PI * 1.5 - wwAngle) % (Math.PI * 2);
-          const norm = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
-          const winIdx = Math.floor(norm / step) % pool.length;
-          const winnerName = pool[winIdx];
-
-          gw.finished = true;
-          gw.winners = [winnerName];
-          const resBox = document.getElementById("winnerWheelResult");
-          resBox.classList.remove("hidden");
-          resBox.innerHTML = `🏆 Победитель: <strong>${escapeHtml(winnerName)}</strong>!`;
-          renderGiveaways();
-          safeDb(`giveaways/${activeWheelGwId}`, "PATCH", { finished: true, winners: [winnerName] });
-        }
-      }
-      requestAnimationFrame(animate);
+    document.getElementById("addGiveBtn").addEventListener("click", () => {
+      const i = parseInt(document.getElementById("tradeGiveSelect").value, 10);
+      if (DEFAULT_UNITS[i]) { giveTrade.push(DEFAULT_UNITS[i]); renderTrades(); }
+    });
+    document.getElementById("addGetBtn").addEventListener("click", () => {
+      const i = parseInt(document.getElementById("tradeGetSelect").value, 10);
+      if (DEFAULT_UNITS[i]) { getTrade.push(DEFAULT_UNITS[i]); renderTrades(); }
+    });
+    document.getElementById("clearTradeBtn").addEventListener("click", () => {
+      giveTrade = []; getTrade = []; renderTrades();
     });
 
-    function pickWinnersWeighted(participantsObj, weightsObj, count) {
-      const pool = Object.entries(participantsObj || {}).map(([uid, nick]) => ({
-        uid,
-        nick,
-        weight: Math.max(1, Number((weightsObj || {})[uid]) || 1)
-      }));
-      const winners = [];
-      const n = Math.min(count, pool.length);
-      for (let i = 0; i < n; i++) {
-        const totalWeight = pool.reduce((sum, item) => sum + item.weight, 0);
-        let rnd = Math.random() * totalWeight;
-        let chosenIdx = 0;
-        for (let j = 0; j < pool.length; j++) {
-          rnd -= pool[j].weight;
-          if (rnd <= 0) { chosenIdx = j; break; }
-        }
-        winners.push(pool.splice(chosenIdx, 1)[0].nick);
-      }
-      return winners;
-    }
-
-    function formatLeft(ms) {
-      if (ms <= 0) return "Завершена";
-      const sec = Math.floor(ms / 1000);
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${m}м ${String(s).padStart(2, "0")}с`;
-    }
-
-    async function publishCurrentProfile() {
-      const uid = getUserId();
-      const nick = getUserNick();
-      const bio = (localStorage.getItem(BIO_KEY) || "").trim();
-      const avatar = (localStorage.getItem(AVATAR_KEY) || "").trim();
-      const safeAvatar = avatar.length < 250000 ? avatar : "";
-      userProfiles[uid] = { nick, bio, avatar: safeAvatar, updatedAt: Date.now() };
-      await safeDb(`profiles/${uid}`, "PUT", userProfiles[uid]);
-    }
-
-    async function sendHeartbeat() {
-      const uid = getUserId();
-      await safeDb(`online/${uid}`, "PUT", { nick: getUserNick(), lastSeen: Date.now() });
-    }
-
-    async function syncFromCloud() {
-      const [gwRes, onlineRes, ticketsRes, chatRes, profilesRes, vidsRes, helpRes] = await Promise.all([
-        safeDb("giveaways"),
-        safeDb("online"),
-        safeDb("support_tickets"),
-        safeDb("chat_messages"),
-        safeDb("profiles"),
-        safeDb("videos"),
-        safeDb("help_requests")
-      ]);
-
-      const anyOk = gwRes.ok || onlineRes.ok || ticketsRes.ok || chatRes.ok || profilesRes.ok || vidsRes.ok || helpRes.ok;
-      if (anyOk) {
-        if (gwRes.data) giveaways = gwRes.data;
-        if (ticketsRes.data) supportTickets = ticketsRes.data;
-        if (chatRes.data) chatMessages = chatRes.data;
-        if (profilesRes.data) userProfiles = profilesRes.data;
-        if (vidsRes.data) videosList = vidsRes.data;
-        if (helpRes.data) helpRequests = helpRes.data;
-
-        const now = Date.now();
-        const activeOnline = {};
-        for (const [uid, info] of Object.entries(onlineRes.data || {})) {
-          if (info && info.lastSeen && now - info.lastSeen < 35000) activeOnline[uid] = info;
-        }
-        onlineUsers = activeOnline;
-        document.getElementById("onlineCountSidebar").textContent = String(Math.max(1, Object.keys(onlineUsers).length));
-
-        for (const [id, gw] of Object.entries(giveaways)) {
-          if (gw && !gw.finished && now >= gw.endsAt) {
-            const winners = pickWinnersWeighted(gw.participants, gw.weights, gw.winnersCount);
-            gw.finished = true;
-            gw.winners = winners;
-            safeDb(`giveaways/${id}`, "PATCH", { finished: true, winners });
-          }
-        }
-
-        const time = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        lastDbText = `Онлайн (${time})`;
-      } else {
-        lastDbText = "Локальный режим";
-      }
-
-      updateStatusBadge();
-      renderGiveaways();
-      renderTickets();
-      renderChat();
-      renderVideos();
-      renderHelp();
-    }
-
-    window.copyWinners = function(id, btn) {
-      const gw = giveaways[id];
-      if (!gw || !Array.isArray(gw.winners) || !gw.winners.length) return;
-      const text = `В розыгрыше «${gw.text}» победил(и) и получает приз: ${gw.winners.join(", ")}`;
-      navigator.clipboard?.writeText(text).catch(() => {});
-      const prev = btn.textContent;
-      btn.textContent = "Скопировано!";
-      setTimeout(() => { btn.textContent = prev; }, 1200);
-    };
-
-    function renderGiveaways() {
-      const myId = getUserId();
-      const entries = Object.entries(giveaways || {})
-        .filter(([, gw]) => gw && gw.text)
-        .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
-
-      document.getElementById("gwCount").textContent = String(entries.length);
-      document.getElementById("railGwCount").textContent = String(entries.length);
-      const grid = document.getElementById("gwGrid");
-      const bannerEl = document.getElementById("latestWinnerBanner");
-
-      const finishedWithWinners = entries.find(([, gw]) => gw.finished && Array.isArray(gw.winners) && gw.winners.length > 0);
-      if (finishedWithWinners) {
-        const [, fgw] = finishedWithWinners;
-        bannerEl.classList.remove("hidden");
-        bannerEl.innerHTML = `🎉 <strong>Победитель:</strong> в розыгрыше «${escapeHtml(fgw.text)}» победил(и): <strong>${escapeHtml(fgw.winners.join(", "))}</strong>!`;
-      } else {
-        bannerEl.classList.add("hidden");
-      }
-
-      if (!entries.length) {
-        grid.innerHTML = `<div class="item-card"><div class="subtitle">Пока нет активных роздач. Создай первую выше!</div></div>`;
-        return;
-      }
-
-      grid.innerHTML = entries.map(([id, gw]) => {
-        const isCreator = gw.creatorId === myId;
-        const participants = gw.participants || {};
-        const joined = Boolean(participants[myId]);
-        const count = Object.keys(participants).length;
-        const leftText = gw.finished ? "Завершена" : `Осталось: ${formatLeft(gw.endsAt - Date.now())}`;
-        const wheelBtn = `<button type="button" class="warn-btn" onclick="openGiveawayWheel('${id}')">🎡 Колесо победителей</button>`;
-
-        let actionBlock = "";
-        if (gw.finished) {
-          const wList = Array.isArray(gw.winners) && gw.winners.length ? gw.winners.join(", ") : "никто не участвовал";
-          const copyBtn = Array.isArray(gw.winners) && gw.winners.length
-            ? `<button type="button" class="secondary-btn" onclick="copyWinners('${id}', this)">Копировать</button>`
-            : "";
-          actionBlock = `<div class="winners-box" style="width:100%;">🎁 <strong>Победитель:</strong> ${escapeHtml(wList)}</div>${wheelBtn}${copyBtn}`;
-        } else if (isCreator) {
-          actionBlock = `<div class="creator-note">Вы создатель</div>${wheelBtn}`;
-        } else {
-          actionBlock = `<button type="button" class="${joined ? "secondary-btn" : "action-btn"}" onclick="toggleJoin('${id}')">${joined ? "Выйти" : "Участвовать"}</button>${wheelBtn}`;
-        }
-
-        const deleteBtn = isCreator ? `<button type="button" class="danger-btn" onclick="deleteGiveaway('${id}')">Удалить</button>` : "";
-
-        return `
-          <article class="item-card">
-            <div>
-              <div class="item-class">Создал: ${escapeHtml(gw.author)} • ${leftText}</div>
-              <div class="item-name" style="margin-top:4px; white-space:pre-line;">${escapeHtml(gw.text)}</div>
-            </div>
-            <div class="gw-meta">
-              <span>Победителей: <strong>${gw.winnersCount}</strong></span>
-              <span>Участников: <strong>${count}</strong></span>
-            </div>
-            <div class="gw-actions">
-              ${actionBlock}
-              ${deleteBtn}
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function formatChatTime(ts) {
+    function fmtTime(ts) {
       if (!ts) return "";
       const d = new Date(ts);
-      return `${d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit" })} ${d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}`;
+      return d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
     }
 
-    window.selectChatMessage = function(e, msgId, isMine) {
+    window.onChatItemClick = function(e, id, isMine) {
       if (e.target.closest("button")) return;
-      selectedChatMsgId = (isMine && selectedChatMsgId !== msgId) ? msgId : null;
+      if (!isMine) return;
+      selectedMsgId = selectedMsgId === id ? null : id;
       renderChat();
     };
 
-    window.openUserProfile = function(uid, fallbackNick, fallbackAvatar, fallbackBio, ts) {
-      const prof = userProfiles[uid] || {};
-      const nick = (prof.nick || fallbackNick || "Гость").trim();
-      const bio = (prof.bio || fallbackBio || "").trim() || "Пользователь не добавил био.";
-      const avatar = (prof.avatar || fallbackAvatar || "").trim();
-
-      document.getElementById("viewProfileNick").textContent = nick;
-      document.getElementById("viewProfileBio").textContent = bio;
-      document.getElementById("viewProfileUpdated").textContent = ts ? `Сообщение: ${formatChatTime(ts)}` : "Профиль участника";
-      renderAvatarEl(document.getElementById("viewProfileAvatar"), nick, avatar);
-      document.getElementById("userProfileModal").classList.remove("hidden");
+    window.openAuthorCard = function(nick, bio, avatar) {
+      document.getElementById("viewNick").textContent = nick || "Игрок";
+      document.getElementById("viewBio").textContent = bio || "Без био";
+      setAvatarContent(document.getElementById("viewAv"), nick || "И", avatar || "");
+      document.getElementById("viewProfileModal").classList.remove("hidden");
     };
 
-    window.startEditChatMessage = function(msgId) {
-      const msg = chatMessages[msgId];
-      if (!msg || msg.senderId !== getUserId()) return;
-      editingChatMsgId = msgId;
-      document.getElementById("editMsgTextarea").value = msg.text || "";
+    window.beginEditMsg = function(id) {
+      const m = chatMsgs[id];
+      if (!m || m.uid !== getUid()) return;
+      editingMsgId = id;
+      document.getElementById("editMsgInput").value = m.text || "";
       document.getElementById("editMsgModal").classList.remove("hidden");
     };
 
-    window.deleteChatMessage = async function(msgId) {
-      const msg = chatMessages[msgId];
-      if (!msg || msg.senderId !== getUserId()) return;
-      delete chatMessages[msgId];
-      if (selectedChatMsgId === msgId) selectedChatMsgId = null;
+    window.removeMsg = async function(id) {
+      const m = chatMsgs[id];
+      if (!m || m.uid !== getUid()) return;
+      delete chatMsgs[id];
+      if (selectedMsgId === id) selectedMsgId = null;
       renderChat();
-      await safeDb(`chat_messages/${msgId}`, "DELETE");
+      await db(`chat_messages/${id}`, "DELETE");
     };
 
     document.getElementById("saveEditMsgBtn").addEventListener("click", async () => {
-      if (!editingChatMsgId || !chatMessages[editingChatMsgId]) return;
-      const nextText = document.getElementById("editMsgTextarea").value.trim();
-      if (!nextText) return;
-      chatMessages[editingChatMsgId].text = nextText;
-      chatMessages[editingChatMsgId].edited = true;
-      const idToSave = editingChatMsgId;
-      editingChatMsgId = null;
+      if (!editingMsgId || !chatMsgs[editingMsgId]) return;
+      const txt = document.getElementById("editMsgInput").value.trim();
+      if (!txt) return;
+      chatMsgs[editingMsgId].text = txt;
+      chatMsgs[editingMsgId].edited = true;
+      const target = editingMsgId;
+      editingMsgId = null;
       document.getElementById("editMsgModal").classList.add("hidden");
       renderChat();
-      await safeDb(`chat_messages/${idToSave}`, "PATCH", { text: nextText, edited: true });
+      await db(`chat_messages/${target}`, "PATCH", { text: txt, edited: true });
     });
 
-    function closeEditMsgModal() {
-      editingChatMsgId = null;
+    document.getElementById("cancelEditMsgBtn").addEventListener("click", () => {
+      editingMsgId = null;
       document.getElementById("editMsgModal").classList.add("hidden");
-    }
-    document.getElementById("closeEditMsgBtn").addEventListener("click", closeEditMsgModal);
-    document.getElementById("cancelEditMsgBtn").addEventListener("click", closeEditMsgModal);
+    });
 
     function renderChat() {
-      const entries = Object.entries(chatMessages || {})
-        .filter(([, m]) => m && m.text && m.nick)
+      const entries = Object.entries(chatMsgs || {})
+        .filter(([, m]) => m && m.text)
         .sort((a, b) => (a[1].createdAt || 0) - (b[1].createdAt || 0));
 
-      document.getElementById("chatCountBadge").textContent = String(entries.length);
-      document.getElementById("railChatCount").textContent = String(entries.length);
-      const feed = document.getElementById("chatFeed");
-      if (!feed) return;
+      document.getElementById("countChat").textContent = String(entries.length);
+      const emptyBox = document.getElementById("chatEmptyBox");
+      const listEl = document.getElementById("chatMessagesList");
 
       if (!entries.length) {
-        feed.innerHTML = `<div class="subtitle">Сообщений пока нет. Напишите первым!</div>`;
+        emptyBox.classList.remove("hidden");
+        listEl.classList.add("hidden");
+        listEl.innerHTML = "";
         return;
       }
 
-      const myId = getUserId();
-      feed.innerHTML = entries.map(([id, m]) => {
-        const isMine = m.senderId === myId;
-        const isSelected = isMine && selectedChatMsgId === id;
-        const prof = userProfiles[m.senderId] || {};
-        const nick = prof.nick || m.nick;
-        const avatar = prof.avatar || m.avatar || "";
-        const bio = prof.bio || m.bio || "";
-        const initial = escapeHtml((nick || "Г").slice(0, 1).toUpperCase());
-        const avatarHtml = avatar
-          ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(nick)}" onerror="this.remove();this.parentNode.textContent='${initial}';" />`
+      emptyBox.classList.add("hidden");
+      listEl.classList.remove("hidden");
+      const myUid = getUid();
+
+      listEl.innerHTML = entries.map(([id, m]) => {
+        const isMine = m.uid === myUid;
+        const isSel = isMine && selectedMsgId === id;
+        const nick = m.nick || "Игрок";
+        const initial = esc(nick.slice(0, 1).toUpperCase());
+        const avHtml = m.avatar
+          ? `<img src="${esc(m.avatar)}" alt="${esc(nick)}" onerror="this.remove();this.parentNode.textContent='${initial}';" />`
           : initial;
 
-        const mineControls = isSelected ? `
-          <div class="chat-msg-actions">
-            <button type="button" class="secondary-btn" style="padding:4px 9px; font-size:0.76rem;" onclick="startEditChatMessage('${id}')">✏️ Редактировать</button>
-            <button type="button" class="danger-btn" style="padding:4px 9px; font-size:0.76rem;" onclick="deleteChatMessage('${id}')">🗑️ Удалить</button>
-          </div>
-        ` : "";
-
-        const editedLabel = m.edited ? `<span class="chat-time">(изм.)</span>` : "";
-
         return `
-          <div class="chat-msg ${isSelected ? "selected" : ""}" onclick="selectChatMessage(event, '${id}', ${isMine})">
-            <div class="chat-msg-top">
-              <button type="button" class="chat-author-btn" onclick="openUserProfile('${escapeHtml(m.senderId || "")}', '${escapeHtml(nick).replace(/'/g, "\\'")}', '${escapeHtml(avatar).replace(/'/g, "\\'")}', '${escapeHtml(bio).replace(/'/g, "\\'")}', ${Number(m.createdAt) || 0})">
-                <span class="avatar-circle" style="width:34px; height:34px; font-size:0.84rem;">${avatarHtml}</span>
+          <div class="msg-item ${isSel ? "selected" : ""}" onclick="onChatItemClick(event, '${id}', ${isMine})">
+            <div class="msg-top">
+              <button type="button" class="author-trigger" onclick="openAuthorCard('${esc(nick).replace(/'/g, "\\'")}', '${esc(m.bio || "").replace(/'/g, "\\'")}', '${esc(m.avatar || "").replace(/'/g, "\\'")}')">
+                <span class="avatar">${avHtml}</span>
                 <span>
-                  <strong style="font-size:0.92rem;">${escapeHtml(nick)}</strong>
-                  ${isMine ? `<span class="subtitle" style="display:block; font-size:0.71rem;">Нажми для редактирования/удаления</span>` : ""}
+                  <strong style="font-size:0.88rem;">${esc(nick)}</strong>
+                  ${isMine ? `<span class="small-muted" style="display:block;">Нажмите для ред./уд.</span>` : ""}
                 </span>
               </button>
-              <div style="display:flex; gap:6px; align-items:center;">
-                ${editedLabel}
-                <span class="chat-time">${formatChatTime(m.createdAt)}</span>
-              </div>
+              <span class="small-muted">${m.edited ? "(изм.) " : ""}${fmtTime(m.createdAt)}</span>
             </div>
-            <div style="white-space:pre-line; font-size:0.93rem; line-height:1.4; padding-left:44px;">${escapeHtml(m.text)}</div>
-            ${mineControls}
+            ${m.attachedUnit ? `<span class="attached-unit-tag">💎 ${esc(m.attachedUnit)}</span>` : ""}
+            <div style="font-size:0.92rem; line-height:1.4; white-space:pre-line;">${esc(m.text)}</div>
+            ${isSel ? `
+              <div class="msg-actions">
+                <button type="button" class="btn-dark" onclick="beginEditMsg('${id}')">✏️ Редактировать</button>
+                <button type="button" class="btn-danger" onclick="removeMsg('${id}')">🗑️ Удалить</button>
+              </div>
+            ` : ""}
           </div>
         `;
       }).join("");
@@ -1708,176 +1135,299 @@
 
     document.getElementById("chatForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const textInput = document.getElementById("chatTextInput");
-      const text = textInput.value.trim();
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
       if (!text) return;
 
-      const nick = getUserNick();
-      await publishCurrentProfile();
-
-      const msgId = "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-      const payload = {
-        senderId: getUserId(),
-        nick,
-        avatar: (localStorage.getItem(AVATAR_KEY) || "").slice(0, 250000),
+      const attachedUnit = document.getElementById("attachUnitSelect").value;
+      const id = "msg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      const item = {
+        uid: getUid(),
+        nick: getNick(),
+        avatar: (localStorage.getItem(AVATAR_KEY) || "").slice(0, 200000),
         bio: (localStorage.getItem(BIO_KEY) || "").trim(),
+        attachedUnit,
         text,
         createdAt: Date.now()
       };
 
-      chatMessages[msgId] = payload;
-      textInput.value = "";
+      chatMsgs[id] = item;
+      input.value = "";
+      document.getElementById("attachUnitSelect").value = "";
       renderChat();
-      const feed = document.getElementById("chatFeed");
-      feed.scrollTop = feed.scrollHeight;
-      await safeDb(`chat_messages/${msgId}`, "PUT", payload);
+      const listEl = document.getElementById("chatMessagesList");
+      listEl.scrollTop = listEl.scrollHeight;
+      await db(`chat_messages/${id}`, "PUT", item);
     });
 
-    function parseEmbedUrl(url) {
-      const clean = (url || "").trim();
-      const ytMatch = clean.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
-      if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
-      return null;
+    document.getElementById("openProfileBtn").addEventListener("click", () => {
+      document.getElementById("profileNickInput").value = localStorage.getItem(NICK_KEY) || "";
+      document.getElementById("profileAvatarInput").value = localStorage.getItem(AVATAR_KEY) || "";
+      document.getElementById("profileBioInput").value = localStorage.getItem(BIO_KEY) || "";
+      document.getElementById("profileModal").classList.remove("hidden");
+    });
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").classList.add("hidden");
     }
+    document.getElementById("closeProfileModalBtn").addEventListener("click", closeProfileModal);
+    document.getElementById("cancelProfileModalBtn").addEventListener("click", closeProfileModal);
+    document.getElementById("closeViewProfileBtn").addEventListener("click", () => {
+      document.getElementById("viewProfileModal").classList.add("hidden");
+    });
 
-    window.deleteVideo = async function(vidId) {
-      delete videosList[vidId];
-      renderVideos();
-      await safeDb(`videos/${vidId}`, "DELETE");
-    };
-
-    function renderVideos() {
-      const entries = Object.entries(videosList || {})
-        .filter(([, v]) => v && v.title && v.src)
-        .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
-
-      document.getElementById("videosCountBadge").textContent = String(entries.length);
-      document.getElementById("railVidCount").textContent = String(entries.length);
-      const grid = document.getElementById("videosGrid");
-      if (!grid) return;
-
-      if (!entries.length) {
-        grid.innerHTML = `<div class="item-card"><div class="subtitle">Видео пока нет. Выложите первое видео выше!</div></div>`;
-        return;
-      }
-
-      grid.innerHTML = entries.map(([id, v]) => {
-        const embed = parseEmbedUrl(v.src);
-        const playerHtml = embed
-          ? `<iframe src="${escapeHtml(embed)}" allowfullscreen loading="lazy"></iframe>`
-          : `<video src="${escapeHtml(v.src)}" controls preload="metadata"></video>`;
-
-        return `
-          <article class="item-card">
-            <div style="display:grid; gap:8px;">
-              <div class="item-class">Автор: ${escapeHtml(v.author || "Гость")} • ${escapeHtml(formatChatTime(v.createdAt))}</div>
-              <div class="item-name">${escapeHtml(v.title)}</div>
-              <div class="video-box">${playerHtml}</div>
-              ${v.desc ? `<div class="subtitle">${escapeHtml(v.desc)}</div>` : ""}
-            </div>
-            <div>
-              <button type="button" class="danger-btn" onclick="deleteVideo('${id}')">Удалить видео</button>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    document.getElementById("videoFileInput").addEventListener("change", (e) => {
+    document.getElementById("profileAvatarFile").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { document.getElementById("videoUrlInput").value = String(reader.result || ""); };
-      reader.readAsDataURL(file);
+      const r = new FileReader();
+      r.onload = () => { document.getElementById("profileAvatarInput").value = String(r.result || ""); };
+      r.readAsDataURL(file);
     });
 
+    document.getElementById("saveProfileBtn").addEventListener("click", () => {
+      const nick = document.getElementById("profileNickInput").value.trim();
+      const av = document.getElementById("profileAvatarInput").value.trim();
+      const bio = document.getElementById("profileBioInput").value.trim();
+      localStorage.setItem(NICK_KEY, nick);
+      localStorage.setItem(BIO_KEY, bio);
+      try {
+        if (av.length < 300000) localStorage.setItem(AVATAR_KEY, av);
+        else localStorage.removeItem(AVATAR_KEY);
+      } catch {
+        localStorage.removeItem(AVATAR_KEY);
+      }
+      closeProfileModal();
+    });
+
+    // Раздачи
+    document.getElementById("gwForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const prize = document.getElementById("gwPrize").value.trim();
+      const mins = Math.max(1, parseInt(document.getElementById("gwMinutes").value, 10) || 5);
+      const winnersCount = Math.max(1, parseInt(document.getElementById("gwWinners").value, 10) || 1);
+      if (!prize) return;
+      const id = "gw_" + Date.now();
+      const item = { author: getNick(), prize, winnersCount, endsAt: Date.now() + mins * 60000, participants: {} };
+      giveaways[id] = item;
+      document.getElementById("gwPrize").value = "";
+      renderGiveaways();
+      await db(`giveaways/${id}`, "PUT", item);
+    });
+
+    window.joinGw = async function(id) {
+      const gw = giveaways[id];
+      if (!gw) return;
+      const uid = getUid();
+      gw.participants = gw.participants || {};
+      if (gw.participants[uid]) delete gw.participants[uid];
+      else gw.participants[uid] = getNick();
+      renderGiveaways();
+      await db(`giveaways/${id}/participants/${uid}`, gw.participants[uid] ? "PUT" : "DELETE", gw.participants[uid] || null);
+    };
+
+    function renderGiveaways() {
+      const entries = Object.entries(giveaways || {}).filter(([, g]) => g && g.prize);
+      document.getElementById("countGw").textContent = String(entries.length);
+      document.getElementById("gwGrid").innerHTML = entries.length ? entries.map(([id, g]) => {
+        const joined = Boolean((g.participants || {})[getUid()]);
+        const cnt = Object.keys(g.participants || {}).length;
+        return `
+          <div class="item-card">
+            <div style="font-weight:700;">${esc(g.prize)}</div>
+            <div class="small-muted">Автор: ${esc(g.author || "Игрок")} • Участников: ${cnt}</div>
+            <button type="button" class="${joined ? "btn-dark" : "btn-yellow"}" onclick="joinGw('${id}')">${joined ? "Выйти" : "Участвовать"}</button>
+          </div>
+        `;
+      }).join("") : `<div class="muted">Раздач пока нет.</div>`;
+    }
+
+    // Колесо фортуны
+    const wCanvas = document.getElementById("wheelCanvas");
+    const wCtx = wCanvas.getContext("2d");
+    const wColors = ["#eab308", "#2563eb", "#16a34a", "#dc2626", "#9333ea", "#0891b2"];
+    let wAngle = 0;
+    let wSpinning = false;
+
+    function getWheelItems() {
+      const lines = document.getElementById("wheelOptionsInput").value.split("\n").map(s => s.trim()).filter(Boolean);
+      return lines.length >= 2 ? lines : ["Приз 1", "Приз 2"];
+    }
+
+    function drawWheel() {
+      const items = getWheelItems();
+      const n = items.length;
+      const cx = wCanvas.width / 2;
+      const cy = wCanvas.height / 2;
+      const r = cx - 4;
+      const step = (Math.PI * 2) / n;
+      wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
+      for (let i = 0; i < n; i++) {
+        const a0 = wAngle + i * step;
+        const a1 = a0 + step;
+        wCtx.beginPath();
+        wCtx.moveTo(cx, cy);
+        wCtx.arc(cx, cy, r, a0, a1);
+        wCtx.closePath();
+        wCtx.fillStyle = wColors[i % wColors.length];
+        wCtx.fill();
+        wCtx.save();
+        wCtx.translate(cx, cy);
+        wCtx.rotate(a0 + step / 2);
+        wCtx.textAlign = "right";
+        wCtx.fillStyle = "#fff";
+        wCtx.font = "bold 12px system-ui, sans-serif";
+        wCtx.fillText(items[i].slice(0, 14), r - 10, 4);
+        wCtx.restore();
+      }
+    }
+
+    document.getElementById("spinWheelBtn").addEventListener("click", () => {
+      if (wSpinning) return;
+      const items = getWheelItems();
+      wSpinning = true;
+      const start = wAngle;
+      const target = start + (5 + Math.random() * 4) * Math.PI * 2;
+      const dur = 2600;
+      const t0 = performance.now();
+      const step = (Math.PI * 2) / items.length;
+
+      function tick(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        wAngle = start + (target - start) * (1 - Math.pow(1 - p, 3));
+        drawWheel();
+        if (p < 1) requestAnimationFrame(tick);
+        else {
+          wSpinning = false;
+          const ptr = ((Math.PI * 1.5 - wAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          const idx = Math.floor(ptr / step) % items.length;
+          document.getElementById("wheelResult").textContent = "Выпало: " + items[idx];
+        }
+      }
+      requestAnimationFrame(tick);
+    });
+
+    // Видео
     document.getElementById("videoForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const title = document.getElementById("videoTitleInput").value.trim();
-      const src = document.getElementById("videoUrlInput").value.trim();
-      const desc = document.getElementById("videoDescInput").value.trim();
-      if (!title || !src) { alert("Введите название и ссылку или выберите видеофайл!"); return; }
-
-      const vidId = "v_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5);
-      const item = { author: getUserNick(), title, src, desc, createdAt: Date.now() };
-      videosList[vidId] = item;
-      document.getElementById("videoTitleInput").value = "";
-      document.getElementById("videoUrlInput").value = "";
-      document.getElementById("videoDescInput").value = "";
-      document.getElementById("videoFileInput").value = "";
+      const title = document.getElementById("videoTitle").value.trim();
+      const url = document.getElementById("videoUrl").value.trim();
+      if (!title || !url) return;
+      const id = "vid_" + Date.now();
+      const item = { title, url, author: getNick() };
+      videos[id] = item;
+      document.getElementById("videoTitle").value = "";
+      document.getElementById("videoUrl").value = "";
       renderVideos();
-      await safeDb(`videos/${vidId}`, "PUT", item);
+      await db(`videos/${id}`, "PUT", item);
     });
 
-    /* ПОМОЩЬ: РЕЙДЫ / УРОВНИ / КУЛИНГ ГЕЙМ (1, 2, 4) */
-    document.querySelectorAll("#helpModePills .mode-pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentHelpMode = btn.dataset.mode;
-        document.querySelectorAll("#helpModePills .mode-pill").forEach(b => b.classList.toggle("active", b === btn));
-        document.getElementById("helpRaidBox").classList.toggle("hidden", currentHelpMode !== "RAID");
-        document.getElementById("helpLevelsBox").classList.toggle("hidden", currentHelpMode !== "LEVELS");
-        document.getElementById("helpCullingBox").classList.toggle("hidden", currentHelpMode !== "CULLING");
-      });
+    function renderVideos() {
+      const entries = Object.entries(videos || {}).filter(([, v]) => v && v.url);
+      document.getElementById("countVideos").textContent = String(entries.length);
+      document.getElementById("videosGrid").innerHTML = entries.length ? entries.map(([, v]) => {
+        const yt = v.url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+        const media = yt
+          ? `<iframe class="video-frame" src="https://www.youtube.com/embed/${esc(yt[1])}" allowfullscreen></iframe>`
+          : `<video class="video-frame" src="${esc(v.url)}" controls></video>`;
+        return `<div class="item-card"><div style="font-weight:700;">${esc(v.title)}</div>${media}<div class="small-muted">Автор: ${esc(v.author || "Игрок")}</div></div>`;
+      }).join("") : `<div class="muted">Видео пока нет.</div>`;
+    }
+
+    // Помощь / Рейды / Уровни / Кулинг гейм (пункты 1, 2, 4)
+    document.getElementById("helpModeSelect").addEventListener("change", (e) => {
+      const m = e.target.value;
+      document.getElementById("helpRaidRow").classList.toggle("hidden", m !== "RAID");
+      document.getElementById("helpLevelsRow").classList.toggle("hidden", m !== "LEVELS");
+      document.getElementById("helpCullingRow").classList.toggle("hidden", m !== "CULLING");
     });
 
-    document.querySelectorAll("#helpFilterPills .mode-pill").forEach(btn => {
+    document.querySelectorAll("#helpFilterRow .filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         currentHelpFilter = btn.dataset.filter;
-        document.querySelectorAll("#helpFilterPills .mode-pill").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll("#helpFilterRow .filter-btn").forEach(b => b.classList.toggle("active", b === btn));
         renderHelp();
       });
     });
 
-    function getStatusBadgeClass(status) {
-      if (status === "Собрано") return "party-full";
-      if (status === "Пройдено") return "party-done";
-      return "party-open";
-    }
+    document.getElementById("helpForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const mode = document.getElementById("helpModeSelect").value;
+      const status = document.getElementById("helpStatusSelect").value || "Ищу пати";
+      const note = document.getElementById("helpNoteInput").value.trim();
 
-    window.toggleJoinHelp = async function(reqId) {
-      const h = helpRequests[reqId];
-      if (!h) return;
-      const uid = getUserId();
-      const nick = getUserNick();
-      const joined = h.joined || {};
-      if (joined[uid]) delete joined[uid];
-      else joined[uid] = nick;
-      h.joined = joined;
+      let category = "РЕЙД";
+      let title = "";
+      let difficulty = "";
+
+      if (mode === "RAID") {
+        category = "РЕЙД";
+        title = "Помогите пройти: " + document.getElementById("helpRaidSelect").value;
+      } else if (mode === "LEVELS") {
+        category = "УРОВНИ";
+        const lvl = document.getElementById("helpLevelNumSelect").value;
+        difficulty = document.getElementById("helpDiffSelect").value;
+        title = `Помогите пройти: Уровень ${lvl} (${difficulty})`;
+      } else {
+        category = "КУЛИНГ ГЕЙМ";
+        title = "Кулинг гейм — нужен персонаж: " + document.getElementById("helpCharSelect").value;
+      }
+
+      const id = "hlp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5);
+      const item = {
+        mode,
+        category,
+        difficulty,
+        title,
+        status,
+        note,
+        author: getNick(),
+        joined: {}
+      };
+      helps[id] = item;
+      document.getElementById("helpNoteInput").value = "";
       renderHelp();
-      await safeDb(`help_requests/${reqId}/joined`, "PUT", joined);
+      await db(`help_requests/${id}`, "PUT", item);
+    });
+
+    window.toggleJoinHelp = async function(id) {
+      const h = helps[id];
+      if (!h) return;
+      const uid = getUid();
+      h.joined = h.joined || {};
+      if (h.joined[uid]) delete h.joined[uid];
+      else h.joined[uid] = getNick();
+      renderHelp();
+      await db(`help_requests/${id}/joined/${uid}`, h.joined[uid] ? "PUT" : "DELETE", h.joined[uid] || null);
     };
 
-    window.cycleHelpStatus = async function(reqId) {
-      const h = helpRequests[reqId];
+    window.cycleHelpStatus = async function(id) {
+      const h = helps[id];
       if (!h) return;
       const order = ["Ищу пати", "Собрано", "Пройдено"];
       const idx = order.indexOf(h.status || "Ищу пати");
-      const nextStatus = order[(idx + 1) % order.length];
-      h.status = nextStatus;
+      const next = order[(idx + 1) % order.length];
+      h.status = next;
       renderHelp();
-      await safeDb(`help_requests/${reqId}`, "PATCH", { status: nextStatus });
+      await db(`help_requests/${id}`, "PATCH", { status: next });
     };
 
-    window.copyHelpRequest = function(reqId, btn) {
-      const h = helpRequests[reqId];
+    window.copyHelpDiscord = function(id, btn) {
+      const h = helps[id];
       if (!h) return;
       const members = Object.values(h.joined || {}).filter(Boolean);
-      const partyLine = members.length ? `\nВ пати: ${members.join(", ")}` : "";
-      const noteLine = h.note ? `\nЗаметка: ${h.note}` : "";
-      const text = `⚔️ ${h.summary}\nСтатус: ${h.status || "Ищу пати"} • Автор: ${h.author || "Гость"}${noteLine}${partyLine}`;
-      navigator.clipboard?.writeText(text).catch(() => {});
+      const lines = [
+        `⚔️ **${h.title}**`,
+        `Статус пати: **${h.status || "Ищу пати"}** | Автор: **${h.author || "Игрок"}**`
+      ];
+      if (h.note) lines.push(`Заметка: ${h.note}`);
+      if (members.length) lines.push(`В пати: ${members.join(", ")}`);
+      navigator.clipboard?.writeText(lines.join("\n")).catch(() => {});
       const prev = btn.textContent;
       btn.textContent = "Скопировано!";
       setTimeout(() => { btn.textContent = prev; }, 1200);
     };
 
-    window.deleteHelpRequest = async function(reqId) {
-      delete helpRequests[reqId];
-      renderHelp();
-      await safeDb(`help_requests/${reqId}`, "DELETE");
-    };
-
-    function matchesHelpFilter(h) {
+    function passesHelpFilter(h) {
       if (currentHelpFilter === "ALL") return true;
       if (currentHelpFilter === "RAID") return h.mode === "RAID";
       if (currentHelpFilter === "LEVELS") return h.mode === "LEVELS";
@@ -1888,366 +1438,116 @@
     }
 
     function renderHelp() {
-      const allEntries = Object.entries(helpRequests || {})
-        .filter(([, h]) => h && h.summary)
-        .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+      const allEntries = Object.entries(helps || {}).filter(([, h]) => h && h.title);
+      document.getElementById("countHelp").textContent = String(allEntries.length);
 
-      document.getElementById("helpCountBadge").textContent = String(allEntries.length);
-      document.getElementById("railHelpCount").textContent = String(allEntries.length);
-      const filtered = allEntries.filter(([, h]) => matchesHelpFilter(h));
-      const grid = document.getElementById("helpGrid");
-      if (!grid) return;
+      const filtered = allEntries.filter(([, h]) => passesHelpFilter(h));
+      const myUid = getUid();
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="item-card"><div class="subtitle">Подходящих запросов на помощь пока нет.</div></div>`;
-        return;
-      }
-
-      const myId = getUserId();
-      grid.innerHTML = filtered.map(([id, h]) => {
+      document.getElementById("helpGrid").innerHTML = filtered.length ? filtered.map(([id, h]) => {
         const status = h.status || "Ищу пати";
+        const badgeCls = status === "Собрано" ? "warn" : status === "Пройдено" ? "info" : "ok";
         const joinedMap = h.joined || {};
-        const isJoined = Boolean(joinedMap[myId]);
+        const isJoined = Boolean(joinedMap[myUid]);
         const members = Object.values(joinedMap).filter(Boolean);
         const membersHtml = members.length
-          ? `<div class="party-members">${members.map(m => `<span class="party-chip">👤 ${escapeHtml(m)}</span>`).join("")}</div>`
-          : `<div class="subtitle" style="font-size:0.78rem; margin-top:4px;">Пока никто не присоединился</div>`;
+          ? `<div class="party-tags">${members.map(m => `<span class="party-tag">👤 ${esc(m)}</span>`).join("")}</div>`
+          : `<div class="small-muted">В пати пока никого нет</div>`;
 
         return `
-          <article class="item-card">
-            <div>
-              <div class="item-top" style="margin-bottom:4px;">
-                <div class="item-class">${escapeHtml(h.category || "ПОМОЩЬ")} • ${escapeHtml(formatChatTime(h.createdAt))}</div>
-                <span class="badge ${getStatusBadgeClass(status)}">${escapeHtml(status)}</span>
+          <div class="item-card">
+            <div style="display:grid; gap:6px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <span class="small-muted">${esc(h.category || "ПОМОЩЬ")}</span>
+                <span class="badge ${badgeCls}">${esc(status)}</span>
               </div>
-              <div class="item-name">${escapeHtml(h.summary)}</div>
-              <div class="subtitle" style="margin-top:6px;">Автор: <strong>${escapeHtml(h.author || "Гость")}</strong>${h.note ? ` • ${escapeHtml(h.note)}` : ""}</div>
+              <div style="font-weight:700;">${esc(h.title)}</div>
+              <div class="small-muted">От: ${esc(h.author || "Игрок")}${h.note ? ` • ${esc(h.note)}` : ""}</div>
               ${membersHtml}
             </div>
-            <div class="gw-actions">
-              <button type="button" class="${isJoined ? "secondary-btn" : "action-btn"}" onclick="toggleJoinHelp('${id}')">${isJoined ? "Выйти" : "Присоединюсь"}</button>
-              <button type="button" class="warn-btn" onclick="cycleHelpStatus('${id}')">Статус</button>
-              <button type="button" class="secondary-btn" onclick="copyHelpRequest('${id}', this)">Копировать</button>
-              <button type="button" class="danger-btn" onclick="deleteHelpRequest('${id}')">Удалить</button>
+            <div class="card-actions">
+              <button type="button" class="${isJoined ? "btn-dark" : "btn-yellow"}" style="width:auto; padding:6px 11px; font-size:0.78rem;" onclick="toggleJoinHelp('${id}')">${isJoined ? "Выйти" : "Присоединюсь"}</button>
+              <button type="button" class="btn-dark" onclick="cycleHelpStatus('${id}')">Статус</button>
+              <button type="button" class="btn-dark" onclick="copyHelpDiscord('${id}', this)">Копировать</button>
             </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    document.getElementById("helpForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      let category = "РЕЙД";
-      let summary = "";
-      let difficulty = "";
-
-      if (currentHelpMode === "RAID") {
-        category = "РЕЙД";
-        summary = "Помогите пройти: " + document.getElementById("helpRaidSelect").value;
-      } else if (currentHelpMode === "LEVELS") {
-        category = "УРОВНИ";
-        const lvl = document.getElementById("helpLevelNum").value;
-        difficulty = document.getElementById("helpDiffSelect").value;
-        summary = `Помогите пройти: Уровень ${lvl} (${difficulty})`;
-      } else {
-        category = "КУЛИНГ ГЕЙМ";
-        const charName = document.getElementById("helpCharSelect").value;
-        summary = `Кулинг гейм — нужно получить персонажа: ${charName}`;
-      }
-
-      const status = document.getElementById("helpPartyStatusSelect").value || "Ищу пати";
-      const note = document.getElementById("helpNoteInput").value.trim();
-      const reqId = "h_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5);
-      const item = {
-        author: getUserNick(),
-        mode: currentHelpMode,
-        difficulty,
-        category,
-        summary,
-        status,
-        joined: {},
-        note,
-        createdAt: Date.now()
-      };
-
-      helpRequests[reqId] = item;
-      document.getElementById("helpNoteInput").value = "";
-      renderHelp();
-      await safeDb(`help_requests/${reqId}`, "PUT", item);
-    });
-
-    function renderTickets() {
-      const ticketEntries = Object.entries(supportTickets || {})
-        .filter(([, t]) => t && t.message)
-        .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
-
-      document.getElementById("ticketsBadge").textContent = String(ticketEntries.length);
-      const grid = document.getElementById("ticketsGrid");
-      if (!grid) return;
-
-      if (!ticketEntries.length) {
-        grid.innerHTML = `<div class="item-card"><div class="subtitle">Сообщений в поддержку пока нет.</div></div>`;
-        return;
-      }
-
-      grid.innerHTML = ticketEntries.map(([tid, t]) => {
-        const dt = t.createdAt ? new Date(t.createdAt).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
-        return `
-          <article class="item-card">
-            <div>
-              <div class="item-class">${escapeHtml(t.type || "Обращение")} • ${escapeHtml(dt)}</div>
-              <div class="item-name" style="margin-top:2px;">От: ${escapeHtml(t.nick)}</div>
-              <div class="subtitle" style="margin-top:6px; white-space:pre-line; color:var(--text);">${escapeHtml(t.message)}</div>
-            </div>
-            <div>
-              <button type="button" class="secondary-btn" onclick="deleteTicket('${tid}')">Закрыть / Удалить</button>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    window.deleteTicket = async function(tid) {
-      delete supportTickets[tid];
-      renderTickets();
-      await safeDb(`support_tickets/${tid}`, "DELETE");
-    };
-
-    window.toggleJoin = async function(id) {
-      const myId = getUserId();
-      const gw = giveaways[id];
-      if (!gw || gw.finished || gw.creatorId === myId) return;
-      const participants = gw.participants || {};
-      if (participants[myId]) {
-        delete participants[myId];
-        await safeDb(`giveaways/${id}/participants/${myId}`, "DELETE");
-      } else {
-        participants[myId] = getUserNick();
-        await safeDb(`giveaways/${id}/participants/${myId}`, "PUT", getUserNick());
-      }
-      renderGiveaways();
-    };
-
-    window.deleteGiveaway = async function(id) {
-      const myId = getUserId();
-      const gw = giveaways[id];
-      if (!gw || gw.creatorId !== myId) return;
-      delete giveaways[id];
-      renderGiveaways();
-      await safeDb(`giveaways/${id}`, "DELETE");
-    };
-
-    document.getElementById("gwForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const author = document.getElementById("gwAuthor").value.trim();
-      const text = document.getElementById("gwText").value.trim();
-      const minutes = Math.max(1, parseInt(document.getElementById("gwMinutes").value, 10) || 5);
-      const winnersCount = Math.max(1, parseInt(document.getElementById("gwWinners").value, 10) || 1);
-      if (!author || !text) return;
-
-      localStorage.setItem(NICK_KEY, author);
-      syncProfileUI();
-
-      const id = "gw_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-      const payload = {
-        creatorId: getUserId(),
-        author,
-        text,
-        winnersCount,
-        createdAt: Date.now(),
-        endsAt: Date.now() + minutes * 60000,
-        participants: {},
-        weights: {},
-        winners: [],
-        finished: false
-      };
-
-      giveaways[id] = payload;
-      document.getElementById("gwText").value = "";
-      renderGiveaways();
-      await safeDb(`giveaways/${id}`, "PUT", payload);
-    });
-
-    document.getElementById("supportForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const nick = document.getElementById("supNick").value.trim();
-      const type = document.getElementById("supType").value;
-      const message = document.getElementById("supMessage").value.trim();
-      if (!nick || !message) return;
-
-      localStorage.setItem(NICK_KEY, nick);
-      syncProfileUI();
-      const tid = "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5);
-      const ticketObj = { nick, type, message, createdAt: Date.now() };
-      supportTickets[tid] = ticketObj;
-      renderTickets();
-      await safeDb(`support_tickets/${tid}`, "PUT", ticketObj);
-
-      document.getElementById("supMessage").value = "";
-      const note = document.getElementById("supSentNote");
-      note.classList.remove("hidden");
-      setTimeout(() => note.classList.add("hidden"), 3000);
-    });
-
-    const settingsModal = document.getElementById("settingsModal");
-    document.getElementById("openSettingsBtn").addEventListener("click", openSettingsModal);
-    document.getElementById("headerProfileBtn").addEventListener("click", openSettingsModal);
-    document.getElementById("closeSettingsBtn").addEventListener("click", closeSettingsModal);
-    document.getElementById("cancelSettingsBtn").addEventListener("click", closeSettingsModal);
-
-    const userProfileModal = document.getElementById("userProfileModal");
-    document.getElementById("closeUserProfileBtn").addEventListener("click", () => userProfileModal.classList.add("hidden"));
-    document.getElementById("okUserProfileBtn").addEventListener("click", () => userProfileModal.classList.add("hidden"));
-
-    document.querySelectorAll(".theme-option").forEach(btn => {
-      btn.addEventListener("click", () => {
-        draftTheme = btn.dataset.themeChoice;
-        document.querySelectorAll(".theme-option").forEach(b => b.classList.toggle("active", b === btn));
-        document.body.setAttribute("data-theme", draftTheme);
-      });
-    });
-
-    ["accNameInput", "accAvatarInput", "accBioInput"].forEach(id => {
-      document.getElementById(id).addEventListener("input", updateModalPreview);
-    });
-
-    document.getElementById("clearAvatarBtn").addEventListener("click", () => {
-      document.getElementById("accAvatarInput").value = "";
-      document.getElementById("accAvatarFile").value = "";
-      updateModalPreview();
-    });
-
-    document.getElementById("accAvatarFile").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        document.getElementById("accAvatarInput").value = String(reader.result || "");
-        updateModalPreview();
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
-      const nextName = document.getElementById("accNameInput").value.trim();
-      const nextAvatar = document.getElementById("accAvatarInput").value.trim();
-      const nextBio = document.getElementById("accBioInput").value.trim();
-
-      try {
-        localStorage.setItem(NICK_KEY, nextName);
-        localStorage.setItem(BIO_KEY, nextBio);
-        if (nextAvatar.length < 400000) localStorage.setItem(AVATAR_KEY, nextAvatar);
-        else localStorage.removeItem(AVATAR_KEY);
-      } catch {
-        localStorage.removeItem(AVATAR_KEY);
-      }
-
-      applyTheme(draftTheme);
-      syncProfileUI();
-      renderChat();
-      closeSettingsModal();
-      await publishCurrentProfile();
-      await sendHeartbeat();
-    });
-
-    document.getElementById("favFilterBtn").addEventListener("click", (e) => {
-      onlyFavs = !onlyFavs;
-      e.target.textContent = onlyFavs ? "★ Только избранные" : "☆ Избранные";
-      e.target.classList.toggle("action-btn", onlyFavs);
-      renderPrices();
-    });
-
-    document.getElementById("addGiveBtn").addEventListener("click", () => {
-      const idx = parseInt(document.getElementById("giveUnitSelect").value, 10);
-      if (!Number.isNaN(idx) && units[idx]) { giveItems.push({ ...units[idx] }); renderTrades(); }
-    });
-
-    document.getElementById("addGetBtn").addEventListener("click", () => {
-      const idx = parseInt(document.getElementById("getUnitSelect").value, 10);
-      if (!Number.isNaN(idx) && units[idx]) { getItems.push({ ...units[idx] }); renderTrades(); }
-    });
-
-    document.getElementById("addHaveBtn").addEventListener("click", () => {
-      const idx = parseInt(document.getElementById("haveUnitSelect").value, 10);
-      if (!Number.isNaN(idx) && units[idx]) { haveList.push({ ...units[idx] }); localStorage.setItem(HAVE_KEY, JSON.stringify(haveList)); renderHaveWantLists(); }
-    });
-
-    document.getElementById("addWantBtn").addEventListener("click", () => {
-      const idx = parseInt(document.getElementById("wantUnitSelect").value, 10);
-      if (!Number.isNaN(idx) && units[idx]) { wantList.push({ ...units[idx] }); localStorage.setItem(WANT_KEY, JSON.stringify(wantList)); renderHaveWantLists(); }
-    });
-
-    document.getElementById("clearTradeBtn").addEventListener("click", () => {
-      giveItems = [];
-      getItems = [];
-      renderTrades();
-    });
-
-    function renderCodes() {
-      document.getElementById("codesCount").textContent = String(codes.length);
-      document.getElementById("codesGrid").innerHTML = codes.map(c => {
-        const isAct = c.status === "Активен";
-        return `
-          <article class="item-card">
-            <div>
-              <div class="item-top">
-                <div class="item-class">КОД ИЗ КАНАЛА</div>
-                <span class="badge ${isAct ? "active-code" : "expired-code"}">${escapeHtml(c.status)}</span>
-              </div>
-              <div class="code-str" style="margin-top:6px;">${escapeHtml(c.code)}</div>
-              <div class="subtitle" style="margin-top:6px;">Награда: ${escapeHtml(c.reward)}</div>
-            </div>
-            <button type="button" class="secondary-btn" onclick="copyCode('${escapeHtml(c.code)}', this)">Копировать код</button>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function renderCreators() {
-      document.getElementById("creatorsGrid").innerHTML = CREATORS.map(cr => `
-        <article class="item-card">
-          <div class="item-top">
-            <div>
-              <div class="item-class">КАНАЛ СОЗДАТЕЛЕЙ</div>
-              <div class="item-name">${escapeHtml(cr.name)}</div>
-            </div>
-            <span class="badge creator">${escapeHtml(cr.role)}</span>
           </div>
-          <div class="subtitle" style="margin-top:6px;">${escapeHtml(cr.desc)}</div>
-        </article>
+        `;
+      }).join("") : `<div class="muted">Подходящих запросов пока нет.</div>`;
+    }
+
+    // Коды
+    function renderCodes() {
+      document.getElementById("countCodes").textContent = String(DEFAULT_CODES.length);
+      document.getElementById("codesGrid").innerHTML = DEFAULT_CODES.map(c => `
+        <div class="item-card">
+          <span class="badge ok">АКТИВЕН</span>
+          <div style="font-family:monospace; font-weight:800; color:var(--yellow);">${esc(c.code)}</div>
+          <div class="small-muted">${esc(c.reward)}</div>
+        </div>
       `).join("");
     }
 
-    window.copyCode = function(code, btn) {
-      navigator.clipboard?.writeText(code).catch(() => {});
-      const prev = btn.textContent;
-      btn.textContent = "Скопировано!";
-      setTimeout(() => { btn.textContent = prev; }, 1200);
-    };
-
-    ["searchInput", "classFilter", "trendFilter", "sortFilter"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderPrices);
-      document.getElementById(id).addEventListener("change", renderPrices);
+    // Поддержка и заявки
+    document.getElementById("supportForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = document.getElementById("supportText").value.trim();
+      if (!text) return;
+      const id = "tkt_" + Date.now();
+      const item = { text, author: getNick(), createdAt: Date.now() };
+      tickets[id] = item;
+      document.getElementById("supportText").value = "";
+      renderTickets();
+      const okEl = document.getElementById("supportSentMsg");
+      okEl.classList.remove("hidden");
+      setTimeout(() => okEl.classList.add("hidden"), 2500);
+      await db(`support_tickets/${id}`, "PUT", item);
     });
 
-    applyTheme(localStorage.getItem(THEME_KEY) || "new");
-    syncProfileUI();
-    populateUnitSelectors();
+    function renderTickets() {
+      const entries = Object.entries(tickets || {}).filter(([, t]) => t && t.text);
+      document.getElementById("countTickets").textContent = String(entries.length);
+      document.getElementById("ticketsGrid").innerHTML = entries.length ? entries.map(([, t]) => `
+        <div class="item-card">
+          <div style="font-weight:700;">От: ${esc(t.author || "Игрок")}</div>
+          <div class="muted">${esc(t.text)}</div>
+        </div>
+      `).join("") : `<div class="muted">Заявок пока нет.</div>`;
+    }
+
+    async function syncAll() {
+      const [mRes, gRes, vRes, hRes, tRes] = await Promise.all([
+        db("chat_messages"),
+        db("giveaways"),
+        db("videos"),
+        db("help_requests"),
+        db("support_tickets")
+      ]);
+      if (mRes.ok && mRes.data) chatMsgs = mRes.data;
+      if (gRes.ok && gRes.data) giveaways = gRes.data;
+      if (vRes.ok && vRes.data) videos = vRes.data;
+      if (hRes.ok && hRes.data) helps = hRes.data;
+      if (tRes.ok && tRes.data) tickets = tRes.data;
+      renderChat();
+      renderGiveaways();
+      renderVideos();
+      renderHelp();
+      renderTickets();
+    }
+
+    document.getElementById("priceSearch").addEventListener("input", renderPrices);
+    document.getElementById("priceClassFilter").addEventListener("change", renderPrices);
+
+    fillUnitSelects();
     renderPrices();
     renderTrades();
     renderCodes();
-    renderCreators();
-    renderTickets();
     renderChat();
+    renderGiveaways();
     renderVideos();
     renderHelp();
-    publishCurrentProfile();
-    sendHeartbeat();
-    syncFromCloud();
-
-    setInterval(renderGiveaways, 1000);
-    setInterval(syncFromCloud, 5000);
-    setInterval(sendHeartbeat, 15000);
+    renderTickets();
+    syncAll();
+    setInterval(syncAll, 5000);
   </script>
 </body>
 </html>
