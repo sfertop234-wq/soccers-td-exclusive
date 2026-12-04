@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>v1.1.2 • Общий чат и списки</title>
+  <title>v1.1.3 • Общий чат и списки</title>
   <style>
     :root {
       --bg: #0c0c0f;
@@ -449,7 +449,6 @@
       display: block;
     }
 
-    /* Ивент Санта */
     .santa-top-bar {
       display: flex;
       flex-wrap: wrap;
@@ -507,9 +506,9 @@
 <body>
   <div class="app-wrap">
     <div class="update-banner">
-      <span class="update-tag">ОБНОВЛЕНИЕ V1.1.2</span>
+      <span class="update-tag">ОБНОВЛЕНИЕ V1.1.3</span>
       <div class="update-text">
-        Вышла версия v1.1.2: ивент Санта (срочный рейд ∞, 3 юнита на весь хаб и единственный Кензяку 1/1!), быстрые шаблоны в чате и помощь с рейдами / уровнями / кулинг гейм!
+        Вышла версия v1.1.3: за каждое задание в ивенте Санта теперь даётся ровно 1 очко, сохранены срочный рейд ∞, 3 юнита на всех и 1 Кензяку 1/1!
       </div>
     </div>
 
@@ -523,7 +522,7 @@
       <button type="button" class="nav-pill" data-tab="help">⚔️ Помощь / Рейды (<span id="countHelp">0</span>)</button>
       <button type="button" class="nav-pill" data-tab="codes">💎 Коды (<span id="countCodes">3</span>)</button>
       <button type="button" class="nav-pill" data-tab="creators"># Создатели</button>
-      <button type="button" class="nav-pill" data-tab="version">📋 v1.1.2</button>
+      <button type="button" class="nav-pill" data-tab="version">📋 v1.1.3</button>
       <button type="button" class="nav-pill" data-tab="support"><span class="sos-badge">SOS</span> Поддержка</button>
       <button type="button" class="nav-pill" data-tab="tickets">📩 Заявки (<span id="countTickets">0</span>)</button>
     </nav>
@@ -536,19 +535,18 @@
         <div>
           <div class="small-muted">Ваши очки Санты</div>
           <div class="santa-points-val"><span id="santaPtsVal">0</span> очков</div>
-          <div class="small-muted" id="santaDayLabel">Задания обновляются раз в день (3/день)</div>
+          <div class="small-muted" id="santaDayLabel">Задания обновляются раз в день (3/день • +1 очко за задание)</div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <span class="badge warn hidden" id="santaBoostBadge">🎄 +50% БОНУС АКТИВЕН</span>
           <button type="button" class="btn-dark" id="rerollSantaQuestsBtn">🔄 Новые 3 задания</button>
         </div>
       </div>
 
-      <!-- Прикольная штука: Новогодний мешок Санты -->
+      <!-- Новогодний мешок Санты -->
       <div class="santa-bag-box">
         <div style="display:grid; gap:3px;">
           <div style="font-weight:800; font-size:0.95rem;">🎁 Новогодний мешок Санты (1 раз в день)</div>
-          <div class="small-muted" id="santaBagStatus">Встряхни мешок и получи случайные очки или +50% к наградам за задания!</div>
+          <div class="small-muted" id="santaBagStatus">Встряхни мешок и получи бонусные очки (1–3)!</div>
         </div>
         <button type="button" class="btn-yellow" style="width:auto;" id="shakeSantaBagBtn">Встряхнуть мешок</button>
       </div>
@@ -777,15 +775,15 @@
       <div class="item-card">
         <span class="badge warn">СОЗДАТЕЛЬ</span>
         <div style="font-weight:800;">Ryu Ishigori</div>
-        <div class="muted">Автор версии v1.1.2, комьюнити-хаба, чата и списков юнитов.</div>
+        <div class="muted">Автор версии v1.1.3, комьюнити-хаба, чата и списков юнитов.</div>
       </div>
     </section>
 
-    <!-- 9. ВЕРСИЯ v1.1.2 -->
+    <!-- 9. ВЕРСИЯ v1.1.3 -->
     <section id="tab-version" class="card-box hidden">
-      <div class="section-title">📋 Версия v1.1.2</div>
+      <div class="section-title">📋 Версия v1.1.3</div>
       <div class="muted">
-        • Ивент Санта: 3 ежедневных задания, обмен очков (срочный рейд ∞, 3 юнита на всех и 1 Кензяку 1/1).<br/>
+        • Ивент Санта: +1 очко за каждое задание, срочный рейд ∞, 3 юнита на всех и 1 Кензяку 1/1.<br/>
         • Общий чат с быстрыми шаблонами, стриком и турбо-режимом.<br/>
         • Цены юнитов, калькулятор трейдов, раздачи, видео, помощь в рейдах и коды.
       </div>
@@ -1015,12 +1013,12 @@
     ];
 
     const SANTA_QUEST_POOL = [
-      { id: "q_raid_1", title: "Сыграть / собрать пати в рейде Санты", pts: 10 },
-      { id: "q_chat_3", title: "Написать 3 сообщения в общем чате", pts: 8 },
-      { id: "q_trade_1", title: "Проверить обмен в калькуляторе трейдов", pts: 8 },
-      { id: "q_gw_1", title: "Поучаствовать или создать раздачу", pts: 12 },
-      { id: "q_lvl_1", title: "Пройти уровень (1–15) или хард мод", pts: 12 },
-      { id: "q_culling_1", title: "Заглянуть в Кулинг гейм и найти напарника", pts: 10 }
+      { id: "q_raid_1", title: "Сыграть / собрать пати в рейде Санты", pts: 1 },
+      { id: "q_chat_3", title: "Написать 3 сообщения в общем чате", pts: 1 },
+      { id: "q_trade_1", title: "Проверить обмен в калькуляторе трейдов", pts: 1 },
+      { id: "q_gw_1", title: "Поучаствовать или создать раздачу", pts: 1 },
+      { id: "q_lvl_1", title: "Пройти уровень (1–15) или хард мод", pts: 1 },
+      { id: "q_culling_1", title: "Заглянуть в Кулинг гейм и найти напарника", pts: 1 }
     ];
 
     const SANTA_REWARDS = [
@@ -1047,13 +1045,13 @@
       }
     ];
 
-    const UID_KEY = "std_v112_uid";
-    const NICK_KEY = "std_v112_nick";
-    const AVATAR_KEY = "std_v112_avatar";
-    const BIO_KEY = "std_v112_bio";
-    const STREAK_KEY = "std_v112_streak";
-    const TURBO_UNTIL_KEY = "std_v112_turbo_until";
-    const SANTA_STATE_KEY = "std_v112_santa_state";
+    const UID_KEY = "std_v113_uid";
+    const NICK_KEY = "std_v113_nick";
+    const AVATAR_KEY = "std_v113_avatar";
+    const BIO_KEY = "std_v113_bio";
+    const STREAK_KEY = "std_v113_streak";
+    const TURBO_UNTIL_KEY = "std_v113_turbo_until";
+    const SANTA_STATE_KEY = "std_v113_santa_state";
 
     let santaGlobalClaims = { unit: {}, kenjaku: null };
 
@@ -1076,7 +1074,7 @@
         const j = (i * 7 + seedShift * 3 + new Date().getDate()) % (i + 1);
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
-      return copy.slice(0, 3);
+      return copy.slice(0, 3).map(q => ({ ...q, pts: 1 }));
     }
 
     function loadSantaState() {
@@ -1091,7 +1089,6 @@
           completedIds: [],
           claimed: [],
           lastBagDay: "",
-          boostUntil: 0,
           rerollCount: 0
         };
       } else if (st.day !== day) {
@@ -1100,6 +1097,7 @@
         st.completedIds = [];
       }
       if (!Array.isArray(st.quests) || st.quests.length !== 3) st.quests = pickThreeQuests(0);
+      st.quests = st.quests.map(q => ({ ...q, pts: 1 }));
       if (!Array.isArray(st.completedIds)) st.completedIds = [];
       if (!Array.isArray(st.claimed)) st.claimed = [];
       saveSantaState(st);
@@ -1112,11 +1110,9 @@
 
     function renderSanta() {
       const st = loadSantaState();
-      const boostActive = Date.now() < (st.boostUntil || 0);
       document.getElementById("santaPtsVal").textContent = String(st.points || 0);
       document.getElementById("countSantaPts").textContent = String(st.points || 0);
-      document.getElementById("santaDayLabel").textContent = `День: ${st.day} • 3 задания в день`;
-      document.getElementById("santaBoostBadge").classList.toggle("hidden", !boostActive);
+      document.getElementById("santaDayLabel").textContent = `День: ${st.day} • 3 задания в день (+1 очко за задание)`;
 
       const bagBtn = document.getElementById("shakeSantaBagBtn");
       const bagStatus = document.getElementById("santaBagStatus");
@@ -1127,7 +1123,7 @@
       } else {
         bagBtn.disabled = false;
         bagBtn.textContent = "Встряхнуть мешок";
-        bagStatus.textContent = "Встряхни мешок и получи случайные очки (5–25) или +50% к очкам за задания на 15 мин!";
+        bagStatus.textContent = "Встряхни мешок и получи бонусные очки (1–3)!";
       }
 
       const doneSet = new Set(st.completedIds);
@@ -1135,13 +1131,12 @@
 
       document.getElementById("santaQuestsGrid").innerHTML = st.quests.map(q => {
         const isDone = doneSet.has(q.id);
-        const rewardPts = boostActive ? Math.ceil(q.pts * 1.5) : q.pts;
         return `
           <div class="item-card">
             <div style="display:grid; gap:6px;">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
                 <span class="badge ${isDone ? "ok" : "warn"}">${isDone ? "ВЫПОЛНЕНО" : "ЕЖЕДНЕВНОЕ"}</span>
-                <span style="font-weight:800; color:var(--yellow);">+${rewardPts} очков</span>
+                <span style="font-weight:800; color:var(--yellow);">+1 очко</span>
               </div>
               <div style="font-weight:700;">${esc(q.title)}</div>
             </div>
@@ -1215,10 +1210,8 @@
       if (st.completedIds.includes(qid)) return;
       const q = st.quests.find(x => x.id === qid);
       if (!q) return;
-      const boostActive = Date.now() < (st.boostUntil || 0);
-      const earned = boostActive ? Math.ceil(q.pts * 1.5) : q.pts;
       st.completedIds.push(qid);
-      st.points = (st.points || 0) + earned;
+      st.points = (st.points || 0) + 1;
       saveSantaState(st);
       renderSanta();
     };
@@ -1228,14 +1221,12 @@
       const r = SANTA_REWARDS.find(x => x.id === rid);
       if (!r || (st.points || 0) < r.cost) return;
 
-      // 1. Бесконечный срочный рейд за 2 очка
       if (rid === "r_raid_help") {
         document.getElementById("urgentRaidNoteInput").value = "";
         document.getElementById("urgentRaidModal").classList.remove("hidden");
         return;
       }
 
-      // 2. Юнит — лимит 3 на весь хаб
       if (rid === "r_unit") {
         const fresh = await db("santa_claims/unit");
         const curMap = (fresh.ok && fresh.data && typeof fresh.data === "object") ? fresh.data : {};
@@ -1261,7 +1252,6 @@
         return;
       }
 
-      // 3. Кензяку — ровно 1 на всех
       if (rid === "r_kenjaku") {
         const fresh = await db("santa_claims/kenjaku");
         if (fresh.ok && fresh.data && fresh.data.nick) {
@@ -1342,19 +1332,11 @@
       const st = loadSantaState();
       if (st.lastBagDay === st.day) return;
       st.lastBagDay = st.day;
-      const roll = Math.random();
-      let msg = "";
-      if (roll < 0.35) {
-        st.boostUntil = Date.now() + 15 * 60000;
-        msg = "🎄 Выпал бафф: +50% к очкам за задания на 15 минут!";
-      } else {
-        const bonus = [5, 10, 15, 25][Math.floor(Math.random() * 4)];
-        st.points = (st.points || 0) + bonus;
-        msg = `🎁 Из мешка Санты выпало +${bonus} очков!`;
-      }
+      const bonus = [1, 2, 3][Math.floor(Math.random() * 3)];
+      st.points = (st.points || 0) + bonus;
       saveSantaState(st);
       renderSanta();
-      document.getElementById("santaBagStatus").textContent = msg;
+      document.getElementById("santaBagStatus").textContent = `🎁 Из мешка Санты выпало +${bonus} очк.!`;
     });
 
     document.getElementById("rerollSantaQuestsBtn").addEventListener("click", () => {
