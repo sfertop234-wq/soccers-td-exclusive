@@ -368,6 +368,14 @@
       justify-content: space-between;
       gap: 10px;
     }
+    .item-card.santa-urgent {
+      border-color: var(--yellow);
+      box-shadow: inset 0 0 0 1px rgba(234, 179, 8, 0.25);
+    }
+    .item-card.exclusive-card {
+      border-color: rgba(234, 179, 8, 0.55);
+      background: linear-gradient(180deg, rgba(234, 179, 8, 0.08), var(--panel-2));
+    }
     .price-val { font-size: 1.15rem; font-weight: 800; color: var(--yellow); }
     .badge {
       display: inline-block;
@@ -383,6 +391,7 @@
     .badge.ok { background: var(--ok-bg); color: var(--ok-text); }
     .badge.warn { background: rgba(234, 179, 8, 0.16); color: var(--yellow); }
     .badge.info { background: rgba(96, 165, 250, 0.16); color: #60a5fa; }
+    .badge.soldout { background: var(--danger-bg); color: var(--danger-text); }
 
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
@@ -440,6 +449,35 @@
       display: block;
     }
 
+    /* Ивент Санта */
+    .santa-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .santa-points-val {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--yellow);
+    }
+    .santa-bag-box {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.14), rgba(96, 165, 250, 0.10));
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -471,11 +509,12 @@
     <div class="update-banner">
       <span class="update-tag">ОБНОВЛЕНИЕ V1.1.2</span>
       <div class="update-text">
-        Вышла версия v1.1.2: быстрые шаблоны в чате, стрик активности + турбо-режим, чат в стиле Discord, вкладка Видео и помощь с рейдами / уровнями / кулинг гейм!
+        Вышла версия v1.1.2: ивент Санта (срочный рейд ∞, 3 юнита на весь хаб и единственный Кензяку 1/1!), быстрые шаблоны в чате и помощь с рейдами / уровнями / кулинг гейм!
       </div>
     </div>
 
     <nav class="nav-pills" id="navPills">
+      <button type="button" class="nav-pill" data-tab="santa">🎅 Ивент Санта (<span id="countSantaPts">0</span>)</button>
       <button type="button" class="nav-pill" data-tab="prices">💎 Цены (<span id="countPrices">107</span>)</button>
       <button type="button" class="nav-pill" data-tab="trades">⚖️ Трейды</button>
       <button type="button" class="nav-pill" data-tab="giveaways">🎉 Раздачи (<span id="countGw">0</span>)</button>
@@ -488,6 +527,50 @@
       <button type="button" class="nav-pill" data-tab="support"><span class="sos-badge">SOS</span> Поддержка</button>
       <button type="button" class="nav-pill" data-tab="tickets">📩 Заявки (<span id="countTickets">0</span>)</button>
     </nav>
+
+    <!-- 0. ИВЕНТ САНТА -->
+    <section id="tab-santa" class="card-box hidden">
+      <div class="section-title">🎅 Ивент Санта</div>
+
+      <div class="santa-top-bar">
+        <div>
+          <div class="small-muted">Ваши очки Санты</div>
+          <div class="santa-points-val"><span id="santaPtsVal">0</span> очков</div>
+          <div class="small-muted" id="santaDayLabel">Задания обновляются раз в день (3/день)</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <span class="badge warn hidden" id="santaBoostBadge">🎄 +50% БОНУС АКТИВЕН</span>
+          <button type="button" class="btn-dark" id="rerollSantaQuestsBtn">🔄 Новые 3 задания</button>
+        </div>
+      </div>
+
+      <!-- Прикольная штука: Новогодний мешок Санты -->
+      <div class="santa-bag-box">
+        <div style="display:grid; gap:3px;">
+          <div style="font-weight:800; font-size:0.95rem;">🎁 Новогодний мешок Санты (1 раз в день)</div>
+          <div class="small-muted" id="santaBagStatus">Встряхни мешок и получи случайные очки или +50% к наградам за задания!</div>
+        </div>
+        <button type="button" class="btn-yellow" style="width:auto;" id="shakeSantaBagBtn">Встряхнуть мешок</button>
+      </div>
+
+      <!-- Ежедневные задания (3 в день) -->
+      <div>
+        <div class="section-title" style="margin-bottom:8px;">📋 Задания на сегодня (<span id="santaDoneCount">0</span>/3)</div>
+        <div id="santaQuestsGrid" class="grid-cards"></div>
+      </div>
+
+      <!-- Обмен очков на награды -->
+      <div>
+        <div class="section-title" style="margin-bottom:8px;">🏆 Обмен очков на награды</div>
+        <div id="santaRewardsGrid" class="grid-cards"></div>
+      </div>
+
+      <!-- Полученные награды -->
+      <div class="sub-box">
+        <div style="font-weight:800; font-size:0.9rem;">🎒 Мои полученные награды</div>
+        <div id="santaClaimedList" class="small-muted">Пока ничего не обменяно.</div>
+      </div>
+    </section>
 
     <!-- 1. ЧАТ -->
     <section id="tab-chat" class="card-box">
@@ -512,7 +595,6 @@
       </div>
       <div id="chatMessagesList" class="chat-list hidden"></div>
 
-      <!-- Быстрые шаблоны -->
       <div class="quick-templates" id="quickTemplatesRow">
         <button type="button" class="tpl-btn" data-tpl="🤝 Ищу трейд">🤝 Ищу трейд</button>
         <button type="button" class="tpl-btn" data-tpl="⚔️ Пойду в рейд / пати">⚔️ Пойду в рейд</button>
@@ -703,8 +785,8 @@
     <section id="tab-version" class="card-box hidden">
       <div class="section-title">📋 Версия v1.1.2</div>
       <div class="muted">
+        • Ивент Санта: 3 ежедневных задания, обмен очков (срочный рейд ∞, 3 юнита на всех и 1 Кензяку 1/1).<br/>
         • Общий чат с быстрыми шаблонами, стриком и турбо-режимом.<br/>
-        • Профиль с ником, аватаром и био.<br/>
         • Цены юнитов, калькулятор трейдов, раздачи, видео, помощь в рейдах и коды.
       </div>
     </section>
@@ -724,6 +806,37 @@
       <div class="section-title">📩 Заявки</div>
       <div id="ticketsGrid" class="grid-cards"></div>
     </section>
+  </div>
+
+  <!-- Модалка срочного рейда за 2 очка Санты -->
+  <div id="urgentRaidModal" class="modal-bg hidden">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="section-title">⚔️ Срочный заказ рейда (2 очка)</div>
+        <button type="button" class="btn-dark" id="closeUrgentRaidBtn">✕</button>
+      </div>
+      <div class="small-muted">Заявка сразу появится в «Помощь / Рейды» с пометкой 🎅 СРОЧНЫЙ ЗАКАЗ САНТЫ.</div>
+      <div>
+        <div class="small-muted" style="margin-bottom:4px;">Выберите рейд</div>
+        <select id="urgentRaidSelect">
+          <option value="РЕЙД СУКУНИ">РЕЙД СУКУНИ</option>
+          <option value="РЕЙД МЕГУНИ">РЕЙД МЕГУНИ</option>
+          <option value="РЕЙД ГОДЖО">РЕЙД ГОДЖО</option>
+          <option value="РЕЙД КЕНЗЯКУ">РЕЙД КЕНЗЯКУ</option>
+          <option value="РЕЙД ТОДЖИ">РЕЙД ТОДЖИ</option>
+          <option value="РЕЙД ПИНЯТИ">РЕЙД ПИНЯТИ</option>
+          <option value="РЕЙД КАЗИНО">РЕЙД КАЗИНО</option>
+        </select>
+      </div>
+      <div>
+        <div class="small-muted" style="margin-bottom:4px;">Заметка (необязательно)</div>
+        <input id="urgentRaidNoteInput" type="text" maxlength="100" placeholder="Ник или комментарий..." />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn-dark" id="cancelUrgentRaidBtn">Отмена</button>
+        <button type="button" class="btn-yellow" id="confirmUrgentRaidBtn" style="width:auto;">Создать за 2 очка</button>
+      </div>
+    </div>
   </div>
 
   <!-- Модалка настроек профиля -->
@@ -901,12 +1014,48 @@
       { code: "SpinTheWheel", reward: "20 Anniversary Crystals", active: true }
     ];
 
+    const SANTA_QUEST_POOL = [
+      { id: "q_raid_1", title: "Сыграть / собрать пати в рейде Санты", pts: 10 },
+      { id: "q_chat_3", title: "Написать 3 сообщения в общем чате", pts: 8 },
+      { id: "q_trade_1", title: "Проверить обмен в калькуляторе трейдов", pts: 8 },
+      { id: "q_gw_1", title: "Поучаствовать или создать раздачу", pts: 12 },
+      { id: "q_lvl_1", title: "Пройти уровень (1–15) или хард мод", pts: 12 },
+      { id: "q_culling_1", title: "Заглянуть в Кулинг гейм и найти напарника", pts: 10 }
+    ];
+
+    const SANTA_REWARDS = [
+      {
+        id: "r_raid_help",
+        cost: 2,
+        maxGlobal: Infinity,
+        title: "Срочный рейд / Помощь",
+        desc: "Бесконечный обмен (∞). Создаёт срочный заказ на рейд с приоритетом."
+      },
+      {
+        id: "r_unit",
+        cost: 30,
+        maxGlobal: 3,
+        title: "Юнит (Лимит 3 на всех)",
+        desc: "Всего 3 штуки на весь хаб — успей обменять, пока не разобрали!"
+      },
+      {
+        id: "r_kenjaku",
+        cost: 100,
+        maxGlobal: 1,
+        title: "Кензяку (Единственный 1/1)",
+        desc: "Ровно 1 на весь датапак — кто первым накопит 100 очков, того и приз!"
+      }
+    ];
+
     const UID_KEY = "std_v112_uid";
     const NICK_KEY = "std_v112_nick";
     const AVATAR_KEY = "std_v112_avatar";
     const BIO_KEY = "std_v112_bio";
     const STREAK_KEY = "std_v112_streak";
     const TURBO_UNTIL_KEY = "std_v112_turbo_until";
+    const SANTA_STATE_KEY = "std_v112_santa_state";
+
+    let santaGlobalClaims = { unit: {}, kenjaku: null };
 
     function esc(s) {
       return String(s || "")
@@ -915,6 +1064,307 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function pickThreeQuests(seedShift = 0) {
+      const copy = [...SANTA_QUEST_POOL];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = (i * 7 + seedShift * 3 + new Date().getDate()) % (i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, 3);
+    }
+
+    function loadSantaState() {
+      let st = null;
+      try { st = JSON.parse(localStorage.getItem(SANTA_STATE_KEY) || "null"); } catch {}
+      const day = todayKey();
+      if (!st || typeof st !== "object") {
+        st = {
+          points: 0,
+          day,
+          quests: pickThreeQuests(0),
+          completedIds: [],
+          claimed: [],
+          lastBagDay: "",
+          boostUntil: 0,
+          rerollCount: 0
+        };
+      } else if (st.day !== day) {
+        st.day = day;
+        st.quests = pickThreeQuests((st.rerollCount || 0) + 1);
+        st.completedIds = [];
+      }
+      if (!Array.isArray(st.quests) || st.quests.length !== 3) st.quests = pickThreeQuests(0);
+      if (!Array.isArray(st.completedIds)) st.completedIds = [];
+      if (!Array.isArray(st.claimed)) st.claimed = [];
+      saveSantaState(st);
+      return st;
+    }
+
+    function saveSantaState(st) {
+      localStorage.setItem(SANTA_STATE_KEY, JSON.stringify(st));
+    }
+
+    function renderSanta() {
+      const st = loadSantaState();
+      const boostActive = Date.now() < (st.boostUntil || 0);
+      document.getElementById("santaPtsVal").textContent = String(st.points || 0);
+      document.getElementById("countSantaPts").textContent = String(st.points || 0);
+      document.getElementById("santaDayLabel").textContent = `День: ${st.day} • 3 задания в день`;
+      document.getElementById("santaBoostBadge").classList.toggle("hidden", !boostActive);
+
+      const bagBtn = document.getElementById("shakeSantaBagBtn");
+      const bagStatus = document.getElementById("santaBagStatus");
+      if (st.lastBagDay === st.day) {
+        bagBtn.disabled = true;
+        bagBtn.textContent = "Открыто сегодня";
+        bagStatus.textContent = "Мешок Санты уже встряхнут сегодня — возвращайся завтра!";
+      } else {
+        bagBtn.disabled = false;
+        bagBtn.textContent = "Встряхнуть мешок";
+        bagStatus.textContent = "Встряхни мешок и получи случайные очки (5–25) или +50% к очкам за задания на 15 мин!";
+      }
+
+      const doneSet = new Set(st.completedIds);
+      document.getElementById("santaDoneCount").textContent = String(doneSet.size);
+
+      document.getElementById("santaQuestsGrid").innerHTML = st.quests.map(q => {
+        const isDone = doneSet.has(q.id);
+        const rewardPts = boostActive ? Math.ceil(q.pts * 1.5) : q.pts;
+        return `
+          <div class="item-card">
+            <div style="display:grid; gap:6px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <span class="badge ${isDone ? "ok" : "warn"}">${isDone ? "ВЫПОЛНЕНО" : "ЕЖЕДНЕВНОЕ"}</span>
+                <span style="font-weight:800; color:var(--yellow);">+${rewardPts} очков</span>
+              </div>
+              <div style="font-weight:700;">${esc(q.title)}</div>
+            </div>
+            <button type="button" class="${isDone ? "btn-dark" : "btn-yellow"}" style="width:100%;" ${isDone ? "disabled" : ""} onclick="completeSantaQuest('${q.id}')">
+              ${isDone ? "Забрано" : "Выполнить задание"}
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      const unitList = Object.values((santaGlobalClaims && santaGlobalClaims.unit) || {}).filter(Boolean);
+      const unitUsed = unitList.length;
+      const unitLeft = Math.max(0, 3 - unitUsed);
+      const kenjakuWinner = santaGlobalClaims && santaGlobalClaims.kenjaku;
+
+      document.getElementById("santaRewardsGrid").innerHTML = SANTA_REWARDS.map(r => {
+        const hasPts = (st.points || 0) >= r.cost;
+        let stockBadge = `<span class="badge ok">БЕСКОНЕЧНО (∞)</span>`;
+        let extraInfo = "";
+        let isSoldOut = false;
+        let cardExtraCls = "";
+
+        if (r.id === "r_unit") {
+          isSoldOut = unitLeft <= 0;
+          stockBadge = isSoldOut
+            ? `<span class="badge soldout">РАЗОБРАЛИ (0/3)</span>`
+            : `<span class="badge warn">ОСТАЛОСЬ: ${unitLeft}/3</span>`;
+          if (unitList.length) {
+            extraInfo = `<div class="small-muted">Забрали: ${unitList.map(u => esc(u.nick || "Игрок")).join(", ")}</div>`;
+          }
+        } else if (r.id === "r_kenjaku") {
+          cardExtraCls = "exclusive-card";
+          isSoldOut = Boolean(kenjakuWinner && kenjakuWinner.nick);
+          stockBadge = isSoldOut
+            ? `<span class="badge soldout">ЗАБРАЛ: ${esc(kenjakuWinner.nick)}</span>`
+            : `<span class="badge warn">ОСТАЛСЯ: 1/1 (БИТВА!)</span>`;
+        }
+
+        const canBuy = hasPts && !isSoldOut;
+        const btnLabel = isSoldOut
+          ? "Разобрано"
+          : canBuy
+            ? (r.id === "r_raid_help" ? "Заказать срочный рейд (2)" : `Забрать за ${r.cost} очков`)
+            : `Нужно ${r.cost} очков`;
+
+        return `
+          <div class="item-card ${cardExtraCls}">
+            <div style="display:grid; gap:6px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                ${stockBadge}
+                <span class="price-val">${r.cost} очков</span>
+              </div>
+              <div style="font-weight:800; font-size:1rem;">${esc(r.title)}</div>
+              <div class="small-muted">${esc(r.desc)}</div>
+              ${extraInfo}
+            </div>
+            <button type="button" class="${canBuy ? "btn-yellow" : "btn-dark"}" style="width:100%;" ${canBuy ? "" : "disabled"} onclick="claimSantaReward('${r.id}')">
+              ${btnLabel}
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("santaClaimedList").innerHTML = st.claimed.length
+        ? st.claimed.map(c => `• <strong>${esc(c.title)}</strong> <span class="small-muted">(${c.cost} очков, ${esc(c.time)})</span>`).join("<br/>")
+        : "Пока ничего не обменяно.";
+    }
+
+    window.completeSantaQuest = function(qid) {
+      const st = loadSantaState();
+      if (st.completedIds.includes(qid)) return;
+      const q = st.quests.find(x => x.id === qid);
+      if (!q) return;
+      const boostActive = Date.now() < (st.boostUntil || 0);
+      const earned = boostActive ? Math.ceil(q.pts * 1.5) : q.pts;
+      st.completedIds.push(qid);
+      st.points = (st.points || 0) + earned;
+      saveSantaState(st);
+      renderSanta();
+    };
+
+    window.claimSantaReward = async function(rid) {
+      const st = loadSantaState();
+      const r = SANTA_REWARDS.find(x => x.id === rid);
+      if (!r || (st.points || 0) < r.cost) return;
+
+      // 1. Бесконечный срочный рейд за 2 очка
+      if (rid === "r_raid_help") {
+        document.getElementById("urgentRaidNoteInput").value = "";
+        document.getElementById("urgentRaidModal").classList.remove("hidden");
+        return;
+      }
+
+      // 2. Юнит — лимит 3 на весь хаб
+      if (rid === "r_unit") {
+        const fresh = await db("santa_claims/unit");
+        const curMap = (fresh.ok && fresh.data && typeof fresh.data === "object") ? fresh.data : {};
+        const count = Object.values(curMap).filter(Boolean).length;
+        if (count >= 3) {
+          santaGlobalClaims.unit = curMap;
+          renderSanta();
+          return;
+        }
+        const claimId = "c_" + Date.now() + "_" + getUid();
+        const entry = { uid: getUid(), nick: getNick(), at: Date.now() };
+        curMap[claimId] = entry;
+        santaGlobalClaims.unit = curMap;
+
+        st.points -= r.cost;
+        const nowStr = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+        st.claimed.unshift({ title: `Юнит (${count + 1}/3)`, cost: r.cost, time: nowStr });
+        saveSantaState(st);
+        renderSanta();
+
+        await db(`santa_claims/unit/${claimId}`, "PUT", entry);
+        await postSystemChatMsg(`🎅 ${getNick()} забрал Юнита из ивента Санты! (${count + 1}/3)`);
+        return;
+      }
+
+      // 3. Кензяку — ровно 1 на всех
+      if (rid === "r_kenjaku") {
+        const fresh = await db("santa_claims/kenjaku");
+        if (fresh.ok && fresh.data && fresh.data.nick) {
+          santaGlobalClaims.kenjaku = fresh.data;
+          renderSanta();
+          return;
+        }
+        const winner = { uid: getUid(), nick: getNick(), at: Date.now() };
+        santaGlobalClaims.kenjaku = winner;
+
+        st.points -= r.cost;
+        const nowStr = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+        st.claimed.unshift({ title: "Кензяку (1/1)", cost: r.cost, time: nowStr });
+        saveSantaState(st);
+        renderSanta();
+
+        await db("santa_claims/kenjaku", "PUT", winner);
+        await postSystemChatMsg(`👑🔥 ${getNick()} ПЕРВЫМ НАКОПИЛ 100 ОЧКОВ И ЗАБРАЛ ЕДИНСТВЕННОГО КЕНЗЯКУ (1/1)!`);
+      }
+    };
+
+    async function postSystemChatMsg(text) {
+      const id = "msg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      const item = {
+        uid: "santa_event",
+        nick: "🎅 Ивент Санта",
+        avatar: "",
+        bio: "Официальные итоги ивента Санты",
+        attachedUnit: "",
+        turbo: true,
+        text,
+        createdAt: Date.now()
+      };
+      chatMsgs[id] = item;
+      renderChat();
+      await db(`chat_messages/${id}`, "PUT", item);
+    }
+
+    document.getElementById("closeUrgentRaidBtn").addEventListener("click", () => {
+      document.getElementById("urgentRaidModal").classList.add("hidden");
+    });
+    document.getElementById("cancelUrgentRaidBtn").addEventListener("click", () => {
+      document.getElementById("urgentRaidModal").classList.add("hidden");
+    });
+    document.getElementById("confirmUrgentRaidBtn").addEventListener("click", async () => {
+      const st = loadSantaState();
+      if ((st.points || 0) < 2) return;
+      const raidName = document.getElementById("urgentRaidSelect").value;
+      const note = document.getElementById("urgentRaidNoteInput").value.trim();
+
+      st.points -= 2;
+      const nowStr = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+      st.claimed.unshift({ title: `Срочный рейд: ${raidName}`, cost: 2, time: nowStr });
+      saveSantaState(st);
+
+      const id = "hlp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5);
+      const item = {
+        mode: "RAID",
+        category: "🎅 СРОЧНЫЙ ЗАКАЗ САНТЫ",
+        difficulty: "",
+        title: "Срочно помогите пройти: " + raidName,
+        status: "Ищу пати",
+        note,
+        urgentSanta: true,
+        author: getNick(),
+        joined: {}
+      };
+      helps[id] = item;
+
+      document.getElementById("urgentRaidModal").classList.add("hidden");
+      renderSanta();
+      renderHelp();
+      switchTab("help");
+      await db(`help_requests/${id}`, "PUT", item);
+    });
+
+    document.getElementById("shakeSantaBagBtn").addEventListener("click", () => {
+      const st = loadSantaState();
+      if (st.lastBagDay === st.day) return;
+      st.lastBagDay = st.day;
+      const roll = Math.random();
+      let msg = "";
+      if (roll < 0.35) {
+        st.boostUntil = Date.now() + 15 * 60000;
+        msg = "🎄 Выпал бафф: +50% к очкам за задания на 15 минут!";
+      } else {
+        const bonus = [5, 10, 15, 25][Math.floor(Math.random() * 4)];
+        st.points = (st.points || 0) + bonus;
+        msg = `🎁 Из мешка Санты выпало +${bonus} очков!`;
+      }
+      saveSantaState(st);
+      renderSanta();
+      document.getElementById("santaBagStatus").textContent = msg;
+    });
+
+    document.getElementById("rerollSantaQuestsBtn").addEventListener("click", () => {
+      const st = loadSantaState();
+      st.rerollCount = (st.rerollCount || 0) + 1;
+      st.quests = pickThreeQuests(st.rerollCount);
+      st.completedIds = [];
+      saveSantaState(st);
+      renderSanta();
+    });
 
     function getUid() {
       let id = localStorage.getItem(UID_KEY);
@@ -1004,6 +1454,7 @@
       document.querySelectorAll("section[id^='tab-']").forEach(sec => {
         sec.classList.toggle("hidden", sec.id !== "tab-" + tab);
       });
+      if (tab === "santa") renderSanta();
     }
 
     document.querySelectorAll("#navPills .nav-pill").forEach(btn => {
@@ -1186,7 +1637,6 @@
       }).join("");
     }
 
-    // Быстрые шаблоны
     document.querySelectorAll("#quickTemplatesRow .tpl-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const inp = document.getElementById("chatInput");
@@ -1448,7 +1898,9 @@
       const allEntries = Object.entries(helps || {}).filter(([, h]) => h && h.title);
       document.getElementById("countHelp").textContent = String(allEntries.length);
 
-      const filtered = allEntries.filter(([, h]) => passesHelpFilter(h));
+      const filtered = allEntries
+        .filter(([, h]) => passesHelpFilter(h))
+        .sort((a, b) => (b[1].urgentSanta ? 1 : 0) - (a[1].urgentSanta ? 1 : 0));
       const myUid = getUid();
 
       document.getElementById("helpGrid").innerHTML = filtered.length ? filtered.map(([id, h]) => {
@@ -1462,7 +1914,7 @@
           : `<div class="small-muted">В пати пока никого нет</div>`;
 
         return `
-          <div class="item-card">
+          <div class="item-card ${h.urgentSanta ? "santa-urgent" : ""}">
             <div style="display:grid; gap:6px;">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
                 <span class="small-muted">${esc(h.category || "ПОМОЩЬ")}</span>
@@ -1520,18 +1972,26 @@
     }
 
     async function syncAll() {
-      const [mRes, gRes, vRes, hRes, tRes] = await Promise.all([
+      const [mRes, gRes, vRes, hRes, tRes, sRes] = await Promise.all([
         db("chat_messages"),
         db("giveaways"),
         db("videos"),
         db("help_requests"),
-        db("support_tickets")
+        db("support_tickets"),
+        db("santa_claims")
       ]);
       if (mRes.ok && mRes.data) chatMsgs = mRes.data;
       if (gRes.ok && gRes.data) giveaways = gRes.data;
       if (vRes.ok && vRes.data) videos = vRes.data;
       if (hRes.ok && hRes.data) helps = hRes.data;
       if (tRes.ok && tRes.data) tickets = tRes.data;
+      if (sRes.ok && sRes.data) {
+        santaGlobalClaims = {
+          unit: sRes.data.unit || {},
+          kenjaku: sRes.data.kenjaku || null
+        };
+      }
+      renderSanta();
       renderChat();
       renderGiveaways();
       renderVideos();
@@ -1543,6 +2003,7 @@
     document.getElementById("priceClassFilter").addEventListener("change", renderPrices);
 
     fillUnitSelects();
+    renderSanta();
     renderPrices();
     renderTrades();
     renderCodes();
